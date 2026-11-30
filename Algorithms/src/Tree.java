@@ -2,6 +2,17 @@ import java.util.*;
 
 public class Tree {
 
+    class Node {
+        int data;
+        Node left, right;
+
+        Node(int val) {
+            this.data = val;
+            this.left = null;
+            this.right = null;
+        }
+    }
+
     public class TreeNode {
         int val;
         TreeNode left;
@@ -206,5 +217,136 @@ public class Tree {
         diameterOfBinaryTreeGlobal = Math.max(diameterOfBinaryTreeGlobal, left + right);
 
         return Math.max(left, right);
+    }
+
+    // Binary Tree Inorder Traversal (iterative)
+    public List<Integer> inorderTraversal(TreeNode root) {
+        ArrayDeque<TreeNode> stack = new ArrayDeque<>();
+        List<Integer> list = new ArrayList<>();
+        if (root == null) {
+            return list;
+        }
+
+        stack.push(root);
+        while (!stack.isEmpty()) {
+            TreeNode curr = stack.peek();
+            if (curr.left != null) {
+                stack.push(curr.left);
+            } else {
+                stack.pop();
+                list.add(curr.val);
+                while (!stack.isEmpty() && curr.right == null) {
+                    curr = stack.pop();
+                    list.add(curr.val);
+                }
+                if (curr.right != null) {
+                    stack.push(curr.right);
+                }
+            }
+
+        }
+
+        return list;
+    }
+
+    // Binary Tree Level Order Traversal
+    public List<List<Integer>> levelOrder(TreeNode root) {
+        List<List<Integer>> res = new ArrayList<>();
+        if (root == null) {
+            return res;
+        }
+
+        Queue<TreeNode> queue = new ArrayDeque<>();
+        queue.add(root);
+
+        while (!queue.isEmpty()) {
+            List<Integer> list = new ArrayList<>();
+            Queue<TreeNode> levelElements = new ArrayDeque<>();
+            while (!queue.isEmpty()) {
+                TreeNode curr = queue.remove();
+                list.add(curr.val);
+                if (curr.left != null) {
+                    levelElements.add(curr.left);
+                }
+                if (curr.right != null) {
+                    levelElements.add(curr.right);
+                }
+            }
+            queue.addAll(levelElements);
+            res.add(list);
+        }
+
+        return res;
+    }
+
+    // Binary Tree Zigzag Level Order Traversal
+    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+        List<List<Integer>> res = new ArrayList<>();
+        if (root == null) {
+            return res;
+        }
+
+        boolean left = true;
+        Stack<TreeNode> stack = new Stack<>();
+        stack.add(root);
+        while (!stack.isEmpty()) {
+            int size = stack.size();
+            List<TreeNode> levelElements = new ArrayList<>();
+            List<Integer> levelElementsValue = new ArrayList<>();
+            for (int i = 0; i < size; i++) {
+                levelElements.add(stack.peek());
+                levelElementsValue.add(stack.pop().val);
+            }
+
+            res.add(levelElementsValue);
+
+            if (!left) {
+                for (int i = 0; i < size; i++) {
+                    if (levelElements.get(i).right != null) {
+                        stack.push(levelElements.get(i).right);
+                    }
+
+                    if (levelElements.get(i).left != null) {
+                        stack.push(levelElements.get(i).left);
+                    }
+                }
+                left = true;
+            } else {
+                for (int i = 0; i < size; i++) {
+                    if (levelElements.get(i).left != null) {
+                        stack.push(levelElements.get(i).left);
+                    }
+
+                    if (levelElements.get(i).right != null) {
+                        stack.push(levelElements.get(i).right);
+                    }
+
+                }
+                left = false;
+            }
+        }
+
+        return res;
+    }
+
+    // Binary Tree Right Side View
+    public List<Integer> rightSideView(TreeNode root) {
+        Map<Integer, TreeNode> map = new TreeMap<>();
+        List<Integer> list = new ArrayList<>();
+        rightSideViewHelper(root, map, 0);
+        for (var e : map.entrySet()) {
+            list.add(e.getValue().val);
+        }
+        return list;
+    }
+
+    private void rightSideViewHelper(TreeNode root, Map<Integer, TreeNode> map, int level) {
+        if (root == null) {
+            return;
+        }
+
+        map.put(level, root);
+        rightSideViewHelper(root.left, map, level + 1);
+        rightSideViewHelper(root.right, map, level + 1);
     }
 }
