@@ -100,6 +100,14 @@ public class Tree {
         return Math.max(left, right);
     }
 
+    private boolean isBalancedIterative(TreeNode root) {
+        boolean res = true;
+        ArrayDeque<TreeNode> stack = new ArrayDeque<>();
+
+
+        return res;
+    }
+
     // Minimum Depth of Binary Tree
     public int minDepth(TreeNode root) {
         if (root == null) {
