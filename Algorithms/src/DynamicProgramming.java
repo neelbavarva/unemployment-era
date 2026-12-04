@@ -942,4 +942,50 @@ public class DynamicProgramming {
         return dpInt2[0][0];
     }
 
+    // Unique Paths
+    public int uniquePaths(int m, int n) {
+        dpInt2 = new int[m][n];
+        fill(dpInt2, -1);
+        return uniquePathsMemoized(m - 1, n - 1);
+    }
+
+    private int uniquePathsMemoized(int m, int n) {
+        if (m == 0 && n == 0) {
+            return 1;
+        }
+
+        if (m < 0 || n < 0) {
+            return 0;
+        }
+
+        if (dpInt2[m][n] != -1) {
+            return dpInt2[m][n];
+        }
+
+        return dpInt2[m][n] = uniquePathsMemoized(m - 1, n) + uniquePathsMemoized(m, n - 1);
+    }
+
+    // Minimum Path Sum
+    public int minPathSum(int[][] grid) {
+        dpInt2 = new int[grid.length][grid[0].length];
+        fill(dpInt2, -1);
+        return minPathSumMemoized(0, 0, grid);
+    }
+
+    public int minPathSumMemoized(int i, int j, int[][] grid) {
+        if (i == grid.length - 1 && j == grid[0].length - 1) {
+            return grid[i][j];
+        }
+
+        if (i >= grid.length || j >= grid[0].length) {
+            return Integer.MAX_VALUE / 2;
+        }
+
+        if (dpInt2[i][j] != -1) {
+            return dpInt2[i][j];
+        }
+
+        return dpInt2[i][j] = grid[i][j] + Math.min(minPathSumMemoized(i + 1, j, grid), minPathSumMemoized(i, j + 1, grid));
+    }
+
 }
