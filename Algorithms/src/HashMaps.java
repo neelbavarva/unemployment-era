@@ -1,6 +1,4 @@
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class HashMaps {
 
@@ -195,4 +193,75 @@ public class HashMaps {
         return res + 1;
     }
 
+    // Valid Sudoku
+    public boolean isValidSudoku(char[][] board) {
+        Map<Integer, Set<Character>> boxes = new HashMap<>();
+        Map<Integer, Set<Character>> rows = new HashMap<>();
+        Map<Integer, Set<Character>> columns = new HashMap<>();
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                char c = board[i][j];
+                if (c == '.') {
+                    continue;
+                }
+                int box = (i / 3) * 3 + (j / 3);
+                boxes.putIfAbsent(box, new HashSet<>());
+                if (!boxes.get(box).add(c)) {
+                    return false;
+                }
+                rows.putIfAbsent(i, new HashSet<>());
+                if (!rows.get(i).add(c)) {
+                    return false;
+                }
+
+                columns.putIfAbsent(j, new HashSet<>());
+                if (!columns.get(j).add(c)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    // Insert Delete GetRandom O(1)
+    class RandomizedSet {
+        Map<Integer, Integer> map;
+        List<Integer> list;
+        int index;
+
+        public RandomizedSet() {
+            this.map = new HashMap<>();
+            this.list = new ArrayList<>();
+            index = 0;
+        }
+
+        public boolean insert(int val) {
+            if (map.containsKey(val)) {
+                return false;
+            }
+            map.put(val, index++);
+            list.add(val);
+            return true;
+        }
+
+        public boolean remove(int val) {
+            if (!map.containsKey(val)) {
+                return false;
+            }
+            int removeIndex = map.get(val);
+            list.set(removeIndex, list.getLast());
+            map.put(list.getLast(), removeIndex);
+            list.removeLast();
+            map.remove(val);
+            index--;
+            return true;
+        }
+
+        public int getRandom() {
+            return list.get(new Random().nextInt(list.size()));
+        }
+    }
+
 }
+
+
