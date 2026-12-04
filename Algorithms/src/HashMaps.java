@@ -224,7 +224,7 @@ public class HashMaps {
     }
 
     // Insert Delete GetRandom O(1)
-    class RandomizedSet {
+    static class RandomizedSet {
         Map<Integer, Integer> map;
         List<Integer> list;
         int index;
