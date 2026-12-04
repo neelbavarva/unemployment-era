@@ -1,3 +1,5 @@
+import java.util.*;
+
 public class ArraysMatrix {
 
     // Best Time to Buy and Sell Stock
@@ -47,6 +49,26 @@ public class ArraysMatrix {
         }
     }
 
+    private void reverse(int i, int j, StringBuilder sb) {
+        while (i < j) {
+            char temp = sb.charAt(i);
+            sb.setCharAt(i, sb.charAt(j));
+            sb.setCharAt(j, temp);
+            i++;
+            j--;
+        }
+    }
+
+    private void reverse(int i, int j, char arr[]) {
+        while (i < j) {
+            char temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+            i++;
+            j--;
+        }
+    }
+
     // Maximum Subarray
     public int maxSubArray(int[] nums) {
         int ans = Integer.MIN_VALUE / 2;
@@ -56,5 +78,74 @@ public class ArraysMatrix {
             ans = Math.max(ans, max);
         }
         return ans;
+    }
+
+    // Maximum Sum Circular Subarray
+    public int maxSubarraySumCircular(int[] nums) {
+        int max = Integer.MIN_VALUE / 2;
+        int sum = Integer.MAX_VALUE / 2;
+        int total = 0;
+        for (int i = 0; i < nums.length; i++) {
+            total += nums[i];
+        }
+
+
+        for (int i = 0; i < nums.length; i++) {
+            sum = Math.min(nums[i], sum + nums[i]);
+            if (sum != total) {
+                max = Math.max(max, total - sum);
+            }
+        }
+        return Math.max(max, maxSubArray(nums));
+    }
+
+    // Increasing Triplet Subsequence
+    public boolean increasingTriplet(int[] nums) {
+        int first = Integer.MAX_VALUE;
+        int second = Integer.MAX_VALUE;
+
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] <= first) {
+                first = nums[i];
+            } else if (nums[i] <= second) {
+                second = nums[i];
+            } else {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Reverse Words in a String
+    public String reverseWords(String s) {
+        StringBuilder sb = new StringBuilder(s.trim()).reverse();
+        int i = 0;
+        int j = 0;
+
+        while (j <= sb.length()) {
+            if (j == sb.length() || sb.charAt(j) == ' ') {
+                reverse(i, j - 1, sb);
+                j++;
+                while (j < sb.length() && sb.charAt(j) == ' ') {
+                    sb.deleteCharAt(j);
+                }
+                i = j;
+                if (j == sb.length()) {
+                    break;
+                }
+            } else {
+                j++;
+            }
+        }
+
+        return sb.toString().trim();
+    }
+
+    // Spiral Matrix
+    public List<Integer> spiralOrder(int[][] matrix) {
+        List<Integer> list = new ArrayList<>();
+        int counter = 1;
+
+        return list;
     }
 }
