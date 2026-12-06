@@ -1,5 +1,4 @@
 import java.util.*;
-import java.util.HashMap;
 
 public class SlidingWindow {
 
@@ -209,5 +208,4 @@ public class SlidingWindow {
         }
         return max;
     }
-
 }
