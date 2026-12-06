@@ -239,4 +239,134 @@ public class BFSDFS {
         return ans;
     }
 
+    // Pacific Atlantic Water Flow
+    public List<List<Integer>> pacificAtlantic(int[][] heights) {
+        List<List<Integer>> res = new ArrayList<>();
+//        for (int i = 0; i < heights.length; i++) {
+//            for (int j = 0; j < heights[0].length; j++) {
+//                if (isPacificAtlanticBFS(heights, i, j)) {
+//                    List<Integer> list = new ArrayList<>();
+//                    list.add(i);
+//                    list.add(j);
+//                    res.add(list);
+//                }
+//            }
+//        }
+        // Optimized
+        isPacificAtlanticBFSHelper(heights, res);
+        return res;
+    }
+
+    public boolean isPacificAtlanticBFS(int[][] heights, int i, int j) {
+        return isPacificAtlanticBFSPacific(heights, i, j) && isPacificAtlanticBFSAtlantic(heights, i, j);
+    }
+
+    public boolean isPacificAtlanticBFSPacific(int[][] heights, int i, int j) {
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        Queue<Pair> queue = new ArrayDeque<>();
+        queue.add(new Pair(i, j));
+        boolean[][] visited = new boolean[heights.length][heights[0].length];
+        visited[i][j] = true;
+        while (!queue.isEmpty()) {
+            Pair p = queue.poll();
+            if (p.x < 0 || p.y < 0) {
+                return true;
+            }
+            for (int[] d : dirs) {
+                int x = p.x + d[0];
+                int y = p.y + d[1];
+                if (0 <= x && x < heights.length && 0 <= y && y < heights[0].length && heights[x][y] <= heights[p.x][p.y] && !visited[x][y]) {
+                    queue.add(new Pair(x, y));
+                    visited[x][y] = true;
+                } else if (x < 0 || y < 0) {
+                    queue.add(new Pair(x, y));
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean isPacificAtlanticBFSAtlantic(int[][] heights, int i, int j) {
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        Queue<Pair> queue = new ArrayDeque<>();
+        queue.add(new Pair(i, j));
+        boolean[][] visited = new boolean[heights.length][heights[0].length];
+        visited[i][j] = true;
+        while (!queue.isEmpty()) {
+            Pair p = queue.poll();
+            if (p.x >= heights.length || p.y >= heights[0].length) {
+                return true;
+            }
+            for (int[] d : dirs) {
+                int x = p.x + d[0];
+                int y = p.y + d[1];
+                if (0 <= x && x < heights.length && 0 <= y && y < heights[0].length && heights[x][y] <= heights[p.x][p.y] && !visited[x][y]) {
+                    queue.add(new Pair(x, y));
+                    visited[x][y] = true;
+                } else if (x >= heights.length || y >= heights[0].length) {
+                    queue.add(new Pair(x, y));
+                }
+            }
+        }
+        return false;
+    }
+
+    public void isPacificAtlanticBFSHelper(int[][] heights, List<List<Integer>> res) {
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        Queue<Pair> queue = new ArrayDeque<>();
+        boolean[][] visitedPacific = new boolean[heights.length][heights[0].length];
+        boolean[][] visitedAtlantic = new boolean[heights.length][heights[0].length];
+
+        for (int i = 0; i < heights.length; i++) {
+            for (int j = 0; j < heights[0].length; j++) {
+                if (i == 0 || j == 0 || i == heights.length - 1 || j == heights[0].length - 1) {
+
+                    if (i == 0 || j == 0) {
+                        visitedPacific[i][j] = true;
+                        queue.add(new Pair(i, j, 1));
+                    }
+
+                    if (i == heights.length - 1 || j == heights[0].length - 1) {
+                        visitedAtlantic[i][j] = true;
+                        queue.add(new Pair(i, j, 2));
+                    }
+                }
+            }
+        }
+
+        while (!queue.isEmpty()) {
+            Pair p = queue.poll();
+            for (int[] d : dirs) {
+                int x = p.x + d[0];
+                int y = p.y + d[1];
+                if (0 <= x && x < heights.length && 0 <= y && y < heights[0].length && heights[x][y] >= heights[p.x][p.y]) {
+                    if (p.z == 1) {
+                        if (!visitedPacific[x][y]) {
+                            queue.add(new Pair(x, y, p.z));
+                        }
+                        visitedPacific[x][y] = true;
+                    }
+
+                    if (p.z == 2) {
+                        if (!visitedAtlantic[x][y]) {
+                            queue.add(new Pair(x, y, p.z));
+                        }
+                        visitedAtlantic[x][y] = true;
+                    }
+                }
+            }
+        }
+
+        for (int i = 0; i < heights.length; i++) {
+            for (int j = 0; j < heights[0].length; j++) {
+                if (visitedPacific[i][j] && visitedAtlantic[i][j]) {
+                    List<Integer> index = new ArrayList<>();
+                    index.add(i);
+                    index.add(j);
+                    res.add(index);
+                }
+            }
+        }
+    }
+
 }
