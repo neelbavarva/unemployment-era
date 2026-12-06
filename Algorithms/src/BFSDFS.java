@@ -5,8 +5,14 @@ public class BFSDFS {
     // down, up, right, left
     private static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
+    // 4 straight + 4 diagonal moves
+    private static final int[][] DIRS8 = {
+            {1, 0}, {-1, 0}, {0, 1}, {0, -1},
+            {1, 1}, {1, -1}, {-1, 1}, {-1, -1}
+    };
+
     static class Pair {
-        int x, y, z;
+        int x, y, z, w;
 
         Pair(int x, int y) {
             this.x = x;
@@ -17,6 +23,13 @@ public class BFSDFS {
             this.x = x;
             this.y = y;
             this.z = z;
+        }
+
+        Pair(int x, int y, int z, int w) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.w = w;
         }
     }
 
@@ -400,6 +413,135 @@ public class BFSDFS {
             }
         }
         return count;
+    }
+
+    // Shortest Path in Binary Matrix
+    public int shortestPathBinaryMatrix(int[][] grid) {
+        Queue<Pair> queue = new ArrayDeque<>();
+        boolean[][] visited = new boolean[grid.length][grid[0].length];
+        if (grid[0][0] == 0) {
+            queue.add(new Pair(0, 0, 1));
+            visited[0][0] = true;
+        }
+
+        int count = Integer.MAX_VALUE;
+
+        while (!queue.isEmpty()) {
+            Pair p = queue.poll();
+            if (p.x == grid.length - 1 && p.y == grid[0].length - 1) {
+                count = Math.min(count, p.z);
+            }
+            for (int[] d : DIRS8) {
+                int x = p.x + d[0];
+                int y = p.y + d[1];
+                if (0 <= x && x < grid.length && 0 <= y && y < grid[0].length && grid[x][y] == 0 && !visited[x][y]) {
+                    queue.add(new Pair(x, y, p.z + 1));
+                    visited[x][y] = true;
+                }
+            }
+        }
+
+        return count == Integer.MAX_VALUE ? -1 : count;
+    }
+
+    // Shortest Path in a Grid with Obstacles Elimination
+    public int shortestPath(int[][] grid, int k) {
+        Queue<Pair> queue = new ArrayDeque<>();
+        boolean[][][] visited = new boolean[grid.length][grid[0].length][k + 1];
+        queue.add(new Pair(0, 0, k, 0));
+        visited[0][0][k] = true;
+        int count = Integer.MAX_VALUE;
+
+        while (!queue.isEmpty()) {
+            Pair p = queue.poll();
+            if (p.x == grid.length - 1 && p.y == grid[0].length - 1) {
+                count = Math.min(count, p.w);
+            }
+            for (int[] d : DIRS) {
+                int x = p.x + d[0];
+                int y = p.y + d[1];
+                if (0 <= x && x < grid.length && 0 <= y && y < grid[0].length) {
+                    if (grid[x][y] == 0 && !visited[x][y][p.z]) {
+                        queue.add(new Pair(x, y, p.z, p.w + 1));
+                        visited[x][y][p.z] = true;
+                    } else {
+                        if (p.z != 0 && !visited[x][y][p.z - 1]) {
+                            queue.add(new Pair(x, y, p.z - 1, p.w + 1));
+                            visited[x][y][p.z - 1] = true;
+                        }
+                    }
+                }
+            }
+        }
+
+        return count == Integer.MAX_VALUE ? -1 : count;
+    }
+
+    // Snakes and Ladders
+    public int snakesAndLadders(int[][] board) {
+        int n = board.length;
+        Queue<Pair> queue = new ArrayDeque<>();
+        Set<Integer> set = new HashSet<>();
+        boolean[][] visited = new boolean[board.length][board[0].length];
+        int count = Integer.MAX_VALUE;
+        queue.add(new Pair(visited.length - 1, 0, 0));
+        visited[visited.length - 1][0] = true;
+
+        while (!queue.isEmpty()) {
+            Pair p = queue.poll();
+            if (p.x == 0 && p.y == 0 && n % 2 == 0) {
+                count = Math.min(count, p.z);
+                continue;
+            }
+
+            if (p.x == 0 && p.y == n - 1 && n % 2 != 0) {
+                count = Math.min(count, p.z);
+                continue;
+            }
+
+            int currNumber = indexToNumber(p.x, p.y, n);
+            int low = currNumber + 1;
+            int high = Math.min(currNumber + 6, board.length * board.length);
+            for (int i = low; i <= high; i++) {
+                Pair newPair = numberToIndex(i, n);
+                boolean climbed = false;
+                if (board[newPair.x][newPair.y] != -1 && !visited[newPair.x][newPair.y]) {
+                    visited[newPair.x][newPair.y] = true;
+                    newPair = numberToIndex(board[newPair.x][newPair.y], n);
+                    climbed = true;
+
+                }
+                newPair.z = p.z + 1;
+
+                if (!climbed) {
+                    if (!visited[newPair.x][newPair.y]) {
+                        queue.add(newPair);
+                        if (!climbed) {
+                            visited[newPair.x][newPair.y] = true;
+                        }
+                    }
+                } else {
+                    queue.add(newPair);
+                }
+
+            }
+
+        }
+
+        return count == Integer.MAX_VALUE ? -1 : count;
+    }
+
+    private int indexToNumber(int i, int j, int n) {
+        int rowFromBottom = n - 1 - i;
+        int col = rowFromBottom % 2 == 0 ? j : n - 1 - j;
+        return rowFromBottom * n + col + 1;
+    }
+
+    private Pair numberToIndex(int num, int n) {
+        int rowFromBottom = (num - 1) / n;
+        int pos = (num - 1) % n;
+        int col = rowFromBottom % 2 == 0 ? pos : n - 1 - pos;
+        return new Pair(n - 1 - rowFromBottom, col, 0);
     }
 
 }
