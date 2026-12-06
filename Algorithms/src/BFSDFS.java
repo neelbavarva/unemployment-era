@@ -515,9 +515,7 @@ public class BFSDFS {
                 if (!climbed) {
                     if (!visited[newPair.x][newPair.y]) {
                         queue.add(newPair);
-                        if (!climbed) {
-                            visited[newPair.x][newPair.y] = true;
-                        }
+                        visited[newPair.x][newPair.y] = true;
                     }
                 } else {
                     queue.add(newPair);
