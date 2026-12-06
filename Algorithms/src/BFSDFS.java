@@ -2,6 +2,9 @@ import java.util.*;
 
 public class BFSDFS {
 
+    // down, up, right, left
+    private static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
     static class Pair {
         int x, y, z;
 
@@ -132,7 +135,6 @@ public class BFSDFS {
         }
 
         int max = 0;
-        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
         while (!queue.isEmpty()) {
             Pair p = queue.poll();
             int x = p.x;
@@ -140,7 +142,7 @@ public class BFSDFS {
             int z = p.z;
             max = Math.max(max, z);
 
-            for (int[] d : dirs) {
+            for (int[] d : DIRS) {
                 int nx = x + d[0];
                 int ny = y + d[1];
                 if (0 <= nx && nx < grid.length && 0 <= ny && ny < grid[0].length && grid[nx][ny] == 1) {
@@ -186,10 +188,9 @@ public class BFSDFS {
     private void surroundRegionsHelper(char[][] board, int i, int j, boolean[][] visited) {
         Queue<Pair> queue = new ArrayDeque<>();
         queue.add(new Pair(i, j));
-        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
         while (!queue.isEmpty()) {
             Pair p = queue.poll();
-            for (int[] d : dirs) {
+            for (int[] d : DIRS) {
                 int nx = p.x + d[0];
                 int ny = p.y + d[1];
                 if (0 <= nx && nx < board.length && 0 <= ny && ny < board[0].length && board[nx][ny] == 'O' && !visited[nx][ny]) {
@@ -220,13 +221,12 @@ public class BFSDFS {
             }
         }
 
-        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
         while (!queue.isEmpty()) {
             Pair p = queue.poll();
             if (mat[p.x][p.y] == 1) {
                 ans[p.x][p.y] = p.z;
             }
-            for (int[] d : dirs) {
+            for (int[] d : DIRS) {
                 int nx = p.x + d[0];
                 int ny = p.y + d[1];
                 if (0 <= nx && nx < mat.length && 0 <= ny && ny < mat[0].length && !visited[nx][ny]) {
@@ -262,7 +262,6 @@ public class BFSDFS {
     }
 
     public boolean isPacificAtlanticBFSPacific(int[][] heights, int i, int j) {
-        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
         Queue<Pair> queue = new ArrayDeque<>();
         queue.add(new Pair(i, j));
         boolean[][] visited = new boolean[heights.length][heights[0].length];
@@ -272,7 +271,7 @@ public class BFSDFS {
             if (p.x < 0 || p.y < 0) {
                 return true;
             }
-            for (int[] d : dirs) {
+            for (int[] d : DIRS) {
                 int x = p.x + d[0];
                 int y = p.y + d[1];
                 if (0 <= x && x < heights.length && 0 <= y && y < heights[0].length && heights[x][y] <= heights[p.x][p.y] && !visited[x][y]) {
@@ -287,7 +286,6 @@ public class BFSDFS {
     }
 
     public boolean isPacificAtlanticBFSAtlantic(int[][] heights, int i, int j) {
-        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
         Queue<Pair> queue = new ArrayDeque<>();
         queue.add(new Pair(i, j));
         boolean[][] visited = new boolean[heights.length][heights[0].length];
@@ -297,7 +295,7 @@ public class BFSDFS {
             if (p.x >= heights.length || p.y >= heights[0].length) {
                 return true;
             }
-            for (int[] d : dirs) {
+            for (int[] d : DIRS) {
                 int x = p.x + d[0];
                 int y = p.y + d[1];
                 if (0 <= x && x < heights.length && 0 <= y && y < heights[0].length && heights[x][y] <= heights[p.x][p.y] && !visited[x][y]) {
@@ -312,7 +310,6 @@ public class BFSDFS {
     }
 
     public void isPacificAtlanticBFSHelper(int[][] heights, List<List<Integer>> res) {
-        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
         Queue<Pair> queue = new ArrayDeque<>();
         boolean[][] visitedPacific = new boolean[heights.length][heights[0].length];
         boolean[][] visitedAtlantic = new boolean[heights.length][heights[0].length];
@@ -336,7 +333,7 @@ public class BFSDFS {
 
         while (!queue.isEmpty()) {
             Pair p = queue.poll();
-            for (int[] d : dirs) {
+            for (int[] d : DIRS) {
                 int x = p.x + d[0];
                 int y = p.y + d[1];
                 if (0 <= x && x < heights.length && 0 <= y && y < heights[0].length && heights[x][y] >= heights[p.x][p.y]) {
@@ -367,6 +364,42 @@ public class BFSDFS {
                 }
             }
         }
+    }
+
+    // Max Area of Island
+    public int maxAreaOfIsland(int[][] grid) {
+        boolean[][] visited = new boolean[grid.length][grid[0].length];
+        int max = 0;
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[0].length; j++) {
+                if (grid[i][j] == 1 && !visited[i][j]) {
+                    visited[i][j] = true;
+                    int area = maxAreaOfIslandBFS(grid, i, j, visited);
+                    max = Math.max(max, area);
+                }
+            }
+        }
+
+        return max;
+    }
+
+    private int maxAreaOfIslandBFS(int[][] grid, int i, int j, boolean[][] visited) {
+        Queue<Pair> queue = new ArrayDeque<>();
+        queue.add(new Pair(i, j));
+        int count = 0;
+        while (!queue.isEmpty()) {
+            Pair p = queue.poll();
+            count++;
+            for (int[] d : DIRS) {
+                int x = p.x + d[0];
+                int y = p.y + d[1];
+                if (0 <= x && x < grid.length && 0 <= y && y < grid[0].length && grid[x][y] == 1 && !visited[x][y]) {
+                    queue.add(new Pair(x, y));
+                    visited[x][y] = true;
+                }
+            }
+        }
+        return count;
     }
 
 }
