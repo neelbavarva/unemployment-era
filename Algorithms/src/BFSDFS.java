@@ -481,7 +481,6 @@ public class BFSDFS {
     public int snakesAndLadders(int[][] board) {
         int n = board.length;
         Queue<Pair> queue = new ArrayDeque<>();
-        Set<Integer> set = new HashSet<>();
         boolean[][] visited = new boolean[board.length][board[0].length];
         int count = Integer.MAX_VALUE;
         queue.add(new Pair(visited.length - 1, 0, 0));
