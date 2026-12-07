@@ -270,11 +270,11 @@ public class BFSDFS {
         return res;
     }
 
-    public boolean isPacificAtlanticBFS(int[][] heights, int i, int j) {
+    private boolean isPacificAtlanticBFS(int[][] heights, int i, int j) {
         return isPacificAtlanticBFSPacific(heights, i, j) && isPacificAtlanticBFSAtlantic(heights, i, j);
     }
 
-    public boolean isPacificAtlanticBFSPacific(int[][] heights, int i, int j) {
+    private boolean isPacificAtlanticBFSPacific(int[][] heights, int i, int j) {
         Queue<Pair> queue = new ArrayDeque<>();
         queue.add(new Pair(i, j));
         boolean[][] visited = new boolean[heights.length][heights[0].length];
@@ -298,7 +298,7 @@ public class BFSDFS {
         return false;
     }
 
-    public boolean isPacificAtlanticBFSAtlantic(int[][] heights, int i, int j) {
+    private boolean isPacificAtlanticBFSAtlantic(int[][] heights, int i, int j) {
         Queue<Pair> queue = new ArrayDeque<>();
         queue.add(new Pair(i, j));
         boolean[][] visited = new boolean[heights.length][heights[0].length];
@@ -322,7 +322,7 @@ public class BFSDFS {
         return false;
     }
 
-    public void isPacificAtlanticBFSHelper(int[][] heights, List<List<Integer>> res) {
+    private void isPacificAtlanticBFSHelper(int[][] heights, List<List<Integer>> res) {
         Queue<Pair> queue = new ArrayDeque<>();
         boolean[][] visitedPacific = new boolean[heights.length][heights[0].length];
         boolean[][] visitedAtlantic = new boolean[heights.length][heights[0].length];

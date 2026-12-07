@@ -391,7 +391,7 @@ public class Tree {
         return list;
     }
 
-    public void topView(Node root, TreeMap<Integer, Pair> map, int level, int height) {
+    private void topView(Node root, TreeMap<Integer, Pair> map, int level, int height) {
         if (root == null) {
             return;
         }
