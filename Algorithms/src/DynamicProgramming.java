@@ -18,6 +18,8 @@ public class DynamicProgramming {
     //  Step 5: the loop body is the memo’s return line
 
     // ===== Shared memo tables ===== //
+    // down, up, right, left
+    private static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
     private int[] dpInt1;
     private int[][] dpInt2;
@@ -986,6 +988,111 @@ public class DynamicProgramming {
         }
 
         return dpInt2[i][j] = grid[i][j] + Math.min(minPathSumMemoized(i + 1, j, grid), minPathSumMemoized(i, j + 1, grid));
+    }
+
+    // Triangle
+    public int minimumTotal(List<List<Integer>> triangle) {
+        dpInt2 = new int[triangle.size() + 1][triangle.size() + 1];
+        fill(dpInt2, Integer.MAX_VALUE);
+        return minimumTotalMemoized(triangle, 0, 0);
+    }
+
+    private int minimumTotalMemoized(List<List<Integer>> triangle, int i, int j) {
+        if (i == triangle.size()) {
+            return 0;
+        }
+
+        if (dpInt2[i][j] != Integer.MAX_VALUE) {
+            return dpInt2[i][j];
+        }
+
+        return dpInt2[i][j] = triangle.get(i).get(j) + Math.min(minimumTotalMemoized(triangle, i + 1, j), minimumTotalMemoized(triangle, i + 1, j + 1));
+    }
+
+    public int maximalSquare(char[][] matrix) {
+        int max = 0;
+        int[][] arr = new int[matrix.length][matrix[0].length];
+        dpInt2 = new int[matrix.length][matrix[0].length];
+        fill(dpInt2, -1);
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = 0; j < matrix[0].length; j++) {
+                if (matrix[i][j] == '1') {
+                    arr[i][j] = 1;
+                } else {
+                    arr[i][j] = 0;
+                }
+            }
+        }
+
+        for (int i = matrix.length - 1; i >= 0; i--) {
+            for (int j = matrix[0].length - 1; j >= 0; j--) {
+                if (matrix[i][j] == '1') {
+                    int ans = maximalSquareMemoized(arr, i, j);
+                    max = Math.max(max, ans);
+                }
+            }
+        }
+        return max * max;
+    }
+
+    private int maximalSquareMemoized(int[][] matrix, int i, int j) {
+        if (i < 0 || j < 0 || i >= matrix.length || j >= matrix[0].length) {
+            return 0;
+        }
+        if (matrix[i][j] == 0) {
+            return 0;
+        }
+
+        if (dpInt2[i][j] != -1) {
+            return dpInt2[i][j];
+        }
+
+        int right = maximalSquareMemoized(matrix, i, j + 1);
+        int corner = maximalSquareMemoized(matrix, i + 1, j + 1);
+        int bottom = maximalSquareMemoized(matrix, i + 1, j);
+        if (right == 0 || corner == 0 || bottom == 0) {
+            return dpInt2[i][j] = 1;
+        }
+
+        return dpInt2[i][j] = 1 + Math.min(right, Math.min(corner, bottom));
+    }
+
+    public int longestIncreasingPath(int[][] matrix) {
+        int max = 0;
+        dpInt2 = new int[matrix.length][matrix[0].length];
+        fill(dpInt2, -1);
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = 0; j < matrix[0].length; j++) {
+                max = Math.max(max, longestIncreasingPathMemoized(matrix, i, j));
+            }
+        }
+
+        return max;
+    }
+
+    private int longestIncreasingPathMemoized(int[][] matrix, int i, int j) {
+        if (dpInt2[i][j] != -1) {
+            return dpInt2[i][j];
+        }
+        int top = 0, bottom = 0, left = 0, right = 0;
+
+        if (i - 1 >= 0 && matrix[i - 1][j] > matrix[i][j]) {
+            top = longestIncreasingPathMemoized(matrix, i - 1, j);
+        }
+        if (i + 1 < matrix.length && matrix[i + 1][j] > matrix[i][j]) {
+            bottom = longestIncreasingPathMemoized(matrix, i + 1, j);
+        }
+        if (j - 1 >= 0 && matrix[i][j - 1] > matrix[i][j]) {
+            left = longestIncreasingPathMemoized(matrix, i, j - 1);
+        }
+        if (j + 1 < matrix[0].length && matrix[i][j + 1] > matrix[i][j]) {
+            right = longestIncreasingPathMemoized(matrix, i, j + 1);
+        }
+        return dpInt2[i][j] = 1 + max(left, right, top, bottom);
+    }
+
+    private static int max(int a, int b, int c, int d) {
+        return Math.max(Math.max(a, b), Math.max(c, d));
     }
 
 }
