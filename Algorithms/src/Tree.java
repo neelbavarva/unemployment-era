@@ -13,6 +13,28 @@ public class Tree {
         }
     }
 
+    static class Pair {
+        int x, y, z, w;
+
+        Pair(int x, int y) {
+            this.x = x;
+            this.y = y;
+        }
+
+        Pair(int x, int y, int z) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+        }
+
+        Pair(int x, int y, int z, int w) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.w = w;
+        }
+    }
+
     public class TreeNode {
         int val;
         TreeNode left;
@@ -356,5 +378,32 @@ public class Tree {
         map.put(level, root);
         rightSideViewHelper(root.left, map, level + 1);
         rightSideViewHelper(root.right, map, level + 1);
+    }
+
+    // Top View of Binary Tree
+    public ArrayList<Integer> topView(Node root) {
+        TreeMap<Integer, Pair> map = new TreeMap<>();
+        ArrayList<Integer> list = new ArrayList<>();
+        topView(root, map, 0, 0);
+        for (var e : map.entrySet()) {
+            list.add(e.getValue().x);
+        }
+        return list;
+    }
+
+    public void topView(Node root, TreeMap<Integer, Pair> map, int level, int height) {
+        if (root == null) {
+            return;
+        }
+
+        if (!map.containsKey(level)) {
+            map.put(level, new Pair(root.data, height));
+        } else {
+            if (map.get(level).y > height) {
+                map.put(level, new Pair(root.data, height));
+            }
+        }
+        topView(root.left, map, level - 1, height + 1);
+        topView(root.right, map, level + 1, height + 1);
     }
 }
