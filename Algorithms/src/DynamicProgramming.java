@@ -1114,4 +1114,47 @@ public class DynamicProgramming {
 
         return max;
     }
+
+    // Decode Ways
+    public int numDecodings(String s) {
+        dpInt1 = new int[s.length() + 1];
+        Arrays.fill(dpInt1, -1);
+        return numDecodingsMemoized(s, 0);
+    }
+
+    private int numDecodingsMemoized(String s, int i) {
+        int n = s.length();
+        if (i == n) {
+            return 1;
+        }
+        if (i > n) {
+            return 0;
+        }
+
+        if (dpInt1[i] != -1) {
+            return dpInt1[i];
+        }
+
+        int curr = Integer.valueOf(String.valueOf(s.charAt(i)));
+
+        if (curr == 0) {
+            return dpInt1[i] = 0;
+        }
+
+        if (curr == 1) {
+            return dpInt1[i] = numDecodingsMemoized(s, i + 1) + numDecodingsMemoized(s, i + 2);
+        }
+
+        if (curr == 2) {
+            int next = i + 1 < s.length() ? Integer.valueOf(String.valueOf(s.charAt(i + 1))) : Integer.MAX_VALUE;
+            if (next <= 6) {
+                return dpInt1[i] = numDecodingsMemoized(s, i + 1) + numDecodingsMemoized(s, i + 2);
+            }
+
+            return dpInt1[i] = numDecodingsMemoized(s, i + 1);
+        }
+
+        return dpInt1[i] = numDecodingsMemoized(s, i + 1);
+    }
+
 }
