@@ -1009,6 +1009,7 @@ public class DynamicProgramming {
         return dpInt2[i][j] = triangle.get(i).get(j) + Math.min(minimumTotalMemoized(triangle, i + 1, j), minimumTotalMemoized(triangle, i + 1, j + 1));
     }
 
+    // Maximal Square
     public int maximalSquare(char[][] matrix) {
         int max = 0;
         int[][] arr = new int[matrix.length][matrix[0].length];
@@ -1057,6 +1058,7 @@ public class DynamicProgramming {
         return dpInt2[i][j] = 1 + Math.min(right, Math.min(corner, bottom));
     }
 
+    // Longest Increasing Path in a Matrix
     public int longestIncreasingPath(int[][] matrix) {
         int max = 0;
         dpInt2 = new int[matrix.length][matrix[0].length];
@@ -1095,4 +1097,21 @@ public class DynamicProgramming {
         return Math.max(Math.max(a, b), Math.max(c, d));
     }
 
+    // Longest Increasing Subsequence
+    public int lengthOfLIS(int[] nums) {
+        int[] dp = new int[nums.length];
+        Arrays.fill(dp, 1);
+        int max = 1;
+
+        for (int i = 1; i < nums.length; i++) {
+            for (int j = 0; j < i; j++) {
+                if (nums[j] < nums[i]) {
+                    dp[i] = Math.max(dp[i], dp[j] + 1);
+                    max = Math.max(max, dp[i]);
+                }
+            }
+        }
+
+        return max;
+    }
 }
