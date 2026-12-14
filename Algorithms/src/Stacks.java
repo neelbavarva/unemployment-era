@@ -1,7 +1,4 @@
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class Stacks {
 
@@ -299,8 +296,37 @@ public class Stacks {
         return res.isEmpty() ? "0" : res;
     }
 
-    // Decode String
+    // Daily Temperatures
+    public int[] dailyTemperatures(int[] temperatures) {
+        int[] arr = new int[temperatures.length];
+        ArrayDeque<Integer> stack = new ArrayDeque<>();
+        for (int i = temperatures.length - 1; i >= 0; i--) {
+            while (!stack.isEmpty() && temperatures[stack.peek()] <= temperatures[i]) {
+                stack.pop();
+            }
+            arr[i] = !stack.isEmpty() ? stack.peek() - i : 0;
+            stack.push(i);
+        }
+        return arr;
+    }
 
-    // Sum of Subarray Minimums
+    // Evaluate Reverse Polish Notation
+    public int evalRPN(String[] tokens) {
+        ArrayDeque<Integer> stack = new ArrayDeque<>();
+        for (int i = 0; i < tokens.length; i++) {
+            if (!"*+-/".contains(tokens[i])) {
+                stack.push(Integer.valueOf(tokens[i]));
+            } else {
+                int a = stack.pop();
+                int b = stack.pop();
+                stack.push(evalRPNHelper(a, b, tokens[i]));
+            }
+        }
 
+        return stack.pop();
+    }
+
+    private int evalRPNHelper(int a, int b, String s) {
+        return s.equals("*") ? a * b : s.equals("+") ? a + b : s.equals("-") ? b - a : b / a;
+    }
 }
