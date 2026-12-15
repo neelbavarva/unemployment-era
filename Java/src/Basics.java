@@ -1,36 +1,38 @@
+import java.math.BigDecimal;
 import java.util.*;
 
 public class Basics {
-    public void main(String[] args) {
-        // javac Main.java → Main.class (bytecode, JDK)
-        // java Main       → starts JVM → loads Main.class → interpreter/JIT → machine code → CPU
-        System.out.println("Hello");
+    public static void main(String[] args) {
+
+        // Classes -> MetaSpace
+        // Method Call -> Stack Frame
+        // new Object -> Heap
+        // new Literals "" -> String Pool
+        // variables either hold values or Arrow
+
+        System.out.println("Hi");
+        // System.out.println(Math.powExact(2, 7));
+        // 127 -> 1111111
 
         outer:
         for (int i = 0; i < 10; i++) {
             for (int j = 0; j < 10; j++) {
-                System.out.println(i + " " + j);
-                methodOverloading(i);
-                methodOverloading(Integer.valueOf(i));
-                if (j == 3) {
+                if (j == 6) {
                     break outer;
                 }
             }
         }
 
-        List<int[]> list = new ArrayList<>();
-        list.add(new int[]{1, 3});
+        int arr[] = {1, 3};
+        System.out.println(Arrays.asList(arr).size() + " - Size");
+        int a = 2;
+        solve(a);
+
+        BigDecimal sum = new BigDecimal("0.1").add(new BigDecimal("0.2"));
+        System.out.println(sum + " " + (0.1 + 0.2));
     }
 
-    public void methodOverloading(int i) {
-        System.out.println("int");
-    }
-
-    public void methodOverloading(long i) {
-        System.out.println("long");
-    }
-
-    public void methodOverloading(Integer i) {
-        System.out.println("Integer");
+    private static void solve(int... arr) {
+        int a[] = arr;
     }
 }
