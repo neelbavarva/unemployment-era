@@ -1,7 +1,27 @@
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.*;
 
 public class Basics {
+    static void f() {
+        try {
+            System.out.print("A");
+            int x = 1 / 0;
+            System.out.print("B");
+        } catch (NullPointerException e) {
+            System.out.print("C");
+        } finally {
+            System.out.print("D");
+        }
+        System.out.print("E");
+    }
+
+    void c() {
+        try { System.out.println("hi"); }
+        catch (Exception e) { }
+    }
+
     public static void main(String[] args) {
 
         // Classes -> MetaSpace
