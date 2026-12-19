@@ -1,4 +1,4 @@
-package oops;
+package basics;
 
 public interface Car {
     public void printCarName();

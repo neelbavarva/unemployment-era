@@ -1,4 +1,4 @@
-package oops;
+package basics;
 
 abstract class CarOwner {
     private Car car;

@@ -1,4 +1,4 @@
-package oops;
+package basics;
 
 public class Scorpio implements Car {
     @Override

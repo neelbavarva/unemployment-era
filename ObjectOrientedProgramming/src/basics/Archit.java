@@ -1,4 +1,4 @@
-package oops;
+package basics;
 
 public class Archit extends CarOwner {
     Archit(Car car) {
