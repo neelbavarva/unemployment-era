@@ -1,4 +1,32 @@
+# macOS
 .DS_Store
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+bin/
+.kotlin/
+
+# Java build output
+*.class
+target/
+build/
+.gradle/
+
+# Logs / temp
+*.log
+*.tmp
+
+# Node / Vercel (only if you add web stuff later)
 node_modules/
-.vercel
-.claude
+.vercel/
+
+# Env / secrets
+.env
+.env.*
+
+# Editors
+.vscode/
