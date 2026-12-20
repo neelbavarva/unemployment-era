@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creational Patterns · practice</title>
+<style>
+:root{--bg:#191919;--s1:#202020;--s2:#262626;--s3:#2e2e2c;--t1:#ededed;--t2:#b4b2a9;--tm:#888780;--b:#333331;--bs:#4a4a47;
+--hl:#3d2a0a;--hlt:#fac775;--hlb:#ef9f27;--acc:#85b7eb;--accbg:#0c447c;--obj:#085041;--objb:#5dcaa5;--objt:#e1f5ee;
+--chg:#633806;--chgb:#ef9f27;--chgt:#faeeda;--ex:#501313;--ext:#f7c1c1;--exb:#e24b4a;--term:#0e0e0e;--termt:#c0dd97;--btn:#ededed;--btnt:#191919}
+:root[data-theme=light]{--bg:#fff;--s1:#f7f6f3;--s2:#fff;--s3:#f1efe8;--t1:#2c2c2a;--t2:#5f5e5a;--tm:#888780;--b:#e3e1da;--bs:#c9c7bf;
+--hl:#faeeda;--hlt:#633806;--hlb:#ba7517;--acc:#185fa5;--accbg:#e6f1fb;--obj:#e1f5ee;--objb:#0f6e56;--objt:#085041;
+--chg:#faeeda;--chgb:#ba7517;--chgt:#633806;--ex:#fcebeb;--ext:#791f1f;--exb:#e24b4a;--term:#1f1f1e;--termt:#c0dd97;--btn:#2c2c2a;--btnt:#fff}
+*{box-sizing:border-box}body{margin:0;padding:16px 18px 20px;background:var(--bg);color:var(--t1);font:14px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+button{font:inherit}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.pick{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+.pick.cur{background:var(--btn);color:var(--btnt);border-color:var(--btn)}.pick .cx{color:var(--exb);font-weight:700;margin-left:5px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}.title{font-size:17px;font-weight:600;margin:0}
+.tag{font-size:11.5px;color:var(--t2);background:var(--s3);padding:2px 8px;border-radius:6px}
+.desc{color:var(--t2);margin:2px 0 12px;font-size:13.5px}
+.layout{display:grid;grid-template-columns:minmax(320px,6fr) minmax(0,6fr);gap:16px;align-items:start}@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.code{border:1px solid var(--b);border-radius:12px;background:var(--s1);font-size:12.5px;line-height:1.8;padding:8px 0;overflow-x:auto;margin:0}
+.ln{padding:0 14px 0 6px;white-space:pre;color:var(--t2);border-left:3px solid transparent}.ln.on{background:var(--hl);color:var(--hlt);border-left-color:var(--hlb)}
+.ln .no{display:inline-block;width:22px;color:var(--tm);text-align:right;margin-right:12px;user-select:none}
+.term{background:var(--term);color:var(--termt);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:12.5px;min-height:56px}
+.term .pr{color:#888780}.term pre{margin:4px 0 0;font:inherit;white-space:pre-wrap}.term .crash{color:#f09595}.term .new{background:rgba(151,196,89,.18);border-radius:3px}
+.step{background:var(--s3);border-radius:12px;padding:12px 14px;margin:0 0 10px;border-left:4px solid var(--hlb)}
+.stepno{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tm);margin:0 0 3px}
+.stepq{font-size:15px;font-weight:600;margin:0 0 5px}.stepn{margin:0;line-height:1.6}
+.ctrl{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.btn{font-size:13px;padding:7px 15px;border-radius:8px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+.btn.pri{background:var(--btn);color:var(--btnt);border-color:var(--btn)}.btn:disabled{opacity:.35;cursor:default}
+.bar{display:flex;gap:3px;flex:1;min-width:120px}.seg{flex:1;height:7px;border-radius:4px;background:var(--b);cursor:pointer}.seg.done{background:var(--bs)}.seg.on{background:var(--hlb)}
+.cnt{font-size:12.5px;color:var(--t2)}
+.panel{border:1px solid var(--b);background:var(--s1);border-radius:12px;padding:9px 11px;margin:0 0 10px}
+.h{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tm);margin:0 0 7px}
+.vr{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:0 0 5px;flex-wrap:wrap}
+.vn{background:var(--s3);border-radius:6px;padding:2px 8px}.vt{color:var(--tm);font-size:11.5px}.vv{color:var(--t1)}
+.ref{color:var(--acc)}
+.objs{display:flex;flex-wrap:wrap;gap:8px}
+.ob{border:1px solid var(--objb);background:var(--obj);color:var(--objt);border-radius:10px;padding:6px 10px;font-size:12px;min-width:120px}
+.ob.chg{border-color:var(--chgb);background:var(--chg);color:var(--chgt)}.ob.gone{opacity:.4;border-style:dashed}
+.ob b{display:block;font-size:12.5px;margin:0 0 2px}.ob .f{display:block;white-space:pre}
+.none{font-size:12.5px;color:var(--tm);font-style:italic}
+.ce{border:1px solid var(--exb);background:var(--ex);color:var(--ext);border-radius:12px;padding:10px 12px;font-size:12.5px;white-space:pre-wrap}.ce .h{color:var(--ext)}
+.flash{outline:2px solid var(--hlb);outline-offset:2px}
+.foot{font-size:12px;color:var(--t2);margin:14px 0 0;border-top:1px solid var(--b);padding-top:10px}
+
+/* ---- tracker look ---- */
+:root{--bg:#1b1c1f;--s1:#151618;--s2:#1b1c1f;--s3:#212226;--t1:#ececee;--t2:#b5b6bc;--tm:#8b8c94;--b:#2a2b30;--bs:#3a3b41;
+  --btn:#ececee;--btnt:#0f1011;--term:#121315;--sel:#5b9bea;
+  --kw:#a98be8;--ty:#8ab8f0;--st:#58b56a;--nu:#f0b437;--co:#8b8c94;--fn:#f06a69;
+  --serif:'Fraunces','Iowan Old Style',Georgia,serif;--sans:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+:root[data-theme=light]{--bg:#ffffff;--s1:#fbfcf8;--s2:#ffffff;--s3:#f6f8f1;--t1:#161a16;--t2:#4b524b;--tm:#7c837a;--b:#e0e4d9;--bs:#c8cdc1;
+  --btn:#161a16;--btnt:#ffffff;--term:#121315;--sel:#2a78d6;
+  --kw:#7b4fc4;--ty:#1c5cab;--st:#2f7d3d;--nu:#a26a00;--co:#7c837a;--fn:#b8302f}
+html,body{overflow:hidden}
+body{font-family:var(--sans)!important;background:var(--bg);padding:16px 20px 18px}
+button,.pick,.chip,.tab{font-family:var(--sans)}
+h1,.title,.ttl{font-family:var(--serif);font-weight:500;letter-spacing:0}
+.title,.ttl{font-size:21px}
+h1{font-size:20px}
+.stepq,.sq{font-family:var(--serif);font-weight:500;font-size:16.5px}
+#tg,.top{display:none!important}
+.tk-k{color:var(--kw);font-weight:500}.tk-t{color:var(--ty)}.tk-s{color:var(--st)}.tk-n{color:var(--nu)}.tk-c{color:var(--co);font-style:italic}.tk-f{color:var(--fn)}
+.code .ln,.code>div{color:var(--t1)}
+.ln,.ln.on,.ln.err,.code>div,.code>div.cur{border-left:0!important;padding-left:9px}
+.step,.step.x{border-left:0!important;border:1px solid var(--b);border-radius:10px}
+.row,.row.chg{border-left:0!important}
+.simple{border-left:0!important;border:1px solid var(--b);border-radius:8px}
+.code,.term,.panel,.var,.m,.mem,.table{border-radius:10px}
+.term{border:1px solid #26272b}
+button{border-radius:6px}
+/* program chips: one row that scrolls sideways, no scrollbar */
+.chips,.tabs,.sc,.modes,.ops{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;
+  padding:1px 36px 3px 1px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.chips::-webkit-scrollbar,.tabs::-webkit-scrollbar,.sc::-webkit-scrollbar,.modes::-webkit-scrollbar,.ops::-webkit-scrollbar{display:none;width:0;height:0}
+.chips>*,.tabs>*,.sc>*,.modes>*,.ops>*{flex:none;white-space:nowrap}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><script>
+const KW=new Set('abstract assert boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long native new package private protected public return short static super switch synchronized this throw throws transient try void volatile while var record sealed yield true false null'.split(' '));
+const hx=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hl(line){
+  const re=/(\/\/.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d[\d_]*(?:\.\d+)?[lLfFdD]?\b)|([A-Za-z_]\w*)/g;let out='',at=0,m;
+  while((m=re.exec(line))){out+=hx(line.slice(at,m.index));const t=hx(m[0]);
+    if(m[1])out+='<span class="tk-c">'+t+'</span>';else if(m[2])out+='<span class="tk-s">'+t+'</span>';else if(m[3])out+='<span class="tk-n">'+t+'</span>';
+    else if(KW.has(m[4]))out+='<span class="tk-k">'+t+'</span>';else if(/^[A-Z]/.test(m[4]))out+='<span class="tk-t">'+t+'</span>';
+    else if(line[re.lastIndex]==='(')out+='<span class="tk-f">'+t+'</span>';else out+=t;at=re.lastIndex;}
+  return out+hx(line.slice(at));
+}
+</script></head><body>
+<div class="chips" id="chips"></div>
+<div class="head"><h1 class="title" id="title"></h1><span id="tags" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>
+<p class="desc" id="desc"></p>
+<div class="layout">
+<div><pre class="code mono" id="code"></pre><div class="term mono" id="term"></div></div>
+<div><div class="step"><p class="stepno" id="stepno"></p><p class="stepq" id="stepq"></p><p class="stepn" id="stepn"></p></div>
+<div class="ctrl"><button class="btn" id="prev">← Prev</button><button class="btn pri" id="next">Next →</button><div class="bar" id="bar"></div><span class="cnt" id="cnt"></span></div>
+<div id="panels"></div></div></div>
+<p class="foot" id="foot"></p>
+<script>
+const FOOT="Creational · Singleton = one instance, global access · Factory = callers ask for a product, never new a concrete class · Abstract Factory = families that must match · Builder = many optional parts, valid once built · Prototype = copy an existing object (shallow vs deep) · ✕ = compile-error case";
+const P=[{"name": "Singleton: one shared instance", "main": "Main", "tags": ["Singleton", "holder idiom"], "desc": "Lazy, thread-safe via the class-loading guarantee of a nested holder class.", "code": ["class Config {", "    private int reads = 0;", "    private Config() { System.out.println(\"Config created\"); }", "    private static class Holder { static final Config INSTANCE = new Config(); }", "    static Config get() { return Holder.INSTANCE; }", "    int read() { return ++reads; }", "}", "class Main {", "    public static void main(String[] args) {", "        System.out.println(\"app started\");", "        Config a = Config.get();", "        Config b = Config.get();", "        a.read();", "        System.out.println((a == b) + \" reads=\" + b.read());", "    }", "}"], "s": [{"l": 9, "q": "nothing created yet", "n": "Holder is a separate class: it is not loaded until someone touches it.", "o": "app started\n"}, {"l": 10, "q": "first get() loads Holder", "n": "The JVM initialises a class exactly once, under a lock. That gives lazy + thread-safe with no synchronized keyword.", "v": [["a", "Config", "→ #1"]], "h": [["#1", "Config", "reads = 0"]], "o": "Config created\n"}, {"l": 11, "q": "second get(): same object", "n": "", "v": [["a", "Config", "→ #1"], ["b", "Config", "→ #1"]]}, {"l": 13, "q": "shared state", "n": "A read through a is visible through b: one object.", "h": [["#1", "Config", "reads = 2", "c"]], "o": "true reads=2\n"}]}, {"name": "Singleton: private constructor", "main": "Main", "ce": 1, "cm": "has private access", "tags": ["Singleton", "compile error"], "desc": "The private constructor is what stops a second instance.", "code": ["class Config {", "    private static final Config INSTANCE = new Config();", "    private Config() { }", "    static Config get() { return INSTANCE; }", "}", "class Main {", "    public static void main(String[] args) {", "        Config c = new Config();", "    }", "}"], "s": [{"l": 2, "q": "only Config can call new Config()", "n": ""}, {"l": 7, "q": "javac refuses", "n": "Everyone else must go through get().", "ce": "Main.java:8: error: Config() has private access in Config"}]}, {"name": "Simple factory: callers never new", "main": "Main", "tags": ["Factory"], "desc": "One place maps a type to a class. Callers depend only on the interface.", "code": ["interface Notifier { String send(String msg); }", "class EmailNotifier implements Notifier { public String send(String m) { return \"EMAIL \" + m; } }", "class SmsNotifier implements Notifier { public String send(String m) { return \"SMS \" + m; } }", "class NotifierFactory {", "    static Notifier create(String channel) {", "        return switch (channel) {", "            case \"EMAIL\" -> new EmailNotifier();", "            case \"SMS\" -> new SmsNotifier();", "            default -> throw new IllegalArgumentException(\"unknown channel \" + channel);", "        };", "    }", "}", "class Main {", "    public static void main(String[] args) {", "        Notifier n = NotifierFactory.create(\"SMS\");", "        System.out.println(n.send(\"OTP 4821\"));", "        System.out.println(n.getClass().getSimpleName());", "    }", "}"], "s": [{"l": 4, "q": "the only place that knows concrete classes", "n": "Adding WhatsApp edits this one method; every caller stays the same."}, {"l": 14, "q": "caller asks for a product", "n": "", "v": [["n", "Notifier", "→ #1"]], "h": [["#1", "SmsNotifier", ""]]}, {"l": 15, "q": "", "n": "", "o": "SMS OTP 4821\nSmsNotifier\n"}]}, {"name": "Abstract Factory: matching families", "main": "Main", "tags": ["Abstract Factory"], "desc": "One factory per theme guarantees the button and checkbox always match.", "code": ["interface Button { String draw(); }", "interface Checkbox { String draw(); }", "interface UiFactory { Button button(); Checkbox checkbox(); }", "class DarkFactory implements UiFactory {", "    public Button button() { return () -> \"dark button\"; }", "    public Checkbox checkbox() { return () -> \"dark checkbox\"; }", "}", "class LightFactory implements UiFactory {", "    public Button button() { return () -> \"light button\"; }", "    public Checkbox checkbox() { return () -> \"light checkbox\"; }", "}", "class Screen {", "    private final Button b; private final Checkbox c;", "    Screen(UiFactory f) { b = f.button(); c = f.checkbox(); }", "    String render() { return b.draw() + \" + \" + c.draw(); }", "}", "class Main {", "    public static void main(String[] args) {", "        System.out.println(new Screen(new DarkFactory()).render());", "        System.out.println(new Screen(new LightFactory()).render());", "    }", "}"], "s": [{"l": 13, "q": "Screen gets one factory", "n": "It can only get parts from the same family, so a dark button with a light checkbox is impossible by construction."}, {"l": 18, "q": "dark family", "n": "", "o": "dark button + dark checkbox\n"}, {"l": 19, "q": "swap the whole family in one place", "n": "", "o": "light button + light checkbox\n"}]}, {"name": "Builder: optional parts, validated once", "main": "Main", "tags": ["Builder", "immutable"], "desc": "Readable construction, an immutable result, and validation before the object exists.", "code": ["class HttpRequest {", "    private final String url; private final String method; private final int timeoutMs;", "    private HttpRequest(Builder b) { url = b.url; method = b.method; timeoutMs = b.timeoutMs; }", "    public String toString() { return method + \" \" + url + \" (\" + timeoutMs + \"ms)\"; }", "    static Builder to(String url) { return new Builder(url); }", "    static class Builder {", "        private final String url; private String method = \"GET\"; private int timeoutMs = 3000;", "        private Builder(String url) { this.url = url; }", "        Builder method(String m) { this.method = m; return this; }", "        Builder timeout(int ms) { this.timeoutMs = ms; return this; }", "        HttpRequest build() {", "            if (timeoutMs <= 0) throw new IllegalStateException(\"timeout must be > 0\");", "            return new HttpRequest(this);", "        }", "    }", "}", "class Main {", "    public static void main(String[] args) {", "        System.out.println(HttpRequest.to(\"/pay\").method(\"POST\").timeout(500).build());", "        System.out.println(HttpRequest.to(\"/health\").build());", "        HttpRequest.to(\"/x\").timeout(0).build();", "    }", "}"], "s": [{"l": 18, "q": "set only what you care about", "n": "Each call names the field it sets, unlike new HttpRequest(\"/pay\", \"POST\", 500, ...).", "o": "POST /pay (500ms)\n"}, {"l": 19, "q": "defaults for the rest", "n": "", "o": "GET /health (3000ms)\n"}, {"l": 11, "q": "build() validates first", "n": "An invalid HttpRequest is never created, and once created it can't change (all fields final).", "o": "!Exception in thread \"main\" java.lang.IllegalStateException: timeout must be > 0\n"}]}, {"name": "Prototype: shallow copy shares state", "main": "Main", "tags": ["Prototype", "shallow copy"], "desc": "Copying the fields copies the arrow to the list, not the list.", "code": ["import java.util.*;", "class Template {", "    String name; List<String> sections;", "    Template(String name, List<String> sections) { this.name = name; this.sections = sections; }", "    Template shallowCopy() { return new Template(name, sections); }", "}", "class Main {", "    public static void main(String[] args) {", "        Template base = new Template(\"invoice\", new ArrayList<>(List.of(\"header\")));", "        Template copy = base.shallowCopy();", "        copy.sections.add(\"footer\");", "        System.out.println(base.sections);", "    }", "}"], "s": [{"l": 8, "q": "the prototype", "n": "", "v": [["base", "Template", "→ #1"]], "h": [["#1", "Template", "sections → #2"], ["#2", "ArrayList", "[header]"]]}, {"l": 9, "q": "new object, same list", "n": "The field held an arrow, so the arrow was copied.", "v": [["base", "Template", "→ #1"], ["copy", "Template", "→ #3"]], "h": [["#1", "Template", "sections → #2"], ["#2", "ArrayList", "[header]"], ["#3", "Template", "sections → #2"]]}, {"l": 10, "q": "change the copy", "n": "", "h": [["#1", "Template", "sections → #2"], ["#2", "ArrayList", "[header, footer]", "c"], ["#3", "Template", "sections → #2"]]}, {"l": 11, "q": "the original changed too", "n": "", "o": "[header, footer]\n"}]}, {"name": "Prototype: deep copy", "main": "Main", "tags": ["Prototype", "deep copy"], "desc": "Copy mutable fields too, so the copy is independent.", "code": ["import java.util.*;", "class Template {", "    String name; List<String> sections;", "    Template(String name, List<String> sections) { this.name = name; this.sections = sections; }", "    Template deepCopy() { return new Template(name, new ArrayList<>(sections)); }", "}", "class Main {", "    public static void main(String[] args) {", "        Template base = new Template(\"invoice\", new ArrayList<>(List.of(\"header\")));", "        Template copy = base.deepCopy();", "        copy.sections.add(\"footer\");", "        System.out.println(base.sections + \" \" + copy.sections);", "    }", "}"], "s": [{"l": 9, "q": "a new list for the copy", "n": "Strings are immutable, so sharing them is safe; the mutable list is not.", "h": [["#1", "Template", "sections → #2"], ["#2", "ArrayList", "[header]"], ["#3", "Template", "sections → #4"], ["#4", "ArrayList", "[header]"]]}, {"l": 10, "q": "only the copy changes", "n": "", "h": [["#1", "Template", "sections → #2"], ["#2", "ArrayList", "[header]"], ["#3", "Template", "sections → #4"], ["#4", "ArrayList", "[header, footer]", "c"]], "o": "[header] [header, footer]\n"}]}];
+let p=0,i=0;const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function state(pr,k){let v=[],h=[],out='',outNew='',ce=null,pv=null,ph=null;
+for(let j=0;j<=k;j++){const s=pr.s[j];pv=v;ph=h;if(s.v!==undefined)v=s.v;if(s.h!==undefined)h=s.h;if(s.ce!==undefined)ce=s.ce;if(s.o){out+=s.o;if(j===k)outNew=s.o;}}
+return{v,h,out,outNew,ce,vChg:JSON.stringify(v)!==JSON.stringify(pv),hChg:JSON.stringify(h)!==JSON.stringify(ph)};}
+function lines(t,cls){return t.split('\n').map((ln,ix,arr)=>{if(ix===arr.length-1&&ln==='')return '';const c=ln.startsWith('!')?'crash':'';return '<span class="'+[c,cls].filter(Boolean).join(' ')+'">'+esc(ln.replace(/^!/,''))+'</span>\n';}).join('');}
+function render(){const pr=P[p],st=pr.s[i],S=state(pr,i);
+$('chips').innerHTML=P.map((x,k)=>'<button class="pick'+(k===p?' cur':'')+'" data-k="'+k+'">'+(k+1)+' · '+esc(x.name)+(x.ce?'<span class="cx" title="compile error case">✕</span>':'')+'</button>').join('');
+$('chips').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{p=+b.dataset.k;i=0;render();});
+$('title').textContent=pr.name;$('tags').innerHTML=(pr.tags||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('');$('desc').textContent=pr.desc;
+let n=0;$('code').innerHTML=pr.code.map((c,k)=>{n++;return '<div class="ln'+(k===st.l?' on':'')+'"><span class="no">'+n+'</span>'+hl(c)+'</div>';}).join('');
+const old=S.out.slice(0,S.out.length-S.outNew.length);
+let t='<span class="pr">$ '+(pr.ce?'javac':'java '+esc(pr.main))+'</span><pre>';
+if(S.ce)t+='<span class="crash">'+esc(S.ce)+'</span>';else t+=lines(old,'')+lines(S.outNew,'new')+(S.out?'':'<span class="pr">(no output yet)</span>');$('term').innerHTML=t+'</pre>';
+$('stepno').textContent='Step '+(i+1)+' of '+pr.s.length;$('stepq').textContent=st.q;$('stepn').textContent=st.n;
+let ph='';
+if(S.ce)ph='<div class="ce mono"><p class="h">compile error · the program never runs</p>'+esc(S.ce)+'</div>';
+else{ph+='<div class="panel'+(S.vChg&&S.v.length?' flash':'')+'"><p class="h">variables</p>'+(S.v.length?S.v.map(x=>'<div class="vr mono"><span class="vn">'+esc(x[0])+'</span><span class="vt">'+esc(x[1])+'</span><span class="vv'+(String(x[2]).startsWith('→')?' ref':'')+'">'+esc(x[2])+'</span></div>').join(''):'<p class="none">none yet</p>')+'</div>';
+ph+='<div class="panel'+(S.hChg&&S.h.length?' flash':'')+'"><p class="h">heap objects</p>'+(S.h.length?'<div class="objs">'+S.h.map(o=>'<div class="ob mono'+(o[3]==='c'?' chg':o[3]==='g'?' gone':'')+'"><b>'+esc(o[0])+' · '+esc(o[1])+'</b>'+(o[2]?'<span class="f">'+esc(o[2])+'</span>':'')+'</div>').join('')+'</div>':'<p class="none">none yet</p>')+'</div>';}
+$('panels').innerHTML=ph;
+$('prev').disabled=i===0;$('next').disabled=i===pr.s.length-1;$('cnt').textContent=(i+1)+' / '+pr.s.length;
+$('bar').innerHTML=pr.s.map((_,k)=>'<span class="seg'+(k===i?' on':k<i?' done':'')+'" data-k="'+k+'"></span>').join('');
+$('bar').querySelectorAll('.seg').forEach(d=>d.onclick=()=>{i=+d.dataset.k;render();});}
+$('next').onclick=()=>{if(i<P[p].s.length-1){i++;render();}};$('prev').onclick=()=>{if(i>0){i--;render();}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('next').click();}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click();}});
+$('foot').textContent=FOOT;render();
+</script><script>
+(()=>{const name=typeof render==='function'?'render':typeof draw==='function'?'draw':null;if(!name)return;
+const rows=()=>[...document.querySelectorAll('.chips,.tabs,.sc,.modes,.ops')];
+const orig=window[name];
+window[name]=function(){const keep=rows().map(r=>r.scrollLeft);const out=orig.apply(this,arguments);
+  rows().forEach((r,n)=>{r.scrollLeft=keep[n]||0;const b=r.querySelector('.cur,.on');
+    if(b&&(b.offsetLeft<r.scrollLeft||b.offsetLeft+b.offsetWidth>r.scrollLeft+r.clientWidth-30))r.scrollLeft=b.offsetLeft-r.clientWidth/2+b.offsetWidth/2;});
+  return out;};
+new MutationObserver(()=>requestAnimationFrame(()=>{try{window[name]()}catch(e){}})).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();
+</script></body></html>

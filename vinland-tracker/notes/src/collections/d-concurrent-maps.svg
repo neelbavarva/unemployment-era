@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="780" viewBox="0 0 770 390" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#ef9f27" stroke-width="1.6"/></marker></defs>
+<rect width="770" height="390" rx="14" fill="#191919"/>
+<text x="24" y="32" fill="#ededed" font-size="15" font-weight="600">#26 HashMap vs Hashtable vs ConcurrentHashMap: how they lock</text>
+<text x="24" y="62" fill="#b4b2a9" font-size="12.5" text-anchor="start">4 threads, same map. Who waits?</text>
+<rect x="24" y="78" width="230" height="46" rx="8" fill="#712b13" stroke="#f0997b"/>
+<text x="139.0" y="96.7" fill="#faece7" font-size="12" text-anchor="middle" font-weight="600">HashMap</text>
+<text x="139.0" y="113.7" fill="#f0997b" font-size="12" text-anchor="middle">no lock</text>
+<rect x="34" y="140" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="79.0" y="155.8" fill="#ededed" font-size="11" text-anchor="middle">bucket 0</text>
+<rect x="154" y="140" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="199.0" y="155.8" fill="#ededed" font-size="11" text-anchor="middle">T1 writes</text>
+<rect x="34" y="170" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="79.0" y="185.8" fill="#ededed" font-size="11" text-anchor="middle">bucket 1</text>
+<rect x="154" y="170" width="90" height="24" rx="8" fill="#501313" stroke="#e24b4a"/>
+<text x="199.0" y="185.8" fill="#f7c1c1" font-size="11" text-anchor="middle">T2 writes</text>
+<rect x="34" y="200" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="79.0" y="215.8" fill="#ededed" font-size="11" text-anchor="middle">bucket 2</text>
+<rect x="154" y="200" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="199.0" y="215.8" fill="#ededed" font-size="11" text-anchor="middle">T3 writes</text>
+<rect x="34" y="230" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="79.0" y="245.8" fill="#ededed" font-size="11" text-anchor="middle">bucket 3</text>
+<rect x="154" y="230" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="199.0" y="245.8" fill="#ededed" font-size="11" text-anchor="middle">T4 writes</text>
+<text x="139" y="282" fill="#ededed" font-size="12" text-anchor="middle" font-weight="600">writers collide</text>
+<text x="139" y="300" fill="#b4b2a9" font-size="11.5" text-anchor="middle">lost entries, wrong size</text>
+<rect x="270" y="78" width="230" height="46" rx="8" fill="#633806" stroke="#ef9f27"/>
+<text x="385.0" y="96.7" fill="#faeeda" font-size="12" text-anchor="middle" font-weight="600">Hashtable</text>
+<text x="385.0" y="113.7" fill="#ef9f27" font-size="12" text-anchor="middle">ONE lock for the whole table</text>
+<rect x="280" y="140" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="325.0" y="155.8" fill="#ededed" font-size="11" text-anchor="middle">bucket 0</text>
+<rect x="280" y="170" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="325.0" y="185.8" fill="#ededed" font-size="11" text-anchor="middle">bucket 1</text>
+<rect x="280" y="200" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="325.0" y="215.8" fill="#ededed" font-size="11" text-anchor="middle">bucket 2</text>
+<rect x="280" y="230" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="325.0" y="245.8" fill="#ededed" font-size="11" text-anchor="middle">bucket 3</text>
+<rect x="274" y="134" width="104" height="122" rx="10" fill="none" stroke="#ef9f27" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="400" y="140" width="90" height="24" rx="8" fill="#173404" stroke="#97c459"/>
+<text x="445.0" y="155.8" fill="#c0dd97" font-size="11" text-anchor="middle">T1 has lock</text>
+<rect x="400" y="170" width="90" height="24" rx="8" fill="#633806" stroke="#ef9f27"/>
+<text x="445.0" y="185.8" fill="#faeeda" font-size="11" text-anchor="middle">T2 waits</text>
+<rect x="400" y="200" width="90" height="24" rx="8" fill="#633806" stroke="#ef9f27"/>
+<text x="445.0" y="215.8" fill="#faeeda" font-size="11" text-anchor="middle">T3 waits</text>
+<rect x="400" y="230" width="90" height="24" rx="8" fill="#633806" stroke="#ef9f27"/>
+<text x="445.0" y="245.8" fill="#faeeda" font-size="11" text-anchor="middle">T4 waits</text>
+<text x="385" y="282" fill="#ededed" font-size="12" text-anchor="middle" font-weight="600">everyone queues</text>
+<text x="385" y="300" fill="#b4b2a9" font-size="11.5" text-anchor="middle">even readers wait</text>
+<rect x="516" y="78" width="230" height="46" rx="8" fill="#085041" stroke="#5dcaa5"/>
+<text x="631.0" y="96.7" fill="#e1f5ee" font-size="12" text-anchor="middle" font-weight="600">ConcurrentHashMap</text>
+<text x="631.0" y="113.7" fill="#5dcaa5" font-size="12" text-anchor="middle">a lock per bucket · reads lock-free</text>
+<rect x="526" y="140" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="571.0" y="155.8" fill="#ededed" font-size="11" text-anchor="middle">bucket 0</text>
+<rect x="646" y="140" width="90" height="24" rx="8" fill="#173404" stroke="#97c459"/>
+<text x="691.0" y="155.8" fill="#c0dd97" font-size="11" text-anchor="middle">T1 has lock</text>
+<rect x="526" y="170" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="571.0" y="185.8" fill="#ededed" font-size="11" text-anchor="middle">bucket 1</text>
+<rect x="646" y="170" width="90" height="24" rx="8" fill="#173404" stroke="#97c459"/>
+<text x="691.0" y="185.8" fill="#c0dd97" font-size="11" text-anchor="middle">T2 has lock</text>
+<rect x="526" y="200" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="571.0" y="215.8" fill="#ededed" font-size="11" text-anchor="middle">bucket 2</text>
+<rect x="646" y="200" width="90" height="24" rx="8" fill="#633806" stroke="#ef9f27"/>
+<text x="691.0" y="215.8" fill="#faeeda" font-size="11" text-anchor="middle">T3 waits</text>
+<rect x="526" y="230" width="90" height="24" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="571.0" y="245.8" fill="#ededed" font-size="11" text-anchor="middle">bucket 3</text>
+<rect x="646" y="230" width="90" height="24" rx="8" fill="#173404" stroke="#97c459"/>
+<text x="691.0" y="245.8" fill="#c0dd97" font-size="11" text-anchor="middle">T4 has lock</text>
+<text x="631" y="282" fill="#ededed" font-size="12" text-anchor="middle" font-weight="600">different buckets → parallel</text>
+<text x="631" y="300" fill="#b4b2a9" font-size="11.5" text-anchor="middle">same bucket → wait</text>
+<rect x="24" y="320" width="722" height="46" rx="8" fill="#26215c" stroke="#afa9ec"/>
+<text x="385.0" y="338.7" fill="#eeedfe" font-size="12" text-anchor="middle" font-weight="600">Thread-safe METHODS ≠ thread-safe CODE</text>
+<text x="385.0" y="355.7" fill="#afa9ec" font-size="12" text-anchor="middle">put(k, get(k) + 1) is two calls with a gap → lost updates on all three → use merge / compute / putIfAbsent</text>
+</svg>

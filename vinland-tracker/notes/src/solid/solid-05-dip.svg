@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="660" viewBox="0 0 760 330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#b4b2a9"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#e57373"/></marker>
+<marker id="tri" viewBox="0 0 12 12" refX="11.5" refY="6" markerWidth="13" markerHeight="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5,0.5 L11.5,6 L0.5,11.5 z" fill="#191919" stroke="#b4b2a9" stroke-width="1.3" stroke-dasharray="none"/></marker>
+</defs>
+<rect width="760" height="330" rx="14" fill="#191919"/>
+<text x="24" y="30" fill="#ededed" font-size="15" font-weight="600">DIP: business logic and details both depend on an interface</text>
+<rect x="24" y="60" width="300" height="200" rx="12" fill="none" stroke="#e57373" stroke-dasharray="5 4"/>
+<text x="36" y="78" fill="#e57373" font-size="11.5" text-anchor="start" font-weight="600">✗ arrow points DOWN to a detail</text>
+<rect x="74" y="96" width="200" height="44" rx="7" fill="#0d3a5c" stroke="#6ab0e8" stroke-width="1.2"/>
+<text x="174.0" y="114.07" fill="#e3f1fc" font-size="12" text-anchor="middle" font-weight="600">OrderService</text>
+<text x="174.0" y="130.57" fill="#e3f1fc" font-size="12" text-anchor="middle">business logic</text>
+<rect x="74" y="196" width="200" height="44" rx="7" fill="#2e2e2c" stroke="#888780" stroke-width="1.2"/>
+<text x="174.0" y="214.07" fill="#ededed" font-size="12" text-anchor="middle" font-weight="600">EmailSender</text>
+<text x="174.0" y="230.57" fill="#ededed" font-size="12" text-anchor="middle">detail</text>
+<polyline points="174,140 174,194" fill="none" stroke="#e57373" stroke-width="1.4" marker-end="url(#ahr)"/>
+<rect x="114.25" y="161.5" width="119.48" height="16.5" rx="4" fill="#191919" opacity="0.92"/>
+<text x="174" y="173" fill="#e57373" font-size="11.5" text-anchor="middle">new EmailSender()</text>
+<rect x="350" y="60" width="386" height="200" rx="12" fill="none" stroke="#5dcaa5" stroke-dasharray="5 4"/>
+<text x="362" y="78" fill="#5dcaa5" font-size="11.5" text-anchor="start" font-weight="600">✓ both point to the abstraction</text>
+<rect x="443" y="86" width="200" height="40" rx="7" fill="#0d3a5c" stroke="#6ab0e8" stroke-width="1.2"/>
+<text x="543.0" y="110.5" fill="#e3f1fc" font-size="12.5" text-anchor="middle" font-weight="600">OrderService</text>
+<rect x="443" y="146" width="200" height="40" rx="7" fill="#2e2e2c" stroke="#888780" stroke-width="1.2"/>
+<text x="543.0" y="162.14" fill="#ededed" font-size="11.5" text-anchor="middle" font-weight="600">NotificationSender</text>
+<text x="543.0" y="178.14" fill="#ededed" font-size="11.5" text-anchor="middle">«interface» owned by business</text>
+<rect x="380" y="214" width="150" height="34" rx="7" fill="#085041" stroke="#5dcaa5" stroke-width="1.2"/>
+<text x="455.0" y="235.5" fill="#e1f5ee" font-size="12.5" text-anchor="middle">EmailSender</text>
+<rect x="556" y="214" width="150" height="34" rx="7" fill="#085041" stroke="#5dcaa5" stroke-width="1.2"/>
+<text x="631.0" y="235.5" fill="#e1f5ee" font-size="12.5" text-anchor="middle">SmsSender</text>
+<polyline points="543,126 543,144" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#ah)"/>
+<polyline points="455,214 455,200 520,200 520,187" fill="none" stroke="#9b9a94" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#tri)"/>
+<polyline points="631,214 631,200 566,200 566,187" fill="none" stroke="#9b9a94" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#tri)"/>
+<line x1="24" y1="276" x2="736" y2="276" stroke="#333331"/>
+<text x="24" y="298" fill="#ededed" font-size="12.5" text-anchor="start">Details now point UP to the interface = the &quot;inversion&quot; · inject the implementation via the constructor</text>
+<text x="24" y="318" fill="#c0dd97" font-size="12.5" text-anchor="start">Wins: swap Email → SMS without touching OrderService · unit test with a fake sender (even a lambda)</text>
+</svg>

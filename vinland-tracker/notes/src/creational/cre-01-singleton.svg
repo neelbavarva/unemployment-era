@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="640" viewBox="0 0 760 320" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#b4b2a9"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#5dcaa5"/></marker>
+</defs>
+<rect width="760" height="320" rx="14" fill="#191919"/>
+<text x="24" y="30" fill="#ededed" font-size="15" font-weight="600">Singleton: everyone gets the SAME object</text>
+<rect x="24" y="70" width="150" height="40" rx="7" fill="#2e2e2c" stroke="#888780" stroke-width="1.2"/>
+<text x="99.0" y="94.5" fill="#ededed" font-size="12.5" text-anchor="middle">OrderService</text>
+<polyline points="174,90 268,146" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="24" y="126" width="150" height="40" rx="7" fill="#2e2e2c" stroke="#888780" stroke-width="1.2"/>
+<text x="99.0" y="150.5" fill="#ededed" font-size="12.5" text-anchor="middle">PaymentService</text>
+<polyline points="174,146 268,146" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="24" y="182" width="150" height="40" rx="7" fill="#2e2e2c" stroke="#888780" stroke-width="1.2"/>
+<text x="99.0" y="206.5" fill="#ededed" font-size="12.5" text-anchor="middle">AuditLogger</text>
+<polyline points="174,202 268,146" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="270" y="116" width="200" height="60" rx="7" fill="#0d3a5c" stroke="#6ab0e8" stroke-width="1.2"/>
+<text x="370.0" y="142.0" fill="#e3f1fc" font-size="12.5" text-anchor="middle" font-weight="600">ConfigManager</text>
+<text x="370.0" y="159.0" fill="#e3f1fc" font-size="12.5" text-anchor="middle">.getInstance()</text>
+<rect x="560" y="106" width="176" height="80" rx="7" fill="#085041" stroke="#5dcaa5" stroke-width="1.2"/>
+<text x="648.0" y="133.82" fill="#e1f5ee" font-size="12" text-anchor="middle" font-weight="600">the ONLY instance</text>
+<text x="648.0" y="150.32" fill="#e1f5ee" font-size="12" text-anchor="middle">private static</text>
+<text x="648.0" y="166.82" fill="#e1f5ee" font-size="12" text-anchor="middle">ConfigManager INSTANCE</text>
+<polyline points="470,146 558,146" fill="none" stroke="#5dcaa5" stroke-width="1.4" marker-end="url(#ahg)"/>
+<rect x="483.24" y="125.5" width="61.52" height="16.5" rx="4" fill="#191919" opacity="0.92"/>
+<text x="514" y="137" fill="#9fe1cb" font-size="11.5" text-anchor="middle">same one</text>
+<rect x="270" y="216" width="200" height="40" rx="7" fill="#5a1616" stroke="#e57373" stroke-width="1.2"/>
+<text x="370.0" y="240.32" fill="#fde8e8" font-size="12" text-anchor="middle">new ConfigManager()  ✗</text>
+<text x="370" y="272" fill="#e57373" font-size="11.5" text-anchor="middle">private constructor blocks it</text>
+<line x1="24" y1="288" x2="736" y2="288" stroke="#333331"/>
+<text x="24" y="310" fill="#ededed" font-size="12.5">Recipe: private constructor + private static instance + public static getInstance()</text>
+</svg>

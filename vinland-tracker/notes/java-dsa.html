@@ -1,0 +1,617 @@
+<div class="note-intro"><aside class="co co-note cl-gray"><div class="co-body"><p><b>Java for DSA</b>: writing DSA code in Java without fighting the language. Every section: ⚡ <b>TL;DR</b> <span class="ar">→</span> 🧒 simple version <span class="ar">→</span> diagram <span class="ar">→</span> 🔍 step by step <span class="ar">→</span> 🧪 <b>step-throughs</b> (real Java, traced line by line, nodes drawn with their #id) <span class="ar">→</span> ⚠️ <b>Gotchas</b> <span class="ar">→</span> 🎤 pattern to remember</p></div></aside></div>
+<section id="n-9-1" class="note card" data-title="Java DSA Toolkit"><div class="note-head"><span class="note-no">01</span><h2>Java DSA Toolkit</h2></div><div class="note-body"><aside class="co co-tldr co-points"><p class="co-label">TL;DR</p><ul class="points"><li><span>stack & queue <span class="ar">→</span> <b>ArrayDeque</b></span></li><li><span>"always give me the smallest / largest" <span class="ar">→</span> <b>PriorityQueue</b></span></li><li><span>counting <span class="ar">→</span> <b>getOrDefault</b> / <b>merge</b></span></li><li><span>grouping into lists <span class="ar">→</span> <b>computeIfAbsent</b></span></li></ul></aside>
+<h3 class="sub">ArrayDeque: one class, two ends</h3>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">Stack uses only the head <span class="sep">·</span> queue adds at the tail, removes from the head</span></figcaption><div class="dg-frame"><svg id="dg-arraydequeends" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 680 300"><style>#dg-arraydequeends text{font-family:var(--font)}#dg-arraydequeends .th{font-size:14px;font-weight:600;fill:var(--dg-ededed)}#dg-arraydequeends .ts{font-size:12px;fill:var(--dg-b4b2a9)}#dg-arraydequeends rect{stroke-width:1}#dg-arraydequeends .p{fill:var(--dg-26215c);stroke:var(--dg-7f77dd)}#dg-arraydequeends .p1{fill:var(--dg-eeedfe)}#dg-arraydequeends .g{fill:var(--dg-04342c);stroke:var(--dg-1d9e75)}#dg-arraydequeends .g1{fill:var(--dg-e1f5ee)}#dg-arraydequeends .c{fill:var(--dg-4a1b0c);stroke:var(--dg-d85a30)}#dg-arraydequeends .c1{fill:var(--dg-faece7)}#dg-arraydequeends .n{fill:var(--dg-2c2c2a);stroke:var(--dg-5f5e5a)}#dg-arraydequeends .n1{fill:var(--dg-f1efe8)}</style>
+<defs><marker id="dg-arraydequeends-pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke:var(--dg-afa9ec)"/></marker><marker id="dg-arraydequeends-ca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke:var(--dg-f0997b)"/></marker><marker id="dg-arraydequeends-ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke:var(--dg-5dcaa5)"/></marker></defs>
+<rect width="680" height="300" rx="14" style="fill:var(--dg-1e1e1e)"/>
+<text class="th" x="40" y="34">As a stack (Deque)</text>
+<rect class="p" x="140" y="60" width="150" height="44" rx="6"/><text class="th p1" x="215" y="82" text-anchor="middle" dominant-baseline="central">push / pop / peek</text>
+<line x1="292" y1="82" x2="348" y2="82" stroke-width="1.5" marker-start="url(#dg-arraydequeends-pa)" marker-end="url(#dg-arraydequeends-pa)" style="stroke:var(--dg-afa9ec)"/>
+<text class="ts" x="380" y="54" text-anchor="middle">head</text>
+<rect class="g" x="352" y="62" width="56" height="40" rx="4"/><text class="th g1" x="380" y="82" text-anchor="middle" dominant-baseline="central">3</text>
+<rect class="n" x="414" y="62" width="56" height="40" rx="4"/><text class="th n1" x="442" y="82" text-anchor="middle" dominant-baseline="central">2</text>
+<rect class="n" x="476" y="62" width="56" height="40" rx="4"/><text class="th n1" x="504" y="82" text-anchor="middle" dominant-baseline="central">1</text>
+<text class="ts" x="504" y="122" text-anchor="middle">tail (unused)</text>
+<text class="th" x="40" y="170">As a queue (Queue)</text>
+<rect class="c" x="140" y="196" width="150" height="44" rx="6"/><text class="th c1" x="215" y="218" text-anchor="middle" dominant-baseline="central">poll / peek</text>
+<line x1="348" y1="218" x2="296" y2="218" stroke-width="1.5" marker-end="url(#dg-arraydequeends-ca)" style="stroke:var(--dg-f0997b)"/>
+<text class="ts" x="380" y="190" text-anchor="middle">head</text>
+<rect class="g" x="352" y="198" width="56" height="40" rx="4"/><text class="th g1" x="380" y="218" text-anchor="middle" dominant-baseline="central">1</text>
+<rect class="n" x="414" y="198" width="56" height="40" rx="4"/><text class="th n1" x="442" y="218" text-anchor="middle" dominant-baseline="central">2</text>
+<rect class="n" x="476" y="198" width="56" height="40" rx="4"/><text class="th n1" x="504" y="218" text-anchor="middle" dominant-baseline="central">3</text>
+<text class="ts" x="504" y="190" text-anchor="middle">tail</text>
+<line x1="586" y1="218" x2="538" y2="218" stroke-width="1.5" marker-end="url(#dg-arraydequeends-ga)" style="stroke:var(--dg-5dcaa5)"/>
+<rect class="g" x="588" y="196" width="60" height="44" rx="6"/><text class="th g1" x="618" y="218" text-anchor="middle" dominant-baseline="central">offer</text>
+<text class="ts" x="340" y="276" text-anchor="middle">both added 1, 2, 3 · stack → 3 out first · queue → 1 out first</text>
+</svg></div></figure>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-t">Deque</span>&lt;<span class="tk-t">Integer</span>&gt; stack = <span class="tk-k">new</span> <span class="tk-t">ArrayDeque</span>&lt;&gt;();  <span class="tk-c">// stack → declare as Deque</span></span><span class="ln"><span class="tk-t">Queue</span>&lt;<span class="tk-t">Integer</span>&gt; q     = <span class="tk-k">new</span> <span class="tk-t">ArrayDeque</span>&lt;&gt;();  <span class="tk-c">// queue → declare as Queue (q.push() won't compile)</span></span></code></pre></figure>
+<div class="tbl"><table><thead><tr><th>Job</th><th>Stack</th><th>Queue</th><th>End</th><th>On empty</th></tr></thead><tbody><tr><td>add</td><td><code>push(x)</code> = <code>addFirst</code></td><td><code>offer(x)</code> = <code>offerLast</code></td><td>head / <b>tail</b></td><td>—</td></tr><tr><td>remove</td><td><code>pop()</code></td><td><code>poll()</code></td><td>head</td><td><code>pop</code> <span class="ar">→</span> <b>NoSuchElementException</b> <span class="sep">·</span> <code>poll</code> <span class="ar">→</span> <b>null</b></td></tr><tr><td>look</td><td><code>peek()</code></td><td><code>peek()</code></td><td>head</td><td><b>null</b></td></tr></tbody></table></div>
+<ul><li>Inside <span class="ar">→</span> circular array, <code>head</code> / <code>tail</code> are indexes that wrap <span class="ar">→</span> every op <b>O(1)</b></li><li>ArrayDeque implements <code>Deque</code> (which extends <code>Queue</code>) <span class="ar">→</span> stack and queue are two <b>ways of using</b> the same object</li><li>Not <code>Stack</code> (old, <code>synchronized</code>, extends <code>Vector</code>) <span class="sep">·</span> not <code>LinkedList</code> (node per element, cache-unfriendly)</li></ul>
+<h3 class="sub">PriorityQueue: smallest out first</h3>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">Binary heap: only the root is guaranteed smallest <span class="sep">·</span> stored as an array</span></figcaption><div class="dg-frame"><svg id="dg-pqminheap" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 680 290"><style>#dg-pqminheap text{font-family:var(--font)}#dg-pqminheap .th{font-size:14px;font-weight:600;fill:var(--dg-ededed)}#dg-pqminheap .ts{font-size:12px;fill:var(--dg-b4b2a9)}#dg-pqminheap .g{fill:var(--dg-04342c);stroke:var(--dg-1d9e75)}#dg-pqminheap .g1{fill:var(--dg-e1f5ee)}#dg-pqminheap .c{fill:var(--dg-4a1b0c);stroke:var(--dg-d85a30);stroke-width:1.5}#dg-pqminheap .c1{fill:var(--dg-faece7)}</style>
+<rect width="680" height="290" rx="14" style="fill:var(--dg-1e1e1e)"/>
+<g stroke-width="1" style="stroke:var(--dg-5f5e5a)"><line x1="186" y1="80" x2="134" y2="124"/><line x1="214" y1="80" x2="266" y2="124"/><line x1="106" y1="160" x2="84" y2="202"/></g>
+<circle class="c" cx="200" cy="64" r="22"/><text class="th c1" x="200" y="64" text-anchor="middle" dominant-baseline="central">1</text>
+<circle class="g" cx="120" cy="142" r="22"/><text class="th g1" x="120" y="142" text-anchor="middle" dominant-baseline="central">3</text>
+<circle class="g" cx="280" cy="142" r="22"/><text class="th g1" x="280" y="142" text-anchor="middle" dominant-baseline="central">8</text>
+<circle class="g" cx="76" cy="222" r="22"/><text class="th g1" x="76" y="222" text-anchor="middle" dominant-baseline="central">5</text>
+<text class="ts" x="232" y="40" dominant-baseline="central">root = smallest → peek / poll</text>
+<text class="ts" x="160" y="264" text-anchor="middle">parent ≤ children, siblings unordered</text>
+<text class="th" x="400" y="100">Stored as an array</text>
+<rect class="c" x="400" y="120" width="48" height="44" rx="4"/><text class="th c1" x="424" y="142" text-anchor="middle" dominant-baseline="central">1</text>
+<rect class="g" x="454" y="120" width="48" height="44" rx="4"/><text class="th g1" x="478" y="142" text-anchor="middle" dominant-baseline="central">3</text>
+<rect class="g" x="508" y="120" width="48" height="44" rx="4"/><text class="th g1" x="532" y="142" text-anchor="middle" dominant-baseline="central">8</text>
+<rect class="g" x="562" y="120" width="48" height="44" rx="4"/><text class="th g1" x="586" y="142" text-anchor="middle" dominant-baseline="central">5</text>
+<g class="ts" text-anchor="middle"><text x="424" y="182">[0]</text><text x="478" y="182">[1]</text><text x="532" y="182">[2]</text><text x="586" y="182">[3]</text></g>
+<text class="ts" x="400" y="216">offer 5,1,8,3 → println(pq) = [1, 3, 8, 5] (not sorted)</text>
+</svg></div></figure>
+<div class="tbl"><table><thead><tr><th>Op</th><th>Cost</th></tr></thead><tbody><tr><td><code>offer</code> / <code>poll</code></td><td>O(log n) <span class="ar">→</span> bubble up / sink down</td></tr><tr><td><code>peek</code></td><td>O(1) <span class="ar">→</span> reads <code>[0]</code></td></tr><tr><td><code>contains</code> / <code>remove(x)</code></td><td>O(n)</td></tr></tbody></table></div>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-k">new</span> <span class="tk-t">PriorityQueue</span>&lt;&gt;();                                        <span class="tk-c">// min-heap (default)</span></span><span class="ln"><span class="tk-k">new</span> <span class="tk-t">PriorityQueue</span>&lt;&gt;((a, b) -&gt; <span class="tk-t">Integer</span>.<span class="tk-f">compare</span>(b, a));         <span class="tk-c">// max-heap</span></span><span class="ln"><span class="tk-k">new</span> <span class="tk-t">PriorityQueue</span>&lt;&gt;(<span class="tk-t">Collections</span>.<span class="tk-f">reverseOrder</span>());              <span class="tk-c">// max-heap</span></span><span class="ln"></span><span class="ln"><span class="tk-c">// int[] {priority, id} → compare only [0], [1] rides along</span></span><span class="ln"><span class="tk-k">new</span> <span class="tk-t">PriorityQueue</span>&lt;<span class="tk-k">int</span>[]&gt;((a, b) -&gt; <span class="tk-t">Integer</span>.<span class="tk-f">compare</span>(a[<span class="tk-n">0</span>], b[<span class="tk-n">0</span>]));</span><span class="ln"></span><span class="ln"><span class="tk-c">// tie-break: [0] ascending, then [1] descending</span></span><span class="ln"><span class="tk-k">new</span> <span class="tk-t">PriorityQueue</span>&lt;<span class="tk-k">int</span>[]&gt;((a, b) -&gt; a[<span class="tk-n">0</span>] != b[<span class="tk-n">0</span>] ? <span class="tk-t">Integer</span>.<span class="tk-f">compare</span>(a[<span class="tk-n">0</span>], b[<span class="tk-n">0</span>])</span><span class="ln">                                                : <span class="tk-t">Integer</span>.<span class="tk-f">compare</span>(b[<span class="tk-n">1</span>], a[<span class="tk-n">1</span>]));</span><span class="ln"><span class="tk-k">new</span> <span class="tk-t">PriorityQueue</span>&lt;<span class="tk-k">int</span>[]&gt;(<span class="tk-t">Comparator</span>.<span class="tk-f">comparingInt</span>(a -&gt; a[<span class="tk-n">0</span>]));</span></code></pre></figure>
+<ul><li>Comparator answers "does <code>a</code> come first?" <span class="ar">→</span> <b>negative</b> = <code>a</code> first</li><li><code>compare(a, b)</code> / <code>a - b</code> <span class="ar">→</span> <b>ascending</b> <span class="sep">·</span> <code>compare(b, a)</code> / <code>b - a</code> <span class="ar">→</span> <b>descending</b> (max-heap)</li><li>Common <code>int[]</code> shapes <span class="ar">→</span> <code>{dist, node}</code> <span class="sep">·</span> <code>{value, row, col}</code> <span class="sep">·</span> <code>{start, end}</code> <span class="sep">·</span> <code>{count, num}</code></li></ul>
+<h3 class="sub">Map helpers</h3>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">getOrDefault never writes to the map <span class="ar">→</span> a default list is lost <span class="sep">·</span> computeIfAbsent stores it first</span></figcaption><div class="dg-frame"><svg id="dg-getordefaultvscomputeifabsent" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 680 300"><style>#dg-getordefaultvscomputeifabsent text{font-family:var(--font)}#dg-getordefaultvscomputeifabsent .th{font-size:14px;font-weight:600;fill:var(--dg-ededed)}#dg-getordefaultvscomputeifabsent .ts{font-size:12px;fill:var(--dg-b4b2a9)}#dg-getordefaultvscomputeifabsent rect{stroke-width:1}#dg-getordefaultvscomputeifabsent .p{fill:var(--dg-26215c);stroke:var(--dg-7f77dd)}#dg-getordefaultvscomputeifabsent .p1{fill:var(--dg-eeedfe)}#dg-getordefaultvscomputeifabsent .p2{fill:var(--dg-afa9ec)}#dg-getordefaultvscomputeifabsent .g{fill:var(--dg-04342c);stroke:var(--dg-1d9e75)}#dg-getordefaultvscomputeifabsent .g1{fill:var(--dg-e1f5ee)}#dg-getordefaultvscomputeifabsent .g2{fill:var(--dg-5dcaa5)}#dg-getordefaultvscomputeifabsent .n{fill:var(--dg-2c2c2a);stroke:var(--dg-5f5e5a)}#dg-getordefaultvscomputeifabsent .n1{fill:var(--dg-f1efe8)}#dg-getordefaultvscomputeifabsent .n2{fill:var(--dg-b4b2a9)}</style>
+<defs><marker id="dg-getordefaultvscomputeifabsent-ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke:var(--dg-5dcaa5)"/></marker></defs>
+<rect width="680" height="300" rx="14" style="fill:var(--dg-1e1e1e)"/>
+<text class="th" x="170" y="30" text-anchor="middle">getOrDefault("a", new ArrayList&lt;&gt;())</text>
+<text class="th" x="510" y="30" text-anchor="middle">computeIfAbsent("a", k -&gt; new …)</text>
+<rect class="p" x="60" y="60" width="220" height="56" rx="8"/><text class="th p1" x="170" y="80" text-anchor="middle">map</text><text class="ts p2" x="170" y="100" text-anchor="middle">{ }  stays empty</text>
+<rect class="n" x="60" y="170" width="220" height="56" rx="8" stroke-dasharray="4 3"/><text class="th n1" x="170" y="190" text-anchor="middle">temp list [1]</text><text class="ts n2" x="170" y="210" text-anchor="middle">never stored → GC'd</text>
+<text class="ts" x="170" y="147" text-anchor="middle">returned, not saved · .add(1) lands here</text>
+<rect class="p" x="400" y="60" width="220" height="56" rx="8"/><text class="th p1" x="510" y="80" text-anchor="middle">map</text><text class="ts p2" x="510" y="100" text-anchor="middle">{ "a" → ● }</text>
+<rect class="g" x="400" y="170" width="220" height="56" rx="8"/><text class="th g1" x="510" y="190" text-anchor="middle">list [1]</text><text class="ts g2" x="510" y="210" text-anchor="middle">stored, then returned</text>
+<line x1="510" y1="118" x2="510" y2="166" stroke-width="1.5" marker-end="url(#dg-getordefaultvscomputeifabsent-ga)" style="stroke:var(--dg-5dcaa5)"/>
+<text class="th" x="170" y="264" text-anchor="middle">print → {}</text>
+<text class="th" x="510" y="264" text-anchor="middle">print → {a=[1]}</text>
+</svg></div></figure>
+<div class="tbl"><table><thead><tr><th>Value</th><th>Use</th><th>Code</th></tr></thead><tbody><tr><td>count / sum</td><td><code>getOrDefault</code>  • <code>put</code></td><td><code>map.put(c, map.getOrDefault(c, 0) + 1)</code></td></tr><tr><td>count, shorter</td><td><code>merge</code></td><td><code>map.merge(c, 1, Integer::sum)</code></td></tr><tr><td>list / set</td><td><code>computeIfAbsent</code></td><td><code>map.computeIfAbsent(k, x -&gt; new ArrayList&lt;&gt;()).add(v)</code></td></tr><tr><td>just read</td><td><code>getOrDefault</code></td><td><code>int n = map.getOrDefault(k, 0)</code></td></tr></tbody></table></div>
+<h3 class="sub">Step through it: 6 programs</h3>
+<p>ArrayDeque as a stack and as a queue, the push+offer mix-up, a PriorityQueue of <code>int[]</code> plus a max-heap, counting with getOrDefault / merge, and computeIfAbsent vs the getOrDefault-list trap.</p>
+<figure class="embed"><iframe src="notes/d91-toolkit-steppers.html" title="9.1 Java DSA Toolkit: 6 step-throughs" loading="lazy"></iframe></figure>
+<aside class="co co-gotcha cl-yellow"><p class="co-label">Gotchas</p><div class="co-body"><ul><li><code>push(1); push(2); offer(3)</code> <span class="ar">→</span> <code>[2, 1, 3]</code> <span class="ar">→</span> pick one style per deque</li><li>ArrayDeque / PriorityQueue <span class="ar">→</span> <b>no nulls</b> (<code>offer(null)</code> <span class="ar">→</span> NPE) because <code>poll()</code> returns null to mean <b>empty</b></li><li><code>(a, b) -&gt; a - b</code> can <b>overflow</b> <span class="ar">→</span> use <code>Integer.compare</code></li><li>Printing / iterating a PQ is <b>not sorted</b> <span class="ar">→</span> <code>poll()</code> one by one</li><li>Equal keys come out in <b>any order</b> (heap isn't stable) <span class="ar">→</span> add a tie-break</li><li>Changing an object already inside a PQ doesn't re-heapify <span class="ar">→</span> remove, change, re-add</li><li><code>getOrDefault(k, new ArrayList&lt;&gt;()).add(v)</code> <span class="ar">→</span> change lost <span class="sep">·</span> <code>int n = map.get(k)</code> on a missing key <span class="ar">→</span> NPE</li></ul></div></aside></div></section>
+<section id="n-9-2" class="note card" data-title="Linked List Basics"><div class="note-head"><span class="note-no">02</span><h2>Linked List Basics</h2></div><div class="note-body"><aside class="co co-tldr co-points"><p class="co-label">TL;DR</p><ul class="points"><li><span>a list is just <code>head</code> + nodes with one arrow each</span></li><li><span><code>curr = curr.next</code> <b>moves your finger</b></span></li><li><span><code>curr.next = x</code> <b>rewires</b></span></li><li><span>a <b>dummy</b> node in front removes every "what if it's the first node / empty list" special case</span></li></ul></aside>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-k">static</span> <span class="tk-k">class</span> <span class="tk-t">ListNode</span> {</span><span class="ln">    <span class="tk-k">int</span> val;</span><span class="ln">    <span class="tk-t">ListNode</span> next;                 <span class="tk-c">// null = end of list</span></span><span class="ln">    <span class="tk-t">ListNode</span>(<span class="tk-k">int</span> val) { <span class="tk-k">this</span>.val = val; }</span><span class="ln">}</span></code></pre></figure>
+<div class="tbl"><table><thead><tr><th>Operation</th><th><code>curr</code> stops</th><th>Loop condition</th><th>Cost</th></tr></thead><tbody><tr><td>visit all (print, count)</td><td>past the end (<code>null</code>)</td><td><code>curr != null</code></td><td>O(n)</td></tr><tr><td>insert at head</td><td>no walk</td><td>—</td><td><b>O(1)</b></td></tr><tr><td>insert at tail</td><td><b>on</b> the last node</td><td><code>curr.next != null</code></td><td>O(n) <span class="sep">·</span> O(1) with a tail pointer</td></tr><tr><td>insert after X</td><td><b>on</b> X</td><td><code>curr.val != X</code></td><td>O(n)</td></tr><tr><td>delete X</td><td><b>one before</b> X</td><td><code>curr.next != null && curr.next.val != X</code></td><td>O(n)</td></tr></tbody></table></div>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">Insert: grab the rest first ([node.next](http://node.next) = [curr.next](http://curr.next)), then hook in ([curr.next](http://curr.next) = node)</span></figcaption><div class="dg-frame"><svg id="dg-linkedlistinsertorder" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 680 210"><style>#dg-linkedlistinsertorder text{font-family:var(--font)}#dg-linkedlistinsertorder .ts{font-size:12px;fill:var(--dg-b4b2a9)}#dg-linkedlistinsertorder .th{font-size:14px;font-weight:600;fill:var(--dg-ededed)}#dg-linkedlistinsertorder rect{stroke-width:1}#dg-linkedlistinsertorder .g{fill:var(--dg-04342c);stroke:var(--dg-1d9e75)}#dg-linkedlistinsertorder .g1{fill:var(--dg-e1f5ee)}#dg-linkedlistinsertorder .c{fill:var(--dg-4a1b0c);stroke:var(--dg-d85a30)}#dg-linkedlistinsertorder .c1{fill:var(--dg-faece7)}#dg-linkedlistinsertorder .bx{fill:none;stroke:var(--dg-5f5e5a)}</style>
+<defs><marker id="dg-linkedlistinsertorder-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--dg-5dcaa5)"/></marker><marker id="dg-linkedlistinsertorder-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--dg-f0997b)"/></marker></defs>
+<rect width="680" height="210" rx="14" style="fill:var(--dg-1e1e1e)"/>
+<text class="th" x="180" y="22" text-anchor="middle" dominant-baseline="central">Correct order</text>
+<text class="ts" x="180" y="44" text-anchor="middle" dominant-baseline="central">newNode.next = curr.next;</text>
+<text class="ts" x="180" y="62" text-anchor="middle" dominant-baseline="central">curr.next = newNode;</text>
+<rect class="g" x="60" y="96" width="56" height="40" rx="8"/><text class="th g1" x="88" y="116" text-anchor="middle" dominant-baseline="central">1</text>
+<line x1="118" y1="116" x2="148" y2="116" stroke-width="1.5" marker-end="url(#dg-linkedlistinsertorder-g)" style="stroke:var(--dg-5dcaa5)"/>
+<rect class="g" x="152" y="96" width="56" height="40" rx="8" stroke-width="1.5"/><text class="th g1" x="180" y="116" text-anchor="middle" dominant-baseline="central">2</text>
+<line x1="210" y1="116" x2="240" y2="116" stroke-width="1.5" marker-end="url(#dg-linkedlistinsertorder-g)" style="stroke:var(--dg-5dcaa5)"/>
+<rect class="g" x="244" y="96" width="56" height="40" rx="8"/><text class="th g1" x="272" y="116" text-anchor="middle" dominant-baseline="central">3</text>
+<text class="ts" x="180" y="170" text-anchor="middle" dominant-baseline="central">1 → 2 → 3  ✓</text>
+<text class="th" x="500" y="22" text-anchor="middle" dominant-baseline="central">Wrong order</text>
+<text class="ts" x="500" y="44" text-anchor="middle" dominant-baseline="central">curr.next = newNode;</text>
+<text class="ts" x="500" y="62" text-anchor="middle" dominant-baseline="central">newNode.next = curr.next;   (= itself!)</text>
+<rect class="c" x="380" y="96" width="56" height="40" rx="8"/><text class="th c1" x="408" y="116" text-anchor="middle" dominant-baseline="central">1</text>
+<line x1="438" y1="116" x2="468" y2="116" stroke-width="1.5" marker-end="url(#dg-linkedlistinsertorder-r)" style="stroke:var(--dg-f0997b)"/>
+<rect class="c" x="472" y="96" width="56" height="40" rx="8" stroke-width="1.5"/><text class="th c1" x="500" y="116" text-anchor="middle" dominant-baseline="central">2</text>
+<path d="M488 138 C 488 162, 516 162, 514 142" fill="none" stroke-width="1.5" marker-end="url(#dg-linkedlistinsertorder-r)" style="stroke:var(--dg-f0997b)"/>
+<rect class="bx" x="572" y="96" width="56" height="40" rx="8" stroke-dasharray="4 3"/><text class="ts" x="600" y="116" text-anchor="middle" dominant-baseline="central">3</text>
+<text class="ts" x="600" y="152" text-anchor="middle" dominant-baseline="central">lost</text>
+<text class="ts" x="500" y="190" text-anchor="middle" dominant-baseline="central">2 points to itself → infinite loop</text>
+</svg></div></figure>
+<h3 class="sub">The dummy node pattern</h3>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-t">ListNode</span> dummy = <span class="tk-k">new</span> <span class="tk-t">ListNode</span>(<span class="tk-n">0</span>);   <span class="tk-c">// fake node in front → NEVER moves</span></span><span class="ln">dummy.next = head;</span><span class="ln"><span class="tk-t">ListNode</span> curr = dummy;              <span class="tk-c">// the walker</span></span><span class="ln"><span class="tk-c">// ... walk / rewire with curr ...</span></span><span class="ln"><span class="tk-k">return</span> dummy.next;                  <span class="tk-c">// always the real first node, even if it was deleted</span></span></code></pre></figure>
+<ul><li>Works for empty lists and for changing the first node <span class="ar">→</span> no <code>if (head == null)</code> branches</li><li>Any method that can change the first node must <b>return</b> the head <span class="ar">→</span> <code>head = delete(head, 2)</code></li></ul>
+<h3 class="sub">Step through it: 6 programs</h3>
+<p>Each list variable is drawn as its real chain of nodes. The small <b>#id</b> under a value is the node's identity, so you can see when <code>curr</code>, <code>tail</code> and <code>head</code> point at the <b>same</b> node. The programs: build with dummy + tail, print with a moving finger, insert at head, insert after a value, delete the first node using a dummy, and the null-check-order NPE.</p>
+<figure class="embed"><iframe src="notes/d92-linked-list-steppers.html" title="9.2 Linked List Basics: 6 step-throughs" loading="lazy"></iframe></figure>
+<aside class="co co-gotcha cl-yellow"><p class="co-label">Gotchas</p><div class="co-body"><ul><li><code>print</code> loop without <code>curr = curr.next</code> <span class="ar">→</span> <b>infinite loop</b></li><li>Reading <code>.val</code> before checking <code>!= null</code> <span class="ar">→</span> NPE on empty list / value not found <span class="ar">→</span> check <code>curr.next != null</code> <b>first</b> (<code>&&</code> stops early)</li><li>Flipped condition (<code>==</code> vs <code>!=</code>) <span class="ar">→</span> deletes the wrong node <span class="ar">→</span> say the loop out loud: "keep walking <b>while</b> …"</li><li><code>return head</code> after deleting the first node <span class="ar">→</span> returns the removed node <span class="ar">→</span> <code>return dummy.next</code></li><li>Naming: <code>dummy</code> = fixed, <code>curr</code> = walker. Swapping them is how the front of the list gets lost</li></ul></div></aside></div></section>
+<section id="n-9-3" class="note card" data-title="Linked List Rewiring"><div class="note-head"><span class="note-no">03</span><h2>Linked List Rewiring</h2></div><div class="note-body"><aside class="co co-note cl-blue"><div class="co-body"><p><b>TL;DR</b>: Rewiring means changing <code>.next</code> arrows, not values. Rule #1: <b>save the rest before you break an arrow.</b> Reverse = 3 pointers (<code>prev</code>, <code>curr</code>, <code>nxt</code>). Merge/remove = <b>dummy + tail</b>.</p></div></aside>
+<h3 class="sub">Simple version</h3>
+<p>Picture people in a line, each pointing at the person ahead. To reverse the line, you walk along and tell each person "turn round and point at whoever is behind you". The catch: once someone turns round, you can no longer see who they were pointing at. So <b>before</b> they turn, you note down the next person (<code>nxt</code>). That's the whole trick.</p>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">9.3 reverse in place and merge</span></figcaption><div class="dg-frame"><svg id="dg-llrewiring" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 770 350" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="dg-llrewiring-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke-width="1.6" style="stroke:var(--dg-ef9f27)"/></marker></defs>
+<rect width="770" height="350" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="32" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">9.3 Rewiring: reverse in place (3 pointers) and merge</text>
+<text x="24" y="76" font-size="11.5" text-anchor="start" style="fill:var(--dg-888780)">start</text>
+<text x="120" y="76" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-888780)">null</text>
+<rect x="180" y="58" width="34" height="26" rx="8" style="fill:var(--dg-633806);stroke:var(--dg-ef9f27)"/>
+<text x="197.0" y="75.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-faeeda)">1</text>
+<line x1="214" y1="71" x2="236" y2="71" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="240" y="58" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="257.0" y="75.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">2</text>
+<line x1="274" y1="71" x2="296" y2="71" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="300" y="58" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="317.0" y="75.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">3</text>
+<line x1="334" y1="71" x2="356" y2="71" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<text x="360" y="76" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-888780)">null</text>
+<text x="470" y="76" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">prev = null · curr = 1</text>
+<text x="24" y="120" font-size="11.5" text-anchor="start" style="fill:var(--dg-888780)">after 1 loop</text>
+<text x="120" y="120" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-888780)">null</text>
+<line x1="176" y1="115" x2="156" y2="115" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="180" y="102" width="34" height="26" rx="8" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="197.0" y="119.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">1</text>
+<rect x="240" y="102" width="34" height="26" rx="8" style="fill:var(--dg-633806);stroke:var(--dg-ef9f27)"/>
+<text x="257.0" y="119.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-faeeda)">2</text>
+<line x1="274" y1="115" x2="296" y2="115" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="300" y="102" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="317.0" y="119.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">3</text>
+<line x1="334" y1="115" x2="356" y2="115" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<text x="360" y="120" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-888780)">null</text>
+<text x="470" y="120" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">prev = 1 · curr = 2</text>
+<text x="24" y="164" font-size="11.5" text-anchor="start" style="fill:var(--dg-888780)">after 2 loops</text>
+<text x="120" y="164" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-888780)">null</text>
+<line x1="176" y1="159" x2="156" y2="159" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="180" y="146" width="34" height="26" rx="8" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="197.0" y="163.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">1</text>
+<line x1="236" y1="159" x2="216" y2="159" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="240" y="146" width="34" height="26" rx="8" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="257.0" y="163.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">2</text>
+<rect x="300" y="146" width="34" height="26" rx="8" style="fill:var(--dg-633806);stroke:var(--dg-ef9f27)"/>
+<text x="317.0" y="163.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-faeeda)">3</text>
+<line x1="334" y1="159" x2="356" y2="159" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<text x="360" y="164" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-888780)">null</text>
+<text x="470" y="164" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">prev = 2 · curr = 3</text>
+<text x="24" y="208" font-size="11.5" text-anchor="start" style="fill:var(--dg-888780)">done</text>
+<text x="120" y="208" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-888780)">null</text>
+<line x1="176" y1="203" x2="156" y2="203" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="180" y="190" width="34" height="26" rx="8" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="197.0" y="207.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">1</text>
+<line x1="236" y1="203" x2="216" y2="203" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="240" y="190" width="34" height="26" rx="8" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="257.0" y="207.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">2</text>
+<line x1="296" y1="203" x2="276" y2="203" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="300" y="190" width="34" height="26" rx="8" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="317.0" y="207.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">3</text>
+<text x="470" y="208" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">curr = null → head = prev = 3</text>
+<text x="24" y="248" font-size="11.5" text-anchor="start" style="fill:var(--dg-b4b2a9)">teal = already reversed · amber = curr. Each loop: nxt = curr.next → curr.next = prev → prev = curr → curr = nxt</text>
+<text x="24" y="280" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--dg-ededed)">Merge two sorted lists</text>
+<rect x="24" y="292" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="41.0" y="309.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">0</text>
+<text x="41" y="334" font-size="10.5" text-anchor="middle" style="fill:var(--dg-888780)">dummy</text>
+<line x1="58" y1="305" x2="78" y2="305" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="80" y="292" width="34" height="26" rx="8" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="97.0" y="309.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">1</text>
+<line x1="114" y1="305" x2="134" y2="305" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="136" y="292" width="34" height="26" rx="8" style="fill:var(--dg-26215c);stroke:var(--dg-afa9ec)"/>
+<text x="153.0" y="309.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-eeedfe)">2</text>
+<line x1="170" y1="305" x2="190" y2="305" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="192" y="292" width="34" height="26" rx="8" style="fill:var(--dg-26215c);stroke:var(--dg-afa9ec)"/>
+<text x="209.0" y="309.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-eeedfe)">3</text>
+<line x1="226" y1="305" x2="246" y2="305" stroke-width="1.6" marker-end="url(#dg-llrewiring-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="248" y="292" width="34" height="26" rx="8" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="265.0" y="309.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">4</text>
+<text x="300" y="304" font-size="12" text-anchor="start" style="fill:var(--dg-b4b2a9)">blue from list a (1 → 4), purple from list b (2 → 3)</text>
+<text x="300" y="322" font-size="12" text-anchor="start" style="fill:var(--dg-b4b2a9)">always hook the smaller front onto tail, then glue the leftover</text>
+</svg></div></figure>
+<h3 class="sub">Step by step</h3>
+<p><b>Reverse (iterative), 4 moves per loop, always in this order:</b></p>
+<ol class="steps"><li><code>ListNode nxt = curr.next;</code> save the rest</li><li><code>curr.next = prev;</code> flip the arrow</li><li><code>prev = curr;</code> slide prev</li><li><code>curr = nxt;</code> slide curr</li></ol>
+<p>When <code>curr</code> becomes <code>null</code>, <code>prev</code> is the new head. O(n) time, O(1) space.</p>
+<p><b>Reverse (recursive):</b> trust that <code>reverse(head.next)</code> reverses the rest and returns the new head. Then <code>head.next.next = head</code> (my old next points back at me) and <code>head.next = null</code> (I'm the new tail). O(n) stack space.</p>
+<p><b>Merge two sorted lists:</b> <code>dummy</code> + <code>tail</code>. While both are non-null, hook the smaller front onto <code>tail.next</code>, advance that list, advance <code>tail</code>. At the end, <code>tail.next = (a != null) ? a : b</code> glues the leftover in one go.</p>
+<p><b>Remove every match:</b> <code>curr</code> starts at <code>dummy</code>, look at <code>curr.next</code>. If it matches, skip it (<code>curr.next = curr.next.next</code>) and <b>don't move</b>. Only move when you keep.</p>
+<div class="tbl"><table><thead><tr><th>Task</th><th>Pointers</th><th>Return</th></tr></thead><tbody><tr><td>Reverse</td><td>prev, curr, nxt</td><td><code>prev</code></td></tr><tr><td>Merge</td><td>dummy, tail</td><td><code>dummy.next</code></td></tr><tr><td>Remove all</td><td>dummy, curr</td><td><code>dummy.next</code></td></tr></tbody></table></div>
+<h3 class="sub">Step through it: 5 programs</h3>
+<p>Iterative reverse, recursive reverse (watch the call depth go 1 <span class="ar">→</span> 2 <span class="ar">→</span> 3 and back), the "forgot to save next" bug, merge with a dummy, and remove-all. Watch the <b>#id</b> labels: the nodes never change, only the arrows do.</p>
+<figure class="embed"><iframe src="notes/d93-rewiring-steppers.html" title="9.3 Linked List Rewiring: 5 step-throughs" loading="lazy"></iframe></figure>
+<aside class="co co-gotcha cl-yellow"><p class="co-label">Gotchas</p><div class="co-body"><ul><li>Flipping <code>curr.next</code> before saving it loses the rest of the list (program 3 prints <code>1 null</code>).</li><li>Returning <code>head</code> after reversing: the old head is now the <b>tail</b>. Return <code>prev</code>.</li><li>Recursive reverse without <code>head.next = null</code> leaves a 2-node cycle between the first two nodes.</li><li>In remove-all, moving <code>curr</code> after a delete skips a node when two matches are adjacent (<code>7 → 7</code>).</li><li>Return <code>dummy.next</code>, never <code>head</code>: head may have been removed or moved.</li></ul></div></aside>
+<aside class="co co-say"><p class="say-label">Say it in the interview</p><div class="co-body"><p><b>Pattern to remember</b>: "Change arrows, not values. Save next, flip, slide, slide. If the head can change, put a dummy in front and return <code>dummy.next</code>." Used in: Reverse List, Reverse in k-groups, Merge Two Sorted Lists, Remove Elements, Partition List, Reorder List.</p></div></aside></div></section>
+<section id="n-9-4" class="note card" data-title="Fast & Slow Pointers"><div class="note-head"><span class="note-no">04</span><h2>Fast & Slow Pointers</h2></div><div class="note-body"><aside class="co co-note cl-blue"><div class="co-body"><p><b>TL;DR</b>: Two pointers start at <code>head</code>. <code>slow</code> moves 1 step and <code>fast</code> moves 2. The loop guard is always <code>while (fast != null && fast.next != null)</code>. When it stops, <code>slow</code> is the <b>middle</b>. If <code>slow == fast</code> at any point, there's a <b>cycle</b>.</p></div></aside>
+<h3 class="sub">Simple version</h3>
+<p>A tortoise and a hare on a track. On a straight road, by the time the hare reaches the end, the tortoise has gone exactly half as far, so it's standing in the <b>middle</b>. On a circular track, the hare keeps lapping and must eventually <b>bump into</b> the tortoise from behind. Bumping into it means there's a loop.</p>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">9.4 fast and slow pointers</span></figcaption><div class="dg-frame"><svg id="dg-fastslow" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 770 322" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="dg-fastslow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke-width="1.6" style="stroke:var(--dg-ef9f27)"/></marker></defs>
+<rect width="770" height="322" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="32" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">9.4 Fast &amp; slow pointers</text>
+<text x="24" y="62" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--dg-ededed)">Find the middle: slow +1, fast +2</text>
+<text x="24" y="94" font-size="11.5" text-anchor="start" style="fill:var(--dg-888780)">step 0</text>
+<rect x="90" y="76" width="34" height="26" rx="8" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="107.0" y="93.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">1</text>
+<line x1="124" y1="89" x2="146" y2="89" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="148" y="76" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="165.0" y="93.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">2</text>
+<line x1="182" y1="89" x2="204" y2="89" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="206" y="76" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="223.0" y="93.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">3</text>
+<line x1="240" y1="89" x2="262" y2="89" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="264" y="76" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="281.0" y="93.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">4</text>
+<line x1="298" y1="89" x2="320" y2="89" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="322" y="76" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="339.0" y="93.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">5</text>
+<text x="107" y="73" font-size="11" text-anchor="middle" font-weight="600" style="fill:var(--dg-5dcaa5)">S F</text>
+<text x="24" y="136" font-size="11.5" text-anchor="start" style="fill:var(--dg-888780)">step 1</text>
+<rect x="90" y="118" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="107.0" y="135.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">1</text>
+<line x1="124" y1="131" x2="146" y2="131" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="148" y="118" width="34" height="26" rx="8" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="165.0" y="135.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">2</text>
+<line x1="182" y1="131" x2="204" y2="131" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="206" y="118" width="34" height="26" rx="8" style="fill:var(--dg-633806);stroke:var(--dg-ef9f27)"/>
+<text x="223.0" y="135.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-faeeda)">3</text>
+<line x1="240" y1="131" x2="262" y2="131" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="264" y="118" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="281.0" y="135.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">4</text>
+<line x1="298" y1="131" x2="320" y2="131" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="322" y="118" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="339.0" y="135.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">5</text>
+<text x="165" y="115" font-size="11" text-anchor="middle" font-weight="600" style="fill:var(--dg-85b7eb)">S</text>
+<text x="223" y="115" font-size="11" text-anchor="middle" font-weight="600" style="fill:var(--dg-ef9f27)">F</text>
+<text x="24" y="178" font-size="11.5" text-anchor="start" style="fill:var(--dg-888780)">step 2</text>
+<rect x="90" y="160" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="107.0" y="177.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">1</text>
+<line x1="124" y1="173" x2="146" y2="173" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="148" y="160" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="165.0" y="177.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">2</text>
+<line x1="182" y1="173" x2="204" y2="173" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="206" y="160" width="34" height="26" rx="8" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="223.0" y="177.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">3</text>
+<line x1="240" y1="173" x2="262" y2="173" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="264" y="160" width="34" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="281.0" y="177.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">4</text>
+<line x1="298" y1="173" x2="320" y2="173" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<rect x="322" y="160" width="34" height="26" rx="8" style="fill:var(--dg-633806);stroke:var(--dg-ef9f27)"/>
+<text x="339.0" y="177.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-faeeda)">5</text>
+<text x="223" y="157" font-size="11" text-anchor="middle" font-weight="600" style="fill:var(--dg-85b7eb)">S</text>
+<text x="339" y="157" font-size="11" text-anchor="middle" font-weight="600" style="fill:var(--dg-ef9f27)">F</text>
+<text x="24" y="222" font-size="12" text-anchor="start" style="fill:var(--dg-b4b2a9)">fast is on the last node → stop → slow = 3 = middle</text>
+<text x="410" y="62" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--dg-ededed)">Detect a cycle</text>
+<circle cx="430" cy="110" r="15" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="430" y="114.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">1</text>
+<circle cx="500" cy="110" r="15" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="500" y="114.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">2</text>
+<circle cx="570" cy="110" r="15" style="fill:var(--dg-26215c);stroke:var(--dg-afa9ec)"/>
+<text x="570" y="114.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-eeedfe)">3</text>
+<circle cx="640" cy="150" r="15" style="fill:var(--dg-26215c);stroke:var(--dg-afa9ec)"/>
+<text x="640" y="154.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-eeedfe)">4</text>
+<circle cx="570" cy="190" r="15" style="fill:var(--dg-26215c);stroke:var(--dg-afa9ec)"/>
+<text x="570" y="194.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-eeedfe)">5</text>
+<circle cx="500" cy="190" r="15" style="fill:var(--dg-26215c);stroke:var(--dg-afa9ec)"/>
+<text x="500" y="194.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-eeedfe)">6</text>
+<line x1="445.0" y1="110.0" x2="483.0" y2="110.0" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<line x1="515.0" y1="110.0" x2="553.0" y2="110.0" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<line x1="583.0" y1="117.4" x2="625.2" y2="141.6" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<line x1="627.0" y1="157.4" x2="584.8" y2="181.6" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<line x1="555.0" y1="190.0" x2="517.0" y2="190.0" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<line x1="509.9" y1="178.7" x2="558.8" y2="122.8" stroke-width="1.6" marker-end="url(#dg-fastslow-a)" style="stroke:var(--dg-ef9f27)"/>
+<text x="560" y="234" font-size="11.5" text-anchor="middle" style="fill:var(--dg-b4b2a9)">in a loop, fast gains 1 node per step</text>
+<text x="560" y="250" font-size="11.5" text-anchor="middle" style="fill:var(--dg-b4b2a9)">→ it MUST land on slow: slow == fast</text>
+<text x="24" y="280" font-size="12.5" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-ef9f27)">Loop guard: while (fast != null &amp;&amp; fast.next != null)</text>
+<text x="24" y="302" font-size="11.5" text-anchor="start" style="fill:var(--dg-b4b2a9)">no cycle → fast hits null · cycle → slow == fast (same node, ==) · cycle start: reset one to head, both +1</text>
+</svg></div></figure>
+<h3 class="sub">Step by step</h3>
+<p><b>Middle of the list</b></p>
+<ol class="steps"><li><code>slow = head, fast = head</code></li><li>While <code>fast != null && fast.next != null</code>: <code>slow = slow.next; fast = fast.next.next;</code></li><li><code>slow</code> is the middle. Odd length (1..5) <span class="ar">→</span> 3. Even length (1..4) <span class="ar">→</span> <b>second</b> middle, 3.</li><li>Want the <b>first</b> middle for an even list (needed to split a list in half)? Start <code>fast = head.next</code>.</li></ol>
+<p><b>Detect a cycle</b>: same loop, plus <code>if (slow == fast) return true;</code> after moving. If the loop exits normally, fast hit null, so there's no cycle. Compare with <code>==</code> (same node), never <code>.val</code>.</p>
+<p><b>Find where the cycle starts</b> (Floyd):</p>
+<ol class="steps"><li>Phase 1: move until <code>slow == fast</code> (they meet somewhere inside the loop).</li><li>Phase 2: put <code>p = head</code>. Move <code>p</code> and <code>slow</code> <b>1 step each</b> until <code>p == slow</code>. That node is the start.</li><li>Why it works: the distance from head to the start equals the distance from the meeting point to the start (going round the loop).</li></ol>
+<div class="tbl"><table><thead><tr><th>Question</th><th>Loop</th><th>Answer</th></tr></thead><tbody><tr><td>Middle</td><td>until fast can't jump</td><td><code>slow</code></td></tr><tr><td>Cycle?</td><td>until fast can't jump, or meet</td><td><code>slow == fast</code></td></tr><tr><td>Cycle start</td><td>meet, then p from head, both +1</td><td><code>p</code></td></tr></tbody></table></div>
+<h3 class="sub">Step through it: 6 programs</h3>
+<p>Middle of an odd list, middle of an even list (both variants), detect a cycle, no cycle, find the cycle start, and the NPE from a half-written loop guard. A list with a loop shows a green <b>back to #id</b> tag at the end of its chain.</p>
+<figure class="embed"><iframe src="notes/d94-fast-slow-steppers.html" title="9.4 Fast & Slow Pointers: 6 step-throughs" loading="lazy"></iframe></figure>
+<aside class="co co-gotcha cl-yellow"><p class="co-label">Gotchas</p><div class="co-body"><ul><li><code>while (fast.next != null)</code> alone <span class="ar">→</span> NPE when <code>fast</code> itself becomes null on an even-length list. Check <code>fast != null</code> <b>first</b>.</li><li>Checking <code>slow == fast</code> <b>before</b> moving: they both start at head, so it's true straight away. Move first, then compare.</li><li><code>slow.val == fast.val</code> is wrong for cycles: two different nodes can have the same value.</li><li>Even length: the default loop gives the second middle. Know which one the problem wants.</li><li>In phase 2 of Floyd, both pointers move <b>1</b> step, not 1 and 2.</li></ul></div></aside>
+<aside class="co co-say"><p class="say-label">Say it in the interview</p><div class="co-body"><p><b>Pattern to remember</b>: "slow +1, fast +2, guard <code>fast != null && fast.next != null</code>. Middle = where slow stops. Cycle = they meet. Cycle start = reset one to head, both +1." O(n) time, O(1) space, which beats a HashSet of visited nodes. Used in: Middle of the Linked List, Linked List Cycle I and II, Palindrome Linked List (middle + reverse second half), Reorder List, Happy Number, Find the Duplicate Number.</p></div></aside></div></section>
+<section id="n-9-5" class="note card" data-title="Tree Basics"><div class="note-head"><span class="note-no">05</span><h2>Tree Basics</h2></div><div class="note-body"><aside class="co co-note cl-blue"><div class="co-body"><p><b>TL;DR</b>: A <code>TreeNode</code> is a list node with <b>two</b> arrows, <code>left</code> and <code>right</code>. Build one from a LeetCode array with a <b>queue</b>. The three DFS orders differ only in <b>where</b> you visit the node: pre = before the children, in = between them, post = after them. Every recursive method starts with <code>if (node == null) return …;</code></p></div></aside>
+<h3 class="sub">Simple version</h3>
+<p>Think of a family tree printed upside down: one boss at the top (<code>root</code>), each person has at most two people under them. The bottom people (leaves) have nobody under them, so both their arrows are <code>null</code>. To "visit everyone", you go down the left side first, then the right. The only question is <b>when you write down the current person's name</b>: on the way down (pre), when you come back from the left (in), or after both sides are done (post).</p>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">9.5 tree basics and the three DFS orders</span></figcaption><div class="dg-frame"><svg id="dg-treebasics" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 770 316" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="dg-treebasics-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke-width="1.6" style="stroke:var(--dg-ef9f27)"/></marker></defs>
+<rect width="770" height="316" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="32" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">9.5 Trees: one node, two arrows · three DFS orders</text>
+<line x1="159.4" y1="100.6" x2="120.6" y2="139.4" style="stroke:var(--dg-4a4a47)"/>
+<line x1="180.6" y1="100.6" x2="219.4" y2="139.4" style="stroke:var(--dg-4a4a47)"/>
+<line x1="102.4" y1="163.0" x2="82.6" y2="197.0" style="stroke:var(--dg-4a4a47)"/>
+<line x1="117.6" y1="163.0" x2="137.4" y2="197.0" style="stroke:var(--dg-4a4a47)"/>
+<circle cx="170" cy="90" r="15" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="170" y="94.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">1</text>
+<circle cx="110" cy="150" r="15" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="110" y="154.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">2</text>
+<circle cx="230" cy="150" r="15" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="230" y="154.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">3</text>
+<circle cx="75" cy="210" r="15" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="75" y="214.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">4</text>
+<circle cx="145" cy="210" r="15" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="145" y="214.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">5</text>
+<text x="170" y="252" font-size="11.5" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">level-order array: [1, 2, 3, 4, 5]</text>
+<text x="170" y="270" font-size="11" text-anchor="middle" style="fill:var(--dg-888780)">children of index i → 2i+1, 2i+2</text>
+<rect x="340" y="62" width="406" height="58" rx="8" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="543.0" y="78.2" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-e6f1fb)">Preorder: node → left → right</text>
+<text x="543.0" y="95.2" font-size="12" text-anchor="middle" style="fill:var(--dg-85b7eb)">1 2 4 5 3</text>
+<text x="543.0" y="112.2" font-size="12" text-anchor="middle" style="fill:var(--dg-85b7eb)">use: copy a tree, serialize</text>
+<rect x="340" y="132" width="406" height="58" rx="8" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="543.0" y="148.2" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-e1f5ee)">Inorder: left → node → right</text>
+<text x="543.0" y="165.2" font-size="12" text-anchor="middle" style="fill:var(--dg-5dcaa5)">4 2 5 1 3</text>
+<text x="543.0" y="182.2" font-size="12" text-anchor="middle" style="fill:var(--dg-5dcaa5)">use: BST → sorted order</text>
+<rect x="340" y="202" width="406" height="58" rx="8" style="fill:var(--dg-26215c);stroke:var(--dg-afa9ec)"/>
+<text x="543.0" y="218.2" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-eeedfe)">Postorder: left → right → node</text>
+<text x="543.0" y="235.2" font-size="12" text-anchor="middle" style="fill:var(--dg-afa9ec)">4 5 2 3 1</text>
+<text x="543.0" y="252.2" font-size="12" text-anchor="middle" style="fill:var(--dg-afa9ec)">use: height, delete, sizes</text>
+<text x="24" y="296" font-size="12.5" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-ef9f27)">Every recursive tree method starts with  if (node == null) return …;</text>
+</svg></div></figure>
+<h3 class="sub">Step by step</h3>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-k">class</span> <span class="tk-t">TreeNode</span> {</span><span class="ln">    <span class="tk-k">int</span> val; <span class="tk-t">TreeNode</span> left, right;</span><span class="ln">    <span class="tk-t">TreeNode</span>(<span class="tk-k">int</span> val) { <span class="tk-k">this</span>.val = val; }</span><span class="ln">}</span></code></pre></figure>
+<p><b>Build from a level-order array</b> like <code>[1, 2, 3, null, 4, 5]</code>:</p>
+<ol class="steps"><li>Use <code>Integer[]</code>, not <code>int[]</code>, so it can hold <code>null</code>.</li><li>Make the root from <code>a[0]</code> and put it in a queue. <code>i = 1</code>.</li><li>Loop: <code>poll</code> a parent. <code>a[i]</code> becomes its left child (if not null, also <code>offer</code> it). <code>i++</code>. <code>a[i]</code> becomes its right child (same rule). <code>i++</code>.</li><li>A <code>null</code> means "no child here", and nothing gets queued for it.</li></ol>
+<p><b>The three orders</b> (same skeleton, move one line):</p>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-k">void</span> <span class="tk-f">dfs</span>(<span class="tk-t">TreeNode</span> node) {</span><span class="ln">    <span class="tk-k">if</span> (node == <span class="tk-k">null</span>) <span class="tk-k">return</span>;   <span class="tk-c">// base case, ALWAYS first</span></span><span class="ln">    <span class="tk-c">// pre:  visit here</span></span><span class="ln">    <span class="tk-f">dfs</span>(node.left);</span><span class="ln">    <span class="tk-c">// in:   visit here</span></span><span class="ln">    <span class="tk-f">dfs</span>(node.right);</span><span class="ln">    <span class="tk-c">// post: visit here</span></span><span class="ln">}</span></code></pre></figure>
+<div class="tbl"><table><thead><tr><th>Order</th><th>Sequence</th><th>Output for the picture</th><th>Use it for</th></tr></thead><tbody><tr><td>Pre</td><td>node, L, R</td><td>1 2 4 5 3</td><td>copy / serialize a tree</td></tr><tr><td>In</td><td>L, node, R</td><td>4 2 5 1 3</td><td>BST <span class="ar">→</span> sorted</td></tr><tr><td>Post</td><td>L, R, node</td><td>4 5 2 3 1</td><td>height, size, delete (needs children first)</td></tr></tbody></table></div>
+<h3 class="sub">Step through it: 6 programs</h3>
+<p>Build by hand, build from a level-order array (watch the queue hand out parents), preorder, inorder, postorder, and the missing-base-case NPE. Trees are drawn level by level; the <b>call depth</b> in the step header shows how deep the recursion is.</p>
+<figure class="embed"><iframe src="notes/d95-tree-basics-steppers.html" title="9.5 Tree Basics: 6 step-throughs" loading="lazy"></iframe></figure>
+<aside class="co co-gotcha cl-yellow"><p class="co-label">Gotchas</p><div class="co-body"><ul><li>Forgetting <code>if (node == null) return</code> <span class="ar">→</span> NPE on a leaf's empty child. It's the first line of <b>every</b> recursive tree method.</li><li><code>int[] a = {1, null}</code> doesn't compile. Use <code>Integer[]</code>, and check <code>a[i] != null</code> before unboxing.</li><li>In the builder, check <code>i &lt; a.length</code> before reading the right child; the array may end after a left child.</li><li>Pass the result list down as a parameter (or use a field). Creating a <code>new ArrayList</code> inside the recursive call loses everything.</li><li>"Inorder = sorted" is true only for a <b>BST</b>, not for any binary tree.</li></ul></div></aside>
+<aside class="co co-say"><p class="say-label">Say it in the interview</p><div class="co-body"><p><b>Pattern to remember</b>: "Base case first, then trust the recursion on left and right." Choose the order by asking <i>when does this node need its answer?</i> Before the children <span class="ar">→</span> pre. Needs the children's results <span class="ar">→</span> post. Sorted BST walk <span class="ar">→</span> in. Used in: Max Depth, Same Tree, Invert Tree, Symmetric Tree, Path Sum, Diameter, Serialize/Deserialize.</p></div></aside></div></section>
+<section id="n-9-6" class="note card" data-title="Tree Traversals II"><div class="note-head"><span class="note-no">06</span><h2>Tree Traversals II</h2></div><div class="note-body"><aside class="co co-note cl-blue"><div class="co-body"><p><b>TL;DR</b>: <b>Level order</b> = BFS with a <code>Queue</code>. Freeze <code>int size = q.size()</code> at the start of each level, poll exactly that many. <b>Height</b> = <code>1 + max(left, right)</code> (postorder). <b>Iterative inorder</b> = dive left pushing onto a <code>Deque</code>, pop + visit, turn right.</p></div></aside>
+<h3 class="sub">Simple version</h3>
+<p><b>Level order</b> is like a school photo taken row by row. Before photographing a row, you count how many kids are standing in it (<code>size</code>). You call exactly that many forward. Each kid who comes forward sends their own kids to the back of the line, and those kids will be the <b>next</b> row.</p>
+<p><b>Iterative inorder</b> is walking down a staircase on the left, leaving a sticky note (<code>push</code>) on every step. At the bottom you walk back up one note at a time (<code>pop</code>), visit that step, and then try the right-hand staircase from there.</p>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">9.6 level order and iterative inorder</span></figcaption><div class="dg-frame"><svg id="dg-treetraversals2" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 770 344" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="dg-treetraversals2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke-width="1.6" style="stroke:var(--dg-ef9f27)"/></marker></defs>
+<rect width="770" height="344" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="32" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">9.6 Level order with a queue · inorder without recursion</text>
+<line x1="100.5" y1="101.6" x2="74.5" y2="133.4" style="stroke:var(--dg-4a4a47)"/>
+<line x1="119.5" y1="101.6" x2="145.5" y2="133.4" style="stroke:var(--dg-4a4a47)"/>
+<line x1="58.8" y1="158.7" x2="46.2" y2="186.3" style="stroke:var(--dg-4a4a47)"/>
+<line x1="161.2" y1="158.7" x2="173.8" y2="186.3" style="stroke:var(--dg-4a4a47)"/>
+<circle cx="110" cy="90" r="15" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="110" y="94.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">1</text>
+<circle cx="65" cy="145" r="15" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="65" y="149.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">2</text>
+<circle cx="155" cy="145" r="15" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="155" y="149.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">3</text>
+<circle cx="40" cy="200" r="15" style="fill:var(--dg-26215c);stroke:var(--dg-afa9ec)"/>
+<text x="40" y="204.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-eeedfe)">4</text>
+<circle cx="180" cy="200" r="15" style="fill:var(--dg-26215c);stroke:var(--dg-afa9ec)"/>
+<text x="180" y="204.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-eeedfe)">5</text>
+<text x="24" y="62" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--dg-ededed)">Level order (BFS)</text>
+<rect x="230" y="74" width="90" height="34" rx="8" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="275.0" y="95.2" font-size="12" text-anchor="middle" style="fill:var(--dg-e6f1fb)">size = 1</text>
+<text x="334" y="96" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">queue [1]</text>
+<text x="470" y="96" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-85b7eb)">→ row [1]</text>
+<rect x="230" y="120" width="90" height="34" rx="8" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="275.0" y="141.2" font-size="12" text-anchor="middle" style="fill:var(--dg-e1f5ee)">size = 2</text>
+<text x="334" y="142" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">queue [2, 3]</text>
+<text x="470" y="142" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-5dcaa5)">→ row [2, 3]</text>
+<rect x="230" y="166" width="90" height="34" rx="8" style="fill:var(--dg-26215c);stroke:var(--dg-afa9ec)"/>
+<text x="275.0" y="187.2" font-size="12" text-anchor="middle" style="fill:var(--dg-eeedfe)">size = 2</text>
+<text x="334" y="188" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">queue [4, 5]</text>
+<text x="470" y="188" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-afa9ec)">→ row [4, 5]</text>
+<text x="230" y="228" font-size="12" text-anchor="start" style="fill:var(--dg-ef9f27)">freeze size = q.size() BEFORE the inner loop</text>
+<text x="24" y="262" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--dg-ededed)">Iterative inorder (Deque as stack)</text>
+<text x="24" y="284" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">1. while curr != null: push curr, curr = curr.left     (dive left, remember the path)</text>
+<text x="24" y="304" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">2. curr = pop() → visit it                             (leftmost unvisited)</text>
+<text x="24" y="324" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">3. curr = curr.right                                   (then its right subtree)</text>
+</svg></div></figure>
+<h3 class="sub">Step by step</h3>
+<p><b>Level order (returns rows):</b></p>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-t">Queue</span>&lt;<span class="tk-t">TreeNode</span>&gt; q = <span class="tk-k">new</span> <span class="tk-t">ArrayDeque</span>&lt;&gt;();</span><span class="ln">q.<span class="tk-f">offer</span>(root);</span><span class="ln"><span class="tk-k">while</span> (!q.<span class="tk-f">isEmpty</span>()) {</span><span class="ln">    <span class="tk-k">int</span> size = q.<span class="tk-f">size</span>();                 <span class="tk-c">// freeze: nodes on THIS level</span></span><span class="ln">    <span class="tk-t">List</span>&lt;<span class="tk-t">Integer</span>&gt; row = <span class="tk-k">new</span> <span class="tk-t">ArrayList</span>&lt;&gt;();</span><span class="ln">    <span class="tk-k">for</span> (<span class="tk-k">int</span> k = <span class="tk-n">0</span>; k &lt; size; k++) {</span><span class="ln">        <span class="tk-t">TreeNode</span> n = q.<span class="tk-f">poll</span>();</span><span class="ln">        row.<span class="tk-f">add</span>(n.val);</span><span class="ln">        <span class="tk-k">if</span> (n.left != <span class="tk-k">null</span>)  q.<span class="tk-f">offer</span>(n.left);</span><span class="ln">        <span class="tk-k">if</span> (n.right != <span class="tk-k">null</span>) q.<span class="tk-f">offer</span>(n.right);</span><span class="ln">    }</span><span class="ln">    levels.<span class="tk-f">add</span>(row);</span><span class="ln">}</span></code></pre></figure>
+<p><b>Height:</b> <code>if (node == null) return 0; return 1 + Math.max(height(node.left), height(node.right));</code>. The node needs its children's answers first, so this is postorder.</p>
+<p><b>Iterative inorder</b> (the stack replaces the call stack):</p>
+<ol class="steps"><li>While <code>curr != null</code>: <code>push(curr)</code>, <code>curr = curr.left</code>.</li><li><code>curr = pop()</code> <span class="ar">→</span> visit it.</li><li><code>curr = curr.right</code> <span class="ar">→</span> repeat while <code>curr != null || !stack.isEmpty()</code>.</li></ol>
+<p><b>Iterative preorder:</b> pop <span class="ar">→</span> visit <span class="ar">→</span> push <b>right</b> then <b>left</b> (left is pushed last, so it comes out first).</p>
+<div class="tbl"><table><thead><tr><th>Want</th><th>Tool</th><th>Key line</th></tr></thead><tbody><tr><td>rows by level</td><td><code>Queue</code></td><td><code>int size = q.size()</code> before the loop</td></tr><tr><td>height / depth</td><td>recursion</td><td><code>1 + Math.max(l, r)</code></td></tr><tr><td>inorder, no recursion</td><td><code>Deque</code> as stack</td><td>dive left, pop, go right</td></tr><tr><td>preorder, no recursion</td><td><code>Deque</code> as stack</td><td>push right, then left</td></tr></tbody></table></div>
+<h3 class="sub">Step through it: 5 programs</h3>
+<p>Level order with a frozen size, the same loop <b>without</b> freezing it (watch the levels get mixed), height with call depths, iterative inorder (watch the stack grow and shrink), and iterative preorder.</p>
+<figure class="embed"><iframe src="notes/d96-tree-traversals-steppers.html" title="9.6 Tree Traversals II: 5 step-throughs" loading="lazy"></iframe></figure>
+<aside class="co co-gotcha cl-yellow"><p class="co-label">Gotchas</p><div class="co-body"><ul><li><code>for (int k = 0; k &lt; q.size(); k++)</code> re-reads the size while you add children <span class="ar">→</span> levels mix (<code>[[1, 2], [3, 4], [5]]</code>). Freeze it first.</li><li>Offer only non-null children. <code>ArrayDeque</code> throws a <code>NullPointerException</code> on <code>offer(null)</code>.</li><li>Height of an empty tree is <code>0</code> here. Some problems count <b>edges</b> instead (then a leaf = 0 and null = −1). Read the question.</li><li>Iterative inorder's outer loop needs <b>both</b> conditions: <code>curr != null || !st.isEmpty()</code>.</li><li>Use <code>ArrayDeque</code> with <code>push</code> / <code>pop</code> as the stack, not the old <code>Stack</code> class.</li></ul></div></aside>
+<aside class="co co-say"><p class="say-label">Say it in the interview</p><div class="co-body"><p><b>Pattern to remember</b>: "Level-by-level = Queue + frozen size. Anything that needs the children's answers = postorder recursion. No recursion allowed = Deque as stack." Used in: Level Order Traversal, Zigzag Level Order, Right Side View, Average of Levels, Max Depth, Min Depth, Balanced Binary Tree, Kth Smallest in BST (iterative inorder).</p></div></aside></div></section>
+<section id="n-9-7" class="note card" data-title="BST Insert & Search"><div class="note-head"><span class="note-no">07</span><h2>BST Insert & Search</h2></div><div class="note-body"><aside class="co co-note cl-blue"><div class="co-body"><p><b>TL;DR</b>: In a <b>Binary Search Tree</b>, every node has smaller values on its left and bigger values on its right, so one comparison tells you which <b>one</b> side to go to. Search, insert, min and max cost O(height). Insert is written as <b>a recursion that returns a node</b>: <code>root.left = insert(root.left, x)</code>.</p></div></aside>
+<h3 class="sub">Simple version</h3>
+<p>A BST is a dictionary where every page tells you "your word is earlier <span class="ar">→</span> go left" or "later <span class="ar">→</span> go right". You never read both halves. To <b>insert</b> a new word, walk the same way until you fall off the edge (<code>null</code>). That empty spot is where the new node goes. The parent then has to <b>grab</b> the new node by storing it in its <code>left</code> or <code>right</code>.</p>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">9.7 BST rule, search path and insert</span></figcaption><div class="dg-frame"><svg id="dg-bst" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 770 310" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="dg-bst-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke-width="1.6" style="stroke:var(--dg-ef9f27)"/></marker></defs>
+<rect width="770" height="310" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="32" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">9.7 BST: left smaller, right bigger</text>
+<line x1="188.6" y1="99.8" x2="141.4" y2="140.2" style="stroke:var(--dg-4a4a47)"/>
+<line x1="211.4" y1="99.8" x2="258.6" y2="140.2" style="stroke:var(--dg-4a4a47)"/>
+<line x1="122.4" y1="163.0" x2="102.6" y2="197.0" style="stroke:var(--dg-4a4a47)"/>
+<line x1="137.6" y1="163.0" x2="157.4" y2="197.0" style="stroke:var(--dg-4a4a47)"/>
+<line x1="277.6" y1="163.0" x2="297.4" y2="197.0" style="stroke:var(--dg-4a4a47)"/>
+<line x1="262.4" y1="163.0" x2="242.6" y2="197.0" style="stroke:var(--dg-ef9f27)"/>
+<circle cx="200" cy="90" r="15" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="200" y="94.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">5</text>
+<circle cx="130" cy="150" r="15" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="130" y="154.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">3</text>
+<circle cx="270" cy="150" r="15" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="270" y="154.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">8</text>
+<circle cx="95" cy="210" r="15" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="95" y="214.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">1</text>
+<circle cx="165" cy="210" r="15" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="165" y="214.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">4</text>
+<circle cx="305" cy="210" r="15" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="305" y="214.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">9</text>
+<circle cx="235" cy="210" r="15" style="fill:var(--dg-633806);stroke:var(--dg-ef9f27)"/>
+<text x="235" y="214.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-faeeda)">7</text>
+<circle cx="235" cy="210" r="15" fill="none" stroke-dasharray="4 3" style="stroke:var(--dg-ef9f27)"/>
+<text x="200" y="252" font-size="11.5" text-anchor="middle" style="fill:var(--dg-b4b2a9)">teal = search(4): 5 → 3 → 4 · amber = insert(7) lands left of 8</text>
+<rect x="400" y="62" width="346" height="58" rx="8" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="573.0" y="78.2" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-e6f1fb)">Rule at EVERY node</text>
+<text x="573.0" y="95.2" font-size="12" text-anchor="middle" style="fill:var(--dg-85b7eb)">everything left &lt; node &lt; everything right</text>
+<text x="573.0" y="112.2" font-size="12" text-anchor="middle" style="fill:var(--dg-85b7eb)">so one comparison picks ONE side</text>
+<rect x="400" y="132" width="346" height="58" rx="8" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="573.0" y="148.2" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-e1f5ee)">Search / insert / min / max</text>
+<text x="573.0" y="165.2" font-size="12" text-anchor="middle" style="fill:var(--dg-5dcaa5)">O(height): O(log n) balanced</text>
+<text x="573.0" y="182.2" font-size="12" text-anchor="middle" style="fill:var(--dg-5dcaa5)">O(n) if inserted already sorted (a chain)</text>
+<rect x="400" y="202" width="346" height="58" rx="8" style="fill:var(--dg-633806);stroke:var(--dg-ef9f27)"/>
+<text x="573.0" y="218.2" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-faeeda)">Insert returns a node</text>
+<text x="573.0" y="235.2" font-size="12" text-anchor="middle" style="fill:var(--dg-ef9f27)">root.left = insert(root.left, x);</text>
+<text x="573.0" y="252.2" font-size="12" text-anchor="middle" style="fill:var(--dg-ef9f27)">root = insert(root, x);  ← for an empty tree</text>
+<text x="24" y="290" font-size="12.5" text-anchor="start" style="fill:var(--dg-ef9f27)">Inorder (left, node, right) of a BST = sorted: 1 3 4 5 7 8 9</text>
+</svg></div></figure>
+<h3 class="sub">Step by step</h3>
+<p><b>Insert</b> (returns the root of the subtree, so the parent can re-link it):</p>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-k">static</span> <span class="tk-t">TreeNode</span> <span class="tk-f">insert</span>(<span class="tk-t">TreeNode</span> root, <span class="tk-k">int</span> x) {</span><span class="ln">    <span class="tk-k">if</span> (root == <span class="tk-k">null</span>) <span class="tk-k">return</span> <span class="tk-k">new</span> <span class="tk-t">TreeNode</span>(x);        <span class="tk-c">// empty spot found</span></span><span class="ln">    <span class="tk-k">if</span> (x &lt; root.val) root.left  = <span class="tk-f">insert</span>(root.left, x);</span><span class="ln">    <span class="tk-k">else</span>              root.right = <span class="tk-f">insert</span>(root.right, x);</span><span class="ln">    <span class="tk-k">return</span> root;                                      <span class="tk-c">// same node, link unchanged</span></span><span class="ln">}</span><span class="ln"><span class="tk-c">// caller</span></span><span class="ln">root = <span class="tk-f">insert</span>(root, x);   <span class="tk-c">// needed when the tree starts empty</span></span></code></pre></figure>
+<p><b>Search</b> (a loop is enough, since there's only one path):</p>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-k">while</span> (node != <span class="tk-k">null</span>) {</span><span class="ln">    <span class="tk-k">if</span> (x == node.val) <span class="tk-k">return</span> <span class="tk-k">true</span>;</span><span class="ln">    node = (x &lt; node.val) ? node.left : node.right;</span><span class="ln">}</span><span class="ln"><span class="tk-k">return</span> <span class="tk-k">false</span>;</span></code></pre></figure>
+<p><b>Min / max:</b> keep going left / keep going right.</p>
+<p><b>Inorder of a BST = sorted</b>, because left \&lt; node \&lt; right holds at every node.</p>
+<div class="tbl"><table><thead><tr><th>Operation</th><th>How</th><th>Cost</th></tr></thead><tbody><tr><td>search</td><td>one path down</td><td>O(h)</td></tr><tr><td>insert</td><td>walk to a null, return a new node</td><td>O(h)</td></tr><tr><td>min / max</td><td>leftmost / rightmost</td><td>O(h)</td></tr><tr><td>sorted list</td><td>inorder</td><td>O(n)</td></tr></tbody></table></div>
+<p>h = log n when the tree is balanced, but n when values are inserted already sorted (the tree becomes a chain).</p>
+<h3 class="sub">Step through it: 5 programs</h3>
+<p>Insert 5, 3, 8, 1, 4 (watch the tree grow and the call depth reach 2), search for a value that's there and one that isn't, inorder giving a sorted list, the "forgot to store the returned node" bug, and min / max.</p>
+<figure class="embed"><iframe src="notes/d97-bst-steppers.html" title="9.7 BST Insert & Search: 5 step-throughs" loading="lazy"></iframe></figure>
+<aside class="co co-gotcha cl-yellow"><p class="co-label">Gotchas</p><div class="co-body"><ul><li><code>insert(root.left, x);</code> without <code>root.left = </code> <span class="ar">→</span> the new node is built and thrown away (program 4 prints <code>null null</code>).</li><li>Calling <code>insert(root, x)</code> on an empty tree without <code>root = </code> <span class="ar">→</span> root stays <code>null</code>.</li><li>The BST rule is about the <b>whole subtree</b>, not just the direct children. When validating a BST, pass down a min / max range (use <code>long</code> or <code>Integer</code> bounds so <code>Integer.MIN_VALUE</code> nodes still work).</li><li>Sorted input (1, 2, 3, 4…) builds a chain <span class="ar">→</span> O(n) per operation. Java's <code>TreeMap</code> / <code>TreeSet</code> stay balanced (red-black tree).</li><li>Decide where duplicates go (this code sends them right) and stay consistent.</li></ul></div></aside>
+<aside class="co co-say"><p class="say-label">Say it in the interview</p><div class="co-body"><p><b>Pattern to remember</b>: "Compare, pick one side, recurse. If the tree can change shape, <b>return the node</b> and let the parent re-link it." Used in: Search in a BST, Insert into a BST, Validate BST, Kth Smallest, Lowest Common Ancestor of a BST, Delete Node in a BST, Convert Sorted Array to BST.</p></div></aside></div></section>
+<section id="n-9-8" class="note card" data-title="Graph Building"><div class="note-head"><span class="note-no">08</span><h2>Graph Building</h2></div><div class="note-body"><aside class="co co-note cl-blue"><div class="co-body"><p><b>TL;DR</b>: Problems hand you an <b>edge list</b> (<code>int[][] edges</code>). Turn it into an <b>adjacency list</b> first: <code>List&lt;List&lt;Integer&gt;&gt;</code> when nodes are <code>0..n-1</code>, <code>Map</code> + <code>computeIfAbsent</code> when they aren't. Undirected <span class="ar">→</span> add <b>both</b> ways. Weighted <span class="ar">→</span> store <code>int[]{neighbour, weight}</code>.</p></div></aside>
+<h3 class="sub">Simple version</h3>
+<p>An edge list is a pile of "A is friends with B" slips. Before you can visit anyone, you sort the slips into one <b>contact list per person</b>: slot 0 holds 0's friends, slot 1 holds 1's friends, and so on. Friendship goes both ways (undirected), so every slip goes into <b>two</b> contact lists. A one-way follow (directed) goes into only the follower's list.</p>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">9.8 edge list to adjacency list</span></figcaption><div class="dg-frame"><svg id="dg-graphbuild" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 770 316" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="dg-graphbuild-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke-width="1.6" style="stroke:var(--dg-ef9f27)"/></marker></defs>
+<rect width="770" height="316" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="32" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">9.8 Building a graph from an edge list</text>
+<line x1="104.7" y1="97.1" x2="175.3" y2="82.9" style="stroke:var(--dg-4a4a47)"/>
+<line x1="90.0" y1="115.0" x2="90.0" y2="175.0" style="stroke:var(--dg-4a4a47)"/>
+<line x1="192.9" y1="94.7" x2="207.1" y2="165.3" style="stroke:var(--dg-4a4a47)"/>
+<circle cx="90" cy="100" r="15" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="90" y="104.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">0</text>
+<circle cx="190" cy="80" r="15" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="190" y="84.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">1</text>
+<circle cx="90" cy="190" r="15" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="90" y="194.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">2</text>
+<circle cx="210" cy="180" r="15" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="210" y="184.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">3</text>
+<text x="24" y="238" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">edges = {{0,1}, {0,2}, {1,3}}</text>
+<text x="300" y="62" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--dg-ededed)">Adjacency list: List&lt;List&lt;Integer&gt;&gt;</text>
+<rect x="300" y="74" width="44" height="28" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="322.0" y="92.2" font-size="12" text-anchor="middle" style="fill:var(--dg-ededed)">0</text>
+<text x="356" y="93" font-size="12.5" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-85b7eb)">[1, 2]</text>
+<rect x="300" y="110" width="44" height="28" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="322.0" y="128.2" font-size="12" text-anchor="middle" style="fill:var(--dg-ededed)">1</text>
+<text x="356" y="129" font-size="12.5" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-85b7eb)">[0, 3]</text>
+<rect x="300" y="146" width="44" height="28" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="322.0" y="164.2" font-size="12" text-anchor="middle" style="fill:var(--dg-ededed)">2</text>
+<text x="356" y="165" font-size="12.5" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-85b7eb)">[0]</text>
+<rect x="300" y="182" width="44" height="28" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="322.0" y="200.2" font-size="12" text-anchor="middle" style="fill:var(--dg-ededed)">3</text>
+<text x="356" y="201" font-size="12.5" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-85b7eb)">[1]</text>
+<text x="470" y="92" font-size="12" text-anchor="start" style="fill:var(--dg-b4b2a9)">undirected → add BOTH ways</text>
+<text x="470" y="112" font-size="12" text-anchor="start" style="fill:var(--dg-b4b2a9)">directed → only u → v</text>
+<text x="470" y="140" font-size="12" text-anchor="start" style="fill:var(--dg-b4b2a9)">labels not 0..n-1 →</text>
+<text x="470" y="158" font-size="12" text-anchor="start" style="fill:var(--dg-5dcaa5)">Map + computeIfAbsent</text>
+<text x="470" y="186" font-size="12" text-anchor="start" style="fill:var(--dg-b4b2a9)">weighted → List&lt;List&lt;int[]&gt;&gt;</text>
+<text x="470" y="204" font-size="11.5" text-anchor="start" style="fill:var(--dg-888780)">   each entry {neighbour, weight}</text>
+<text x="24" y="276" font-size="12" text-anchor="start" style="fill:var(--dg-ef9f27)">✗ new ArrayList&lt;&gt;(n) has size 0 → add n empty lists first</text>
+<text x="24" y="296" font-size="12" text-anchor="start" style="fill:var(--dg-ef9f27)">✗ Collections.nCopies(n, new ArrayList&lt;&gt;()) → every slot is the SAME list</text>
+</svg></div></figure>
+<h3 class="sub">Step by step</h3>
+<p><b>Nodes are 0..n-1 (most problems):</b></p>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-t">List</span>&lt;<span class="tk-t">List</span>&lt;<span class="tk-t">Integer</span>&gt;&gt; g = <span class="tk-k">new</span> <span class="tk-t">ArrayList</span>&lt;&gt;();</span><span class="ln"><span class="tk-k">for</span> (<span class="tk-k">int</span> i = <span class="tk-n">0</span>; i &lt; n; i++) g.<span class="tk-f">add</span>(<span class="tk-k">new</span> <span class="tk-t">ArrayList</span>&lt;&gt;());   <span class="tk-c">// n EMPTY lists first</span></span><span class="ln"><span class="tk-k">for</span> (<span class="tk-k">int</span>[] e : edges) {</span><span class="ln">    g.<span class="tk-f">get</span>(e[<span class="tk-n">0</span>]).<span class="tk-f">add</span>(e[<span class="tk-n">1</span>]);</span><span class="ln">    g.<span class="tk-f">get</span>(e[<span class="tk-n">1</span>]).<span class="tk-f">add</span>(e[<span class="tk-n">0</span>]);   <span class="tk-c">// drop this line if the graph is directed</span></span><span class="ln">}</span></code></pre></figure>
+<p><b>Labels are strings or big / sparse numbers:</b></p>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-t">Map</span>&lt;<span class="tk-t">String</span>, <span class="tk-t">List</span>&lt;<span class="tk-t">String</span>&gt;&gt; g = <span class="tk-k">new</span> <span class="tk-t">HashMap</span>&lt;&gt;();</span><span class="ln"><span class="tk-k">for</span> (<span class="tk-t">String</span>[] f : flights)</span><span class="ln">    g.<span class="tk-f">computeIfAbsent</span>(f[<span class="tk-n">0</span>], k -&gt; <span class="tk-k">new</span> <span class="tk-t">ArrayList</span>&lt;&gt;()).<span class="tk-f">add</span>(f[<span class="tk-n">1</span>]);</span><span class="ln">g.<span class="tk-f">getOrDefault</span>(<span class="tk-s">"BOM"</span>, <span class="tk-t">List</span>.<span class="tk-f">of</span>());   <span class="tk-c">// a node with no outgoing edges has no key</span></span></code></pre></figure>
+<p><b>Weighted:</b> <code>List&lt;List&lt;int[]&gt;&gt; g</code> and <code>g.get(u).add(new int[]{v, w})</code>. Read it back with <code>nb[0]</code> (neighbour) and <code>nb[1]</code> (weight).</p>
+<p><b>Node-based</b> (LeetCode Clone Graph): <code>class Node { int val; List&lt;Node&gt; neighbors; }</code>. Nodes point at other node objects directly.</p>
+<div class="tbl"><table><thead><tr><th>Input</th><th>Build</th><th>Get neighbours</th></tr></thead><tbody><tr><td><code>n</code> and <code>int[][] edges</code></td><td><code>List&lt;List&lt;Integer&gt;&gt;</code></td><td><code>g.get(u)</code></td></tr><tr><td>string / sparse labels</td><td><code>Map&lt;K, List&lt;K&gt;&gt;</code></td><td><code>g.getOrDefault(u, List.of())</code></td></tr><tr><td><code>{u, v, w}</code></td><td><code>List&lt;List&lt;int[]&gt;&gt;</code></td><td><code>for (int[] nb : g.get(u))</code></td></tr><tr><td><code>Node</code> objects</td><td>already built</td><td><code>node.neighbors</code></td></tr><tr><td>need in-degrees (topo sort)</td><td><code>int[] indeg</code></td><td><code>indeg[v]++</code> per edge</td></tr></tbody></table></div>
+<h3 class="sub">Step through it: 7 programs</h3>
+<p>Undirected, directed + in-degree, a map-based graph of flights, weighted, node-based, and the two classic setup bugs.</p>
+<figure class="embed"><iframe src="notes/d98-graph-building-steppers.html" title="9.8 Graph Building: 7 step-throughs" loading="lazy"></iframe></figure>
+<aside class="co co-gotcha cl-yellow"><p class="co-label">Gotchas</p><div class="co-body"><ul><li><code>new ArrayList&lt;&gt;(n)</code> sets a <b>capacity</b>, not a size <span class="ar">→</span> <code>g.get(0)</code> throws <code>IndexOutOfBoundsException</code>. Add <code>n</code> empty lists in a loop.</li><li><code>Collections.nCopies(n, new ArrayList&lt;&gt;())</code> fills every slot with the <b>same</b> list <span class="ar">→</span> one <code>add</code> shows up everywhere (<code>[[1], [1], [1]]</code>).</li><li>Undirected but you added only one direction <span class="ar">→</span> BFS / DFS misses half the graph.</li><li>Printing <code>List&lt;int[]&gt;</code> shows <code>[I@53d8…</code> (arrays don't override <code>toString</code>, same as in Basics). Print <code>nb[0]</code>, <code>nb[1]</code> yourself.</li><li>Map graph: a node with no outgoing edges has <b>no key</b> <span class="ar">→</span> <code>g.get(x)</code> returns <code>null</code>. Use <code>getOrDefault</code>.</li></ul></div></aside>
+<aside class="co co-say"><p class="say-label">Say it in the interview</p><div class="co-body"><p><b>Pattern to remember</b>: "Edges in, adjacency list out, before anything else. n empty lists, then each edge once per direction." Used in: Number of Provinces, Course Schedule I & II, Network Delay Time, Find if Path Exists, Reconstruct Itinerary, Graph Valid Tree.</p></div></aside></div></section>
+<section id="n-9-9" class="note card" data-title="BFS & DFS"><div class="note-head"><span class="note-no">09</span><h2>BFS & DFS</h2></div><div class="note-body"><aside class="co co-note cl-blue"><div class="co-body"><p><b>TL;DR</b>: Both visit every reachable node once using a <code>visited</code> array. <b>BFS</b> = <code>Queue</code>, spreads out in rings, gives the <b>shortest path</b> in an unweighted graph. Mark visited <b>when you queue</b>. <b>DFS</b> = recursion (or a <code>Deque</code> stack), goes deep first, good for components, cycles and paths. A graph can be disconnected, so loop over every node.</p></div></aside>
+<h3 class="sub">Simple version</h3>
+<p>Drop a stone in a pond: the ripples reach everything 1 step away, then everything 2 steps away, and so on. That's <b>BFS</b>, and because it goes ring by ring, the first time it reaches a node is the shortest way there.</p>
+<p><b>DFS</b> is exploring a maze with one hand on the wall: walk as far as you can down one corridor, and at a dead end back up to the last junction and try the next corridor. The recursion's call stack is your trail of breadcrumbs.</p>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">9.9 BFS vs DFS</span></figcaption><div class="dg-frame"><svg id="dg-bfsdfs" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 770 292" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="dg-bfsdfs-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke-width="1.6" style="stroke:var(--dg-ef9f27)"/></marker></defs>
+<rect width="770" height="292" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="32" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">9.9 BFS vs DFS on the same graph</text>
+<line x1="110.4" y1="96.5" x2="79.6" y2="133.5" style="stroke:var(--dg-4a4a47)"/>
+<line x1="129.6" y1="96.5" x2="160.4" y2="133.5" style="stroke:var(--dg-4a4a47)"/>
+<line x1="70.0" y1="160.0" x2="70.0" y2="190.0" style="stroke:var(--dg-4a4a47)"/>
+<line x1="170.0" y1="160.0" x2="170.0" y2="190.0" style="stroke:var(--dg-4a4a47)"/>
+<line x1="85.0" y1="205.0" x2="155.0" y2="205.0" style="stroke:var(--dg-4a4a47)"/>
+<circle cx="120" cy="85" r="15" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="120" y="89.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e6f1fb)">0</text>
+<circle cx="70" cy="145" r="15" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="70" y="149.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">1</text>
+<circle cx="170" cy="145" r="15" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="170" y="149.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">2</text>
+<circle cx="70" cy="205" r="15" style="fill:var(--dg-26215c);stroke:var(--dg-afa9ec)"/>
+<text x="70" y="209.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-eeedfe)">3</text>
+<circle cx="170" cy="205" r="15" style="fill:var(--dg-26215c);stroke:var(--dg-afa9ec)"/>
+<text x="170" y="209.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-eeedfe)">4</text>
+<text x="120" y="244" font-size="12" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">BFS rings: 0 | 1 2 | 3 4</text>
+<rect x="240" y="62" width="250" height="96" rx="8" style="fill:var(--dg-0c447c);stroke:var(--dg-85b7eb)"/>
+<text x="365.0" y="88.7" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-e6f1fb)">BFS → Queue</text>
+<text x="365.0" y="105.7" font-size="12" text-anchor="middle" style="fill:var(--dg-85b7eb)">poll front, queue unseen neighbours</text>
+<text x="365.0" y="122.7" font-size="12" text-anchor="middle" style="fill:var(--dg-85b7eb)">visits level by level</text>
+<text x="365.0" y="139.7" font-size="12" text-anchor="middle" style="fill:var(--dg-85b7eb)">shortest path (unweighted)</text>
+<rect x="500" y="62" width="246" height="96" rx="8" style="fill:var(--dg-26215c);stroke:var(--dg-afa9ec)"/>
+<text x="623.0" y="88.7" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-eeedfe)">DFS → recursion / stack</text>
+<text x="623.0" y="105.7" font-size="12" text-anchor="middle" style="fill:var(--dg-afa9ec)">go deep, back up at dead ends</text>
+<text x="623.0" y="122.7" font-size="12" text-anchor="middle" style="fill:var(--dg-afa9ec)">order here: 0 1 3 4 2</text>
+<text x="623.0" y="139.7" font-size="12" text-anchor="middle" style="fill:var(--dg-afa9ec)">cycles, components, paths</text>
+<rect x="240" y="170" width="506" height="60" rx="8" style="fill:var(--dg-633806);stroke:var(--dg-ef9f27)"/>
+<text x="493.0" y="195.7" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-faeeda)">Mark visited WHEN YOU QUEUE (BFS)</text>
+<text x="493.0" y="212.7" font-size="12" text-anchor="middle" style="fill:var(--dg-ef9f27)">marking on poll lets the same node enter the queue twice</text>
+<text x="24" y="272" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--dg-b4b2a9)">Disconnected graph: for (i = 0..n-1) if (!seen[i]) { count++; dfs(i); } → number of components</text>
+</svg></div></figure>
+<h3 class="sub">Step by step</h3>
+<p><b>BFS:</b></p>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-k">boolean</span>[] seen = <span class="tk-k">new</span> <span class="tk-k">boolean</span>[n];</span><span class="ln"><span class="tk-t">Queue</span>&lt;<span class="tk-t">Integer</span>&gt; q = <span class="tk-k">new</span> <span class="tk-t">ArrayDeque</span>&lt;&gt;();</span><span class="ln">q.<span class="tk-f">offer</span>(start); seen[start] = <span class="tk-k">true</span>;          <span class="tk-c">// mark when you QUEUE</span></span><span class="ln"><span class="tk-k">while</span> (!q.<span class="tk-f">isEmpty</span>()) {</span><span class="ln">    <span class="tk-k">int</span> u = q.<span class="tk-f">poll</span>();</span><span class="ln">    <span class="tk-k">for</span> (<span class="tk-k">int</span> v : g.<span class="tk-f">get</span>(u)) {</span><span class="ln">        <span class="tk-k">if</span> (!seen[v]) { seen[v] = <span class="tk-k">true</span>; q.<span class="tk-f">offer</span>(v); }</span><span class="ln">    }</span><span class="ln">}</span></code></pre></figure>
+<p><b>Shortest distance:</b> use <code>int[] dist</code> filled with <code>-1</code> instead of <code>seen</code>, and set <code>dist[v] = dist[u] + 1</code> when first reached.</p>
+<p><b>DFS (recursive):</b></p>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-k">void</span> <span class="tk-f">dfs</span>(<span class="tk-k">int</span> u) {</span><span class="ln">    seen[u] = <span class="tk-k">true</span>;</span><span class="ln">    <span class="tk-k">for</span> (<span class="tk-k">int</span> v : g.<span class="tk-f">get</span>(u)) <span class="tk-k">if</span> (!seen[v]) <span class="tk-f">dfs</span>(v);</span><span class="ln">}</span></code></pre></figure>
+<p><b>DFS (iterative):</b> <code>push(start)</code>. Loop: <code>u = pop()</code>. If already seen, <code>continue</code>. Otherwise mark it and push its unseen neighbours. Neighbours come out in reverse order.</p>
+<p><b>Count components:</b> <code>for (int i = 0; i &lt; n; i++) if (!seen[i]) { count++; dfs(i); }</code></p>
+<div class="tbl"><table><thead><tr><th>Need</th><th>Use</th><th>Why</th></tr></thead><tbody><tr><td>shortest path / fewest steps (unweighted)</td><td>BFS</td><td>rings: first reach = shortest</td></tr><tr><td>level by level, "minimum moves"</td><td>BFS</td><td>same</td></tr><tr><td>any path, connectivity, components</td><td>DFS or BFS</td><td>DFS is shorter to write</td></tr><tr><td>cycle detection, topological order</td><td>DFS</td><td>needs the "currently on the path" idea (9.91)</td></tr><tr><td>very deep graphs (10⁵ in a chain)</td><td>BFS or iterative DFS</td><td>recursion can hit <code>StackOverflowError</code></td></tr></tbody></table></div>
+<h3 class="sub">Step through it: 6 programs</h3>
+<p>BFS order, BFS distances, recursive DFS (watch the call depth go 1 <span class="ar">→</span> 2 <span class="ar">→</span> 3 and back), iterative DFS with a stack, the "marked too late" bug (node 3 visited twice), and counting components in a disconnected graph.</p>
+<figure class="embed"><iframe src="notes/d99-bfs-dfs-steppers.html" title="9.9 BFS & DFS: 6 step-throughs" loading="lazy"></iframe></figure>
+<aside class="co co-gotcha cl-yellow"><p class="co-label">Gotchas</p><div class="co-body"><ul><li>BFS: marking visited on <b>poll</b> instead of on <b>offer</b> <span class="ar">→</span> the same node is queued several times (program 5 prints <code>[0, 1, 2, 3, 3]</code>).</li><li>Forgetting <code>visited</code> in an undirected graph <span class="ar">→</span> 0 <span class="ar">→</span> 1 <span class="ar">→</span> 0 <span class="ar">→</span> 1… forever (or a <code>StackOverflowError</code> in DFS).</li><li>Only starting from node 0 misses the other components. Loop over every node.</li><li>Iterative DFS doesn't give the same order as recursive DFS (the stack reverses the neighbours). Both are valid DFS.</li><li>Grid problems are the same idea: neighbours = the 4 directions, <code>seen</code> = <code>boolean[rows][cols]</code>.</li></ul></div></aside>
+<aside class="co co-say"><p class="say-label">Say it in the interview</p><div class="co-body"><p><b>Pattern to remember</b>: "BFS = Queue + mark on offer, gives shortest steps. DFS = recursion + mark on entry, explores and backtracks. Always a visited array, always loop over all nodes for disconnected graphs." Used in: Number of Islands, Number of Provinces, Rotting Oranges, Word Ladder, Shortest Path in Binary Matrix, Find if Path Exists, Keys and Rooms.</p></div></aside></div></section>
+<section id="n-9-91" class="note card" data-title="Clone Graph & Cycle Detection"><div class="note-head"><span class="note-no">10</span><h2>Clone Graph & Cycle Detection</h2></div><div class="note-body"><aside class="co co-note cl-blue"><div class="co-body"><p><b>TL;DR</b>: <b>Clone</b> = DFS with a <code>Map&lt;Node, Node&gt;</code> (original <span class="ar">→</span> copy). Put the copy in the map <b>before</b> visiting neighbours. <b>Undirected cycle</b> = you reach a seen node that isn't your parent. <b>Directed cycle</b> = 3 states (0 unvisited, 1 on my path, 2 finished): meeting a <b>1</b> means a cycle.</p></div></aside>
+<h3 class="sub">Simple version</h3>
+<p><b>Clone:</b> you're photocopying a web of friends. Keep a register "original <span class="ar">→</span> copy". Whenever you reach a person, check the register first. If they're already copied, just point at the copy. Without the register, a friendship circle would make you copy the same people forever.</p>
+<p><b>Undirected cycle:</b> walking a trail and finding a footprint that isn't the one you just made means you've walked in a circle. The step you came from (the parent) doesn't count.</p>
+<p><b>Directed cycle:</b> one-way streets. Seeing a junction you've <b>finished</b> exploring earlier is fine (two roads can lead there). Seeing a junction that's <b>still on your current route</b> means you drove in a loop.</p>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">9.91 clone with a map, cycle detection</span></figcaption><div class="dg-frame"><svg id="dg-clonecycle" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 770 306" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="dg-clonecycle-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke-width="1.6" style="stroke:var(--dg-ef9f27)"/></marker></defs>
+<rect width="770" height="306" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="32" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">9.91 Clone graph &amp; cycle detection</text>
+<text x="24" y="62" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--dg-ededed)">Clone: map original → copy</text>
+<line x1="75.0" y1="110.0" x2="125.0" y2="110.0" style="stroke:var(--dg-4a4a47)"/>
+<line x1="131.7" y1="122.5" x2="108.3" y2="157.5" style="stroke:var(--dg-4a4a47)"/>
+<line x1="91.7" y1="157.5" x2="68.3" y2="122.5" style="stroke:var(--dg-4a4a47)"/>
+<circle cx="60" cy="110" r="15" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="60" y="114.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">1</text>
+<circle cx="140" cy="110" r="15" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="140" y="114.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">2</text>
+<circle cx="100" cy="170" r="15" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="100" y="174.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">3</text>
+<line x1="285.0" y1="110.0" x2="335.0" y2="110.0" style="stroke:var(--dg-4a4a47)"/>
+<line x1="341.7" y1="122.5" x2="318.3" y2="157.5" style="stroke:var(--dg-4a4a47)"/>
+<line x1="301.7" y1="157.5" x2="278.3" y2="122.5" style="stroke:var(--dg-4a4a47)"/>
+<circle cx="270" cy="110" r="15" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="270" y="114.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">1</text>
+<circle cx="350" cy="110" r="15" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="350" y="114.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">2</text>
+<circle cx="310" cy="170" r="15" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="310" y="174.5" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">3</text>
+<line x1="170" y1="140" x2="235" y2="140" stroke-width="1.6" marker-end="url(#dg-clonecycle-a)" stroke-dasharray="4 3" style="stroke:var(--dg-ef9f27)"/>
+<text x="203" y="132" font-size="11" text-anchor="middle" style="fill:var(--dg-888780)">map</text>
+<text x="205" y="214" font-size="11.5" text-anchor="middle" style="fill:var(--dg-b4b2a9)">put the copy in the map BEFORE visiting neighbours</text>
+<text x="205" y="230" font-size="11.5" text-anchor="middle" style="fill:var(--dg-b4b2a9)">→ a cycle back to 1 finds the copy, no infinite loop</text>
+<text x="430" y="62" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--dg-ededed)">Undirected cycle</text>
+<text x="430" y="84" font-size="12" text-anchor="start" style="fill:var(--dg-b4b2a9)">seen neighbour that is NOT my parent → cycle</text>
+<text x="430" y="120" font-size="13" text-anchor="start" font-weight="600" style="fill:var(--dg-ededed)">Directed cycle: 3 colours</text>
+<rect x="430" y="132" width="30" height="26" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="445.0" y="149.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-ededed)">0</text>
+<text x="470" y="150" font-size="12" text-anchor="start" style="fill:var(--dg-b4b2a9)">not visited</text>
+<rect x="430" y="166" width="30" height="26" rx="8" style="fill:var(--dg-633806);stroke:var(--dg-ef9f27)"/>
+<text x="445.0" y="183.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-faeeda)">1</text>
+<text x="470" y="184" font-size="12" text-anchor="start" style="fill:var(--dg-b4b2a9)">on my current path</text>
+<rect x="430" y="200" width="30" height="26" rx="8" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="445.0" y="217.4" font-size="12.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">2</text>
+<text x="470" y="218" font-size="12" text-anchor="start" style="fill:var(--dg-b4b2a9)">finished, safe</text>
+<text x="430" y="252" font-size="12" text-anchor="start" style="fill:var(--dg-ef9f27)">meet a 1 → arrow back into my path → cycle</text>
+<text x="24" y="286" font-size="11.5" text-anchor="start" style="fill:var(--dg-b4b2a9)">Why not just seen[] for directed? 0→1→3 and 0→2→3: 3 is seen twice but there is NO cycle (3 was already 2 = finished).</text>
+</svg></div></figure>
+<h3 class="sub">Step by step</h3>
+<p><b>Clone graph:</b></p>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-t">Node</span> <span class="tk-f">clone</span>(<span class="tk-t">Node</span> n, <span class="tk-t">Map</span>&lt;<span class="tk-t">Node</span>, <span class="tk-t">Node</span>&gt; copies) {</span><span class="ln">    <span class="tk-k">if</span> (copies.<span class="tk-f">containsKey</span>(n)) <span class="tk-k">return</span> copies.<span class="tk-f">get</span>(n);   <span class="tk-c">// already copied → reuse</span></span><span class="ln">    <span class="tk-t">Node</span> c = <span class="tk-k">new</span> <span class="tk-t">Node</span>(n.val);</span><span class="ln">    copies.<span class="tk-f">put</span>(n, c);                                   <span class="tk-c">// register BEFORE recursing</span></span><span class="ln">    <span class="tk-k">for</span> (<span class="tk-t">Node</span> nb : n.neighbors) c.neighbors.<span class="tk-f">add</span>(<span class="tk-f">clone</span>(nb, copies));</span><span class="ln">    <span class="tk-k">return</span> c;</span><span class="ln">}</span></code></pre></figure>
+<p><b>Undirected cycle (DFS with parent):</b></p>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-k">boolean</span> <span class="tk-f">dfs</span>(<span class="tk-k">int</span> u, <span class="tk-k">int</span> parent) {</span><span class="ln">    seen[u] = <span class="tk-k">true</span>;</span><span class="ln">    <span class="tk-k">for</span> (<span class="tk-k">int</span> v : g.<span class="tk-f">get</span>(u)) {</span><span class="ln">        <span class="tk-k">if</span> (v == parent) <span class="tk-k">continue</span>;          <span class="tk-c">// the edge I came in on</span></span><span class="ln">        <span class="tk-k">if</span> (seen[v]) <span class="tk-k">return</span> <span class="tk-k">true</span>;           <span class="tk-c">// reached again another way → cycle</span></span><span class="ln">        <span class="tk-k">if</span> (<span class="tk-f">dfs</span>(v, u)) <span class="tk-k">return</span> <span class="tk-k">true</span>;</span><span class="ln">    }</span><span class="ln">    <span class="tk-k">return</span> <span class="tk-k">false</span>;</span><span class="ln">}</span></code></pre></figure>
+<p><b>Directed cycle (3 states):</b></p>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-k">boolean</span> <span class="tk-f">dfs</span>(<span class="tk-k">int</span> u) {</span><span class="ln">    state[u] = <span class="tk-n">1</span>;                                      <span class="tk-c">// on my current path</span></span><span class="ln">    <span class="tk-k">for</span> (<span class="tk-k">int</span> v : g.<span class="tk-f">get</span>(u)) {</span><span class="ln">        <span class="tk-k">if</span> (state[v] == <span class="tk-n">1</span>) <span class="tk-k">return</span> <span class="tk-k">true</span>;                <span class="tk-c">// back into my own path → cycle</span></span><span class="ln">        <span class="tk-k">if</span> (state[v] == <span class="tk-n">0</span> &amp;&amp; <span class="tk-f">dfs</span>(v)) <span class="tk-k">return</span> <span class="tk-k">true</span>;</span><span class="ln">    }</span><span class="ln">    state[u] = <span class="tk-n">2</span>;                                      <span class="tk-c">// finished, safe</span></span><span class="ln">    <span class="tk-k">return</span> <span class="tk-k">false</span>;</span><span class="ln">}</span></code></pre></figure>
+<p>For a disconnected graph, call it from every node that is still unvisited (as in 9.9).</p>
+<div class="tbl"><table><thead><tr><th>Graph</th><th>Cycle rule</th><th>Needs</th></tr></thead><tbody><tr><td>undirected</td><td>seen neighbour ≠ parent</td><td><code>boolean[] seen</code> and the parent</td></tr><tr><td>directed</td><td>neighbour is <b>on the current path</b> (state 1)</td><td><code>int[] state</code> (0 / 1 / 2)</td></tr><tr><td>directed (BFS alternative)</td><td>Kahn's topo sort processes fewer than n nodes</td><td>in-degrees + queue</td></tr></tbody></table></div>
+<h3 class="sub">Step through it: 4 programs</h3>
+<p>Clone a triangle (watch the map fill up before neighbours are visited), an undirected tree vs a triangle, a directed loop with 3 states, and the diamond graph where plain <code>seen[]</code> wrongly reports a cycle.</p>
+<figure class="embed"><iframe src="notes/d991-clone-cycle-steppers.html" title="9.91 Clone Graph & Cycle Detection: 4 step-throughs" loading="lazy"></iframe></figure>
+<aside class="co co-gotcha cl-yellow"><p class="co-label">Gotchas</p><div class="co-body"><ul><li>Clone: putting the copy in the map <b>after</b> the neighbour loop <span class="ar">→</span> a cycle recurses forever (<code>StackOverflowError</code>).</li><li>Clone: returning <code>n</code> instead of <code>copies.get(n)</code> mixes old and new nodes. Check: no copy should be <code>==</code> an original.</li><li>Undirected: forgetting the parent check <span class="ar">→</span> every edge looks like a cycle (1 <span class="ar">→</span> 0 <span class="ar">→</span> back to 1).</li><li>Directed: a plain <code>seen[]</code> is <b>wrong</b>. The diamond 0<span class="ar">→</span>1<span class="ar">→</span>3, 0<span class="ar">→</span>2<span class="ar">→</span>3 has no cycle but reaches 3 twice (program 4 prints <code>true false</code>).</li><li>Forgetting <code>state[u] = 2</code> at the end leaves nodes "on the path" forever <span class="ar">→</span> false cycles.</li></ul></div></aside>
+<aside class="co co-say"><p class="say-label">Say it in the interview</p><div class="co-body"><p><b>Pattern to remember</b>: "Copying a graph = DFS + map, registered before recursing. Cycle undirected = seen and not parent. Cycle directed = 3 colours, a back edge to state 1." Used in: Clone Graph, Copy List with Random Pointer (same map idea), Graph Valid Tree, Redundant Connection, Course Schedule I & II, Find Eventual Safe States.</p></div></aside></div></section>

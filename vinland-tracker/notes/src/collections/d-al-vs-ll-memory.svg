@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="660" viewBox="0 0 760 330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#ef9f27" stroke-width="1.6"/></marker></defs>
+<rect width="760" height="330" rx="14" fill="#191919"/>
+<text x="24" y="34" fill="#ededed" font-size="15" font-weight="600">ArrayList: one block in memory · LinkedList: nodes scattered, linked by arrows</text>
+<text x="24" y="66" fill="#b4b2a9" font-size="12.5">ArrayList → Object[] (each slot ≈ 4 bytes, an arrow to the element)</text>
+<g font-size="12" text-anchor="middle" fill="#e6f1fb">
+<g fill="#0c447c" stroke="#85b7eb"><rect x="24" y="76" width="56" height="34"/><rect x="80" y="76" width="56" height="34"/><rect x="136" y="76" width="56" height="34"/><rect x="192" y="76" width="56" height="34"/><rect x="248" y="76" width="56" height="34"/></g>
+<rect x="304" y="76" width="56" height="34" fill="none" stroke="#4a4a47" stroke-dasharray="3 3"/>
+<text x="52" y="98">10</text><text x="108" y="98">20</text><text x="164" y="98">30</text><text x="220" y="98">40</text><text x="276" y="98">50</text>
+</g>
+<g font-size="11" fill="#888780" text-anchor="middle"><text x="52" y="126">[0]</text><text x="108" y="126">[1]</text><text x="164" y="126">[2]</text><text x="220" y="126">[3]</text><text x="276" y="126">[4]</text><text x="332" y="126">spare</text></g>
+<text x="384" y="90" fill="#c0dd97" font-size="12.5">get(i) = base + i × 4 → one jump, O(1)</text>
+<text x="384" y="108" fill="#c0dd97" font-size="12.5">neighbours sit side by side → CPU cache loves it</text>
+<text x="384" y="126" fill="#f09595" font-size="12.5">insert/remove in middle → shift the rest, O(n)</text>
+<line x1="24" y1="146" x2="736" y2="146" stroke="#333331"/>
+<text x="24" y="172" fill="#b4b2a9" font-size="12.5">LinkedList → Node { prev | item | next } objects (≈ 24 bytes each), first / last pointers</text>
+<g font-size="12" text-anchor="middle">
+<g fill="#2e2e2c" stroke="#85b7eb"><rect x="40" y="196" width="120" height="34" rx="6"/><rect x="230" y="244" width="120" height="34" rx="6"/><rect x="420" y="190" width="120" height="34" rx="6"/><rect x="600" y="250" width="120" height="34" rx="6"/></g>
+<g stroke="#4a4a47"><line x1="80" y1="196" x2="80" y2="230"/><line x1="120" y1="196" x2="120" y2="230"/><line x1="270" y1="244" x2="270" y2="278"/><line x1="310" y1="244" x2="310" y2="278"/><line x1="460" y1="190" x2="460" y2="224"/><line x1="500" y1="190" x2="500" y2="224"/><line x1="640" y1="250" x2="640" y2="284"/><line x1="680" y1="250" x2="680" y2="284"/></g>
+<g fill="#888780" font-size="10.5"><text x="60" y="217">prev</text><text x="140" y="217">next</text><text x="250" y="265">prev</text><text x="330" y="265">next</text><text x="440" y="211">prev</text><text x="520" y="211">next</text><text x="620" y="271">prev</text><text x="700" y="271">next</text></g>
+<g fill="#e6f1fb"><text x="100" y="218">10</text><text x="290" y="266">20</text><text x="480" y="212">30</text><text x="660" y="272">40</text></g>
+</g>
+<g stroke="#ef9f27" stroke-width="1.6" fill="none" marker-end="url(#a)"><path d="M160 213 C195 213 200 258 228 260"/><path d="M350 261 C385 261 390 210 418 208"/><path d="M540 207 C575 207 575 262 598 266"/></g>
+<text x="40" y="190" fill="#85b7eb" font-size="11.5">first</text><text x="690" y="300" fill="#85b7eb" font-size="11.5">last</text>
+<text x="24" y="316" fill="#fac775" font-size="12.5">get(i) walks from the nearer end, O(n) · add/remove at the ends or at the iterator: 2 arrows, O(1) · every hop ≈ a cache miss</text>
+</svg>

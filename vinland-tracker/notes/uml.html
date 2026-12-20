@@ -1,0 +1,315 @@
+<div class="note-intro"><aside class="co co-note cl-gray"><div class="co-body"><p><b>UML & Modeling</b> <span class="sep">·</span> LLD Roadmap #14–#16 <span class="sep">·</span> the bridge from concepts to LLD rounds <span class="sep">·</span> the Parking Lot code below was compiled and run <span class="sep">·</span> last-minute revision <span class="ar">→</span> <b>🎯 Traps</b> at the bottom</p></div></aside></div>
+<section id="n-why-this-section-exists" class="note card" data-title="Why this section exists"><div class="note-head"><h2>Why this section exists</h2></div><div class="note-body"><ul><li>🎯 <b>LLD round is graded on the process</b> <span class="ar">→</span> vague problem <span class="ar">→</span> decide scope <span class="ar">→</span> model <span class="ar">→</span> prove it works <span class="ar">→</span> code, in ~1 hour</li><li><b>UML</b> = the shared drawing language for the middle steps <span class="ar">→</span> agree on the design <b>before</b> 40 minutes of coding the wrong thing</li></ul>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">The six stages of an LLD round: requirements, entities, class diagram, sequence, code, extensions</span></figcaption><div class="dg-frame"><svg id="dg-uml01llflow" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 760 230" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+<marker id="dg-uml01llflow-ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5 L0,9.5 z" style="fill:var(--dg-b4b2a9)"/></marker>
+</defs>
+<rect width="760" height="230" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="30" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">How every LLD round flows</text>
+<rect x="24" y="76" width="106" height="62" rx="7" stroke-width="1.2" style="fill:var(--dg-5a4410);stroke:var(--dg-e8b64c)"/>
+<text x="77.0" y="103.14" font-size="11.5" text-anchor="middle" font-weight="600" style="fill:var(--dg-fbf0d9)">1 · Requirements</text>
+<text x="77.0" y="119.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-fbf0d9)">clarify scope</text>
+<text x="77" y="158" font-size="11" text-anchor="middle" style="fill:var(--dg-9b9a97)">5–10 min</text>
+<polyline points="131,107 143,107" fill="none" stroke-width="1.4" marker-end="url(#dg-uml01llflow-ah)" style="stroke:var(--dg-9b9a94)"/>
+<rect x="144" y="76" width="106" height="62" rx="7" stroke-width="1.2" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="197.0" y="103.14" font-size="11.5" text-anchor="middle" font-weight="600" style="fill:var(--dg-ededed)">2 · Entities</text>
+<text x="197.0" y="119.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-ededed)">nouns → classes</text>
+<polyline points="251,107 263,107" fill="none" stroke-width="1.4" marker-end="url(#dg-uml01llflow-ah)" style="stroke:var(--dg-9b9a94)"/>
+<rect x="264" y="76" width="106" height="62" rx="7" stroke-width="1.2" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="317.0" y="103.14" font-size="11.5" text-anchor="middle" font-weight="600" style="fill:var(--dg-e1f5ee)">3 · Class diagram</text>
+<text x="317.0" y="119.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-e1f5ee)">fields · relations</text>
+<polyline points="371,107 383,107" fill="none" stroke-width="1.4" marker-end="url(#dg-uml01llflow-ah)" style="stroke:var(--dg-9b9a94)"/>
+<rect x="384" y="76" width="106" height="62" rx="7" stroke-width="1.2" style="fill:var(--dg-0d3a5c);stroke:var(--dg-6ab0e8)"/>
+<text x="437.0" y="103.14" font-size="11.5" text-anchor="middle" font-weight="600" style="fill:var(--dg-e3f1fc)">4 · Sequence</text>
+<text x="437.0" y="119.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-e3f1fc)">key flows</text>
+<polyline points="491,107 503,107" fill="none" stroke-width="1.4" marker-end="url(#dg-uml01llflow-ah)" style="stroke:var(--dg-9b9a94)"/>
+<rect x="504" y="76" width="106" height="62" rx="7" stroke-width="1.2" style="fill:var(--dg-3a2a5e);stroke:var(--dg-a990ef)"/>
+<text x="557.0" y="103.14" font-size="11.5" text-anchor="middle" font-weight="600" style="fill:var(--dg-efe9fd)">5 · Code</text>
+<text x="557.0" y="119.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-efe9fd)">Java + demo</text>
+<text x="557" y="158" font-size="11" text-anchor="middle" style="fill:var(--dg-9b9a97)">most time</text>
+<polyline points="611,107 623,107" fill="none" stroke-width="1.4" marker-end="url(#dg-uml01llflow-ah)" style="stroke:var(--dg-9b9a94)"/>
+<rect x="624" y="76" width="106" height="62" rx="7" stroke-width="1.2" style="fill:var(--dg-712b13);stroke:var(--dg-f0997b)"/>
+<text x="677.0" y="103.14" font-size="11.5" text-anchor="middle" font-weight="600" style="fill:var(--dg-faece7)">6 · Extend</text>
+<text x="677.0" y="119.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-faece7)">new features</text>
+<line x1="24" y1="178" x2="736" y2="178" style="stroke:var(--dg-333331)"/>
+<text x="24" y="200" font-size="12.5" style="fill:var(--dg-ededed)">Talk while you go: say each assumption out loud so the interviewer can correct you early</text>
+</svg></div></figure></div></section>
+<section id="n-14" class="note card" data-title="Requirements Gathering"><div class="note-head"><span class="note-no">01</span><h2>Requirements Gathering</h2></div><div class="note-body"><aside class="co co-tldr cl-blue"><p class="co-label">TL;DR</p><div class="co-body"><ul><li>LLD prompts are deliberately vague: clarifying them is part of what's tested</li><li>5–10 minutes: restate <span class="ar">→</span> functional <span class="ar">→</span> non-functional <span class="ar">→</span> out of scope <span class="ar">→</span> assumptions</li><li>Turn the requirements into a model: nouns <span class="ar">→</span> classes, verbs <span class="ar">→</span> methods, categories <span class="ar">→</span> enums / strategies</li></ul></div></aside>
+<h3 class="sub">Why it exists</h3>
+<ul><li>🔑 <b>A design is only right relative to its requirements</b> <span class="ar">→</span> "parking lot" has no single answer (floors, vehicle types, pricing, gates <span class="ar">→</span> different classes)</li><li>💥 <b>Skip it</b> <span class="ar">→</span> build the wrong thing, or build for everything (YAGNI) and run out of time</li><li><b>Vague on purpose</b> <span class="ar">→</span> real requirements arrive vague too</li><li>✅ <b>What good questions show</b> <span class="ar">→</span> you know <b>which details drive the structure</b> <span class="ar">→</span> each answer = one design decision <span class="ar">→</span> ask specific, not generic</li></ul>
+<h3 class="sub">The script</h3>
+<ol class="steps"><li><b>Restate</b> the problem in one line</li><li><b>Functional:</b> the 4–6 core use cases</li><li><b>Non-functional:</b> concurrency? scale? persistence? (usually in-memory)</li><li><b>Out of scope:</b> say what you won't build (auth, payments UI, DB)</li><li><b>Assumptions:</b> write them down so the interviewer can correct you early</li></ol>
+<h3 class="sub">Each question changes the design</h3>
+<div class="tbl"><table><thead><tr><th>Question</th><th>Design decision it drives</th></tr></thead><tbody><tr><td>Multiple floors? Multiple gates?</td><td><code>ParkingLot</code> holds <code>List&lt;Floor&gt;</code> <span class="sep">·</span> gates mean concurrent access to spots</td></tr><tr><td>Which vehicle types?</td><td><code>VehicleType</code> enum, spot sizes</td></tr><tr><td>Can a bike use a car spot?</td><td>spot-allocation strategy</td></tr><tr><td>Hourly, flat, by vehicle?</td><td><code>PricingStrategy</code> interface (Strategy)</td></tr><tr><td>Live free-spot display?</td><td>Observer</td></tr><tr><td>EV / handicapped spots?</td><td>extensible <code>SpotType</code></td></tr></tbody></table></div>
+<h3 class="sub">From sentences to a model</h3>
+<ul><li>Write requirements as sentences <span class="ar">→</span> <b>nouns</b> = classes <span class="sep">·</span> <b>verbs</b> = methods <span class="sep">·</span> <b>categories</b> = enums / strategies</li><li><b>Why it works</b> <span class="ar">→</span> a good model mirrors the problem's language: business says "ticket" <span class="ar">→</span> there's a <code>Ticket</code></li></ul>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">A requirement sentence with nouns, verbs and categories highlighted and mapped to classes, methods and enums</span></figcaption><div class="dg-frame"><svg id="dg-uml02nounverb" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 760 330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+</defs>
+<rect width="760" height="330" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="30" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">Requirements → model: nouns, verbs, categories</text>
+<rect x="24" y="62" width="712" height="46" rx="8" style="fill:var(--dg-2e2e2c);stroke:var(--dg-5f5e5a)"/>
+<text x="40" y="91" font-size="13.5" style="fill:var(--dg-ededed)">A <tspan fill="var(--dg-5dcaa5)" font-weight="600">vehicle</tspan> <tspan fill="var(--dg-f0997b)" font-weight="600">enters</tspan> at a <tspan fill="var(--dg-5dcaa5)" font-weight="600">gate</tspan>, gets a <tspan fill="var(--dg-5dcaa5)" font-weight="600">ticket</tspan> for a free <tspan fill="var(--dg-5dcaa5)" font-weight="600">spot</tspan> on a <tspan fill="var(--dg-5dcaa5)" font-weight="600">floor</tspan>, and <tspan fill="var(--dg-f0997b)" font-weight="600">pays</tspan> on <tspan fill="var(--dg-f0997b)" font-weight="600">exit</tspan>. Bikes, cars, trucks.</text>
+<text x="24" y="140" font-size="12.5" font-weight="600" style="fill:var(--dg-5dcaa5)">Nouns → classes</text>
+<rect x="24" y="152" width="220" height="26" rx="7" stroke-width="1.2" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="134.0" y="169.14" font-size="11.5" text-anchor="middle" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">Vehicle</text>
+<rect x="24" y="184" width="220" height="26" rx="7" stroke-width="1.2" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="134.0" y="201.14" font-size="11.5" text-anchor="middle" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">Gate</text>
+<rect x="24" y="216" width="220" height="26" rx="7" stroke-width="1.2" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="134.0" y="233.14" font-size="11.5" text-anchor="middle" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">Ticket</text>
+<rect x="24" y="248" width="220" height="26" rx="7" stroke-width="1.2" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="134.0" y="265.14" font-size="11.5" text-anchor="middle" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">ParkingSpot</text>
+<rect x="24" y="280" width="220" height="26" rx="7" stroke-width="1.2" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="134.0" y="297.14" font-size="11.5" text-anchor="middle" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">Floor</text>
+<text x="266" y="140" font-size="12.5" font-weight="600" style="fill:var(--dg-f0997b)">Verbs → methods</text>
+<rect x="266" y="152" width="220" height="26" rx="7" stroke-width="1.2" style="fill:var(--dg-712b13);stroke:var(--dg-f0997b)"/>
+<text x="376.0" y="169.14" font-size="11.5" text-anchor="middle" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-faece7)">enter()</text>
+<rect x="266" y="184" width="220" height="26" rx="7" stroke-width="1.2" style="fill:var(--dg-712b13);stroke:var(--dg-f0997b)"/>
+<text x="376.0" y="201.14" font-size="11.5" text-anchor="middle" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-faece7)">issueTicket()</text>
+<rect x="266" y="216" width="220" height="26" rx="7" stroke-width="1.2" style="fill:var(--dg-712b13);stroke:var(--dg-f0997b)"/>
+<text x="376.0" y="233.14" font-size="11.5" text-anchor="middle" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-faece7)">pay()</text>
+<rect x="266" y="248" width="220" height="26" rx="7" stroke-width="1.2" style="fill:var(--dg-712b13);stroke:var(--dg-f0997b)"/>
+<text x="376.0" y="265.14" font-size="11.5" text-anchor="middle" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-faece7)">exit()</text>
+<text x="508" y="140" font-size="12.5" font-weight="600" style="fill:var(--dg-a990ef)">Categories → enums / strategies</text>
+<rect x="508" y="152" width="220" height="26" rx="7" stroke-width="1.2" style="fill:var(--dg-3a2a5e);stroke:var(--dg-a990ef)"/>
+<text x="618.0" y="169.14" font-size="11.5" text-anchor="middle" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-efe9fd)">VehicleType.CAR</text>
+<rect x="508" y="184" width="220" height="26" rx="7" stroke-width="1.2" style="fill:var(--dg-3a2a5e);stroke:var(--dg-a990ef)"/>
+<text x="618.0" y="201.14" font-size="11.5" text-anchor="middle" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-efe9fd)">SpotStatus.FREE</text>
+<rect x="508" y="216" width="220" height="26" rx="7" stroke-width="1.2" style="fill:var(--dg-3a2a5e);stroke:var(--dg-a990ef)"/>
+<text x="618.0" y="233.14" font-size="11.5" text-anchor="middle" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-efe9fd)">HourlyPricing</text>
+</svg></div></figure>
+<aside class="co co-gotcha cl-yellow"><p class="co-label">Gotchas</p><div class="co-body"><ul><li>Jumping straight into code</li><li>Designing for scale nobody asked for</li><li>Assuming silently instead of saying it</li><li>Spending 20 minutes on questions (aim for 5–10)</li></ul></div></aside>
+<div class="deep"><div class="deep-head"><span class="deep-k">Deep dive</span><span class="deep-t">SDE-2</span><span class="deep-n">what interviewers push on</span></div><div class="deep-body"><ul><li><b>Write the public API first</b> <span class="ar">→</span> one method signature per use case, before any class internals<ul><li><code>Ticket park(Vehicle v)</code> <span class="sep">·</span> <code>Receipt unpark(String ticketId)</code> <span class="sep">·</span> <code>int freeSpots(VehicleType t)</code></li><li>interviewers judge this: it shows you think from the caller's side</li></ul></li><li><b>Entity vs value object</b><ul><li>entity <span class="ar">→</span> has an identity that survives changes (<code>Ticket</code> with an id)</li><li>value object <span class="ar">→</span> defined only by its values, immutable (<code>Money</code>, <code>Address</code> as records)</li></ul></li><li><b>Enum or class hierarchy?</b> <span class="ar">→</span> enum when the set is fixed and behaviour is tiny (<code>VehicleType</code>) <span class="sep">·</span> interface + classes when behaviour varies or must be extendable (<code>PricingStrategy</code>)</li><li><b>Ask about concurrency explicitly</b> <span class="ar">→</span> "can two gates issue tickets at the same time?" <span class="ar">→</span> the answer decides your locking design (see 🏁 below)</li><li><b>LLD non-functionals</b> <span class="ar">→</span> thread safety, extensibility, testability <span class="sep">·</span> scale, sharding and replicas belong to HLD</li></ul></div></div>
+<aside class="co co-say"><p class="say-label">Say it in the interview</p><div class="co-body"><p>I restate the problem, list the core use cases, check non-functional needs like concurrency, state what's out of scope and say my assumptions out loud. I ask questions that change the design, like vehicle types or pricing rules, then map nouns to classes, verbs to methods and categories to enums or strategies.</p></div></aside></div></section>
+<section id="n-15" class="note card" data-title="Class Diagrams"><div class="note-head"><span class="note-no">02</span><h2>Class Diagrams</h2></div><div class="note-body"><aside class="co co-tldr cl-blue"><p class="co-label">TL;DR</p><div class="co-body"><ul><li>Shows the <b>static structure</b>: classes, their fields and methods, and how they relate</li><li>Box = name / fields / methods <span class="sep">·</span> visibility <code>+ - # ~</code></li><li>Arrows = the relationships from 01 <span class="sep">·</span> OOP #6: composition, aggregation, association, dependency, inheritance, realization</li><li>Multiplicity on line ends: <code>1</code>, <code>0..1</code>, <code>*</code>, <code>1..*</code></li></ul></div></aside>
+<h3 class="sub">Why it exists</h3>
+<ul><li>❌ <b>Code is linear, a design is a structure</b> <span class="ar">→</span> reading 300 lines to learn "lot owns floors" is slow, and too late to change your mind</li><li>✅ <b>Class diagram</b> <span class="ar">→</span> only the decisions that matter: which concepts, what each owns, who depends on whom</li><li>🔑 <b>Arrows carry the meaning</b> <span class="ar">→</span> each one = an <b>ownership / coupling</b> decision<ul><li>filled ◆ <span class="ar">→</span> "lot creates and owns its floors"</li><li>interface + dashed ▷ <span class="ar">→</span> "pricing is pluggable"</li><li><span class="ar">→</span> that's why interviewers care which arrow you draw</li></ul></li><li><b>Multiplicity</b> <span class="ar">→</span> <code>0..1 parked</code> = spot can be empty <span class="ar">→</span> nullable field + <code>isFree()</code></li></ul>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">A Ticket class box labelled with its name, fields and methods sections, plus the four visibility symbols</span></figcaption><div class="dg-frame"><svg id="dg-uml03classbox" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 760 330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+</defs>
+<rect width="760" height="330" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="30" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">Anatomy of a class box</text>
+<rect x="60" y="70" width="280" height="117" rx="7" stroke-width="1.2" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="200.0" y="87" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--dg-e1f5ee)">Ticket</text>
+<line x1="60" y1="96" x2="340" y2="96" stroke-opacity="0.55" style="stroke:var(--dg-5dcaa5)"/>
+<text x="70" y="112" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">-String ticketId</text>
+<text x="70" y="127" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">-Vehicle vehicle</text>
+<text x="70" y="142" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">-Instant entryTime</text>
+<line x1="60" y1="149" x2="340" y2="149" stroke-opacity="0.55" style="stroke:var(--dg-5dcaa5)"/>
+<text x="70" y="165" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">+getDuration() : Duration</text>
+<text x="70" y="180" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">+close(Instant exit) : void</text>
+<polyline points="344,88 400,88" fill="none" stroke-width="1.4" stroke-dasharray="5 4" style="stroke:var(--dg-9b9a94)"/>
+<text x="408" y="92" font-size="12" style="fill:var(--dg-ededed)">class name  («interface» / «abstract» above it)</text>
+<polyline points="344,135 400,135" fill="none" stroke-width="1.4" stroke-dasharray="5 4" style="stroke:var(--dg-9b9a94)"/>
+<text x="408" y="139" font-size="12" style="fill:var(--dg-ededed)">fields:  visibility name : type</text>
+<polyline points="344,192 400,192" fill="none" stroke-width="1.4" stroke-dasharray="5 4" style="stroke:var(--dg-9b9a94)"/>
+<text x="408" y="196" font-size="12" style="fill:var(--dg-ededed)">methods:  visibility name(params) : return</text>
+<rect x="24" y="250" width="168" height="50" rx="7" stroke-width="1.2" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="108.0" y="271.14" font-size="11.5" text-anchor="middle" font-weight="600" style="fill:var(--dg-ededed)">+  public</text>
+<text x="108.0" y="287.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-ededed)">everyone</text>
+<rect x="204" y="250" width="168" height="50" rx="7" stroke-width="1.2" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="288.0" y="271.14" font-size="11.5" text-anchor="middle" font-weight="600" style="fill:var(--dg-ededed)">-  private</text>
+<text x="288.0" y="287.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-ededed)">this class only</text>
+<rect x="384" y="250" width="168" height="50" rx="7" stroke-width="1.2" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="468.0" y="271.14" font-size="11.5" text-anchor="middle" font-weight="600" style="fill:var(--dg-ededed)">#  protected</text>
+<text x="468.0" y="287.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-ededed)">package + subclasses</text>
+<rect x="564" y="250" width="168" height="50" rx="7" stroke-width="1.2" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="648.0" y="271.14" font-size="11.5" text-anchor="middle" font-weight="600" style="fill:var(--dg-ededed)">~  (none)</text>
+<text x="648.0" y="287.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-ededed)">package-private</text>
+<text x="24" y="240" font-size="11.5" font-weight="600" style="fill:var(--dg-9b9a97)">Visibility symbols</text>
+</svg></div></figure>
+<div class="tbl"><table><thead><tr><th>Arrow</th><th>Java</th></tr></thead><tbody><tr><td>solid line, hollow triangle</td><td><code>extends</code></td></tr><tr><td>dashed line, hollow triangle</td><td><code>implements</code></td></tr><tr><td>filled diamond on the whole</td><td>composition: the whole creates and owns the part</td></tr><tr><td>hollow diamond on the whole</td><td>aggregation: shared part</td></tr><tr><td>solid arrow</td><td>association: a stored reference</td></tr><tr><td>dashed arrow</td><td>dependency: used in a method only</td></tr></tbody></table></div>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">Parking Lot class diagram: ParkingLot owns Floors, Floors own ParkingSpots, Ticket points to a spot, Vehicle is abstract, PricingStrategy is an interface</span></figcaption><div class="dg-frame"><svg id="dg-uml04parkinglot" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 760 500" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+<marker id="dg-uml04parkinglot-ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5 L0,9.5 z" style="fill:var(--dg-b4b2a9)"/></marker>
+<marker id="dg-uml04parkinglot-tri" viewBox="0 0 12 12" refX="11.5" refY="6" markerWidth="13" markerHeight="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5,0.5 L11.5,6 L0.5,11.5 z" stroke-width="1.3" stroke-dasharray="none" style="fill:var(--dg-191919);stroke:var(--dg-b4b2a9)"/></marker>
+<marker id="dg-uml04parkinglot-dia" viewBox="0 0 16 10" refX="15.5" refY="5" markerWidth="16" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0.5,5 L8,0.5 L15.5,5 L8,9.5 z" style="fill:var(--dg-b4b2a9)"/></marker>
+</defs>
+<rect width="760" height="500" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="30" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">Parking Lot: class diagram</text>
+<rect x="24" y="64" width="230" height="102" rx="7" stroke-width="1.2" style="fill:var(--dg-0d3a5c);stroke:var(--dg-6ab0e8)"/>
+<text x="139.0" y="81" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--dg-e3f1fc)">ParkingLot</text>
+<line x1="24" y1="90" x2="254" y2="90" stroke-opacity="0.55" style="stroke:var(--dg-6ab0e8)"/>
+<text x="34" y="106" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e3f1fc)">-List&lt;Floor&gt; floors</text>
+<text x="34" y="121" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e3f1fc)">-PricingStrategy pricing</text>
+<line x1="24" y1="128" x2="254" y2="128" stroke-opacity="0.55" style="stroke:var(--dg-6ab0e8)"/>
+<text x="34" y="144" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e3f1fc)">+park(Vehicle) : Ticket</text>
+<text x="34" y="159" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e3f1fc)">+unpark(Ticket) : double</text>
+<rect x="300" y="64" width="200" height="87" rx="7" stroke-width="1.2" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="400.0" y="81" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--dg-e1f5ee)">Floor</text>
+<line x1="300" y1="90" x2="500" y2="90" stroke-opacity="0.55" style="stroke:var(--dg-5dcaa5)"/>
+<text x="310" y="106" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">-int number</text>
+<text x="310" y="121" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">-List&lt;ParkingSpot&gt; spots</text>
+<line x1="300" y1="128" x2="500" y2="128" stroke-opacity="0.55" style="stroke:var(--dg-5dcaa5)"/>
+<text x="310" y="144" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">+findFreeSpot(type)</text>
+<rect x="546" y="64" width="190" height="117" rx="7" stroke-width="1.2" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="641.0" y="81" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--dg-e1f5ee)">ParkingSpot</text>
+<line x1="546" y1="90" x2="736" y2="90" stroke-opacity="0.55" style="stroke:var(--dg-5dcaa5)"/>
+<text x="556" y="106" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">-String id</text>
+<text x="556" y="121" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">-SpotType type</text>
+<text x="556" y="136" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">-Vehicle parked</text>
+<line x1="546" y1="143" x2="736" y2="143" stroke-opacity="0.55" style="stroke:var(--dg-5dcaa5)"/>
+<text x="556" y="159" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">+isFree()</text>
+<text x="556" y="174" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-e1f5ee)">+assign(v) / release()</text>
+<rect x="300" y="250" width="200" height="79" rx="7" stroke-width="1.2" style="fill:var(--dg-712b13);stroke:var(--dg-f0997b)"/>
+<text x="400.0" y="267" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--dg-faece7)">Ticket</text>
+<line x1="300" y1="276" x2="500" y2="276" stroke-opacity="0.55" style="stroke:var(--dg-f0997b)"/>
+<text x="310" y="292" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-faece7)">-String id</text>
+<text x="310" y="307" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-faece7)">-Instant entryTime</text>
+<text x="310" y="322" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-faece7)">-ParkingSpot spot</text>
+<rect x="546" y="250" width="190" height="85" rx="7" stroke-width="1.2" style="fill:var(--dg-3a2a5e);stroke:var(--dg-a990ef)"/>
+<text x="641.0" y="267" font-size="10.5" text-anchor="middle" style="fill:var(--dg-a990ef)">«abstract»</text>
+<text x="641.0" y="281" font-size="13" text-anchor="middle" font-weight="600" font-style="italic" style="fill:var(--dg-efe9fd)">Vehicle</text>
+<line x1="546" y1="289" x2="736" y2="289" stroke-opacity="0.55" style="stroke:var(--dg-a990ef)"/>
+<text x="556" y="305" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-efe9fd)">-String number</text>
+<line x1="546" y1="312" x2="736" y2="312" stroke-opacity="0.55" style="stroke:var(--dg-a990ef)"/>
+<text x="556" y="328" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-efe9fd)">+getType() : VehicleType</text>
+<rect x="24" y="250" width="230" height="62" rx="7" stroke-width="1.2" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="139.0" y="267" font-size="10.5" text-anchor="middle" style="fill:var(--dg-888780)">«interface»</text>
+<text x="139.0" y="281" font-size="13" text-anchor="middle" font-weight="600" style="fill:var(--dg-ededed)">PricingStrategy</text>
+<line x1="24" y1="289" x2="254" y2="289" stroke-opacity="0.55" style="stroke:var(--dg-888780)"/>
+<text x="34" y="305" font-size="11" font-family="SFMono-Regular,Menlo,Consolas,monospace" style="fill:var(--dg-ededed)">+calculate(Ticket) : double</text>
+<rect x="546" y="410" width="58" height="30" rx="7" stroke-width="1.2" style="fill:var(--dg-3a2a5e);stroke:var(--dg-a990ef)"/>
+<text x="575.0" y="429.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-efe9fd)">Car</text>
+<polyline points="575,410 575,392 641,392 641,336" fill="none" stroke-width="1.4" marker-end="url(#dg-uml04parkinglot-tri)" style="stroke:var(--dg-9b9a94)"/>
+<rect x="612" y="410" width="58" height="30" rx="7" stroke-width="1.2" style="fill:var(--dg-3a2a5e);stroke:var(--dg-a990ef)"/>
+<text x="641.0" y="429.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-efe9fd)">Bike</text>
+<polyline points="641,410 641,392 641,392 641,336" fill="none" stroke-width="1.4" marker-end="url(#dg-uml04parkinglot-tri)" style="stroke:var(--dg-9b9a94)"/>
+<rect x="678" y="410" width="58" height="30" rx="7" stroke-width="1.2" style="fill:var(--dg-3a2a5e);stroke:var(--dg-a990ef)"/>
+<text x="707.0" y="429.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-efe9fd)">Truck</text>
+<polyline points="707,410 707,392 641,392 641,336" fill="none" stroke-width="1.4" marker-end="url(#dg-uml04parkinglot-tri)" style="stroke:var(--dg-9b9a94)"/>
+<rect x="24" y="400" width="110" height="30" rx="7" stroke-width="1.2" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="79.0" y="418.96" font-size="11" text-anchor="middle" style="fill:var(--dg-ededed)">HourlyPricing</text>
+<polyline points="79,400 79,380 139,380 139,313" fill="none" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#dg-uml04parkinglot-tri)" style="stroke:var(--dg-9b9a94)"/>
+<rect x="146" y="400" width="110" height="30" rx="7" stroke-width="1.2" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="201.0" y="418.96" font-size="11" text-anchor="middle" style="fill:var(--dg-ededed)">FlatPricing</text>
+<polyline points="201,400 201,380 139,380 139,313" fill="none" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#dg-uml04parkinglot-tri)" style="stroke:var(--dg-9b9a94)"/>
+<polyline points="255,100 298,100" fill="none" stroke-width="1.4" marker-start="url(#dg-uml04parkinglot-dia)" style="stroke:var(--dg-9b9a94)"/>
+<rect x="264.12" y="79.5" width="35.76" height="16.5" rx="4" opacity="0.92" style="fill:var(--dg-191919)"/>
+<text x="282" y="91" font-size="11.5" text-anchor="middle" style="fill:var(--dg-9b9a97)">1..*</text>
+<polyline points="501,100 544,100" fill="none" stroke-width="1.4" marker-start="url(#dg-uml04parkinglot-dia)" style="stroke:var(--dg-9b9a94)"/>
+<rect x="510.12" y="79.5" width="35.76" height="16.5" rx="4" opacity="0.92" style="fill:var(--dg-191919)"/>
+<text x="528" y="91" font-size="11.5" text-anchor="middle" style="fill:var(--dg-9b9a97)">1..*</text>
+<polyline points="641,175 641,248" fill="none" stroke-width="1.4" marker-end="url(#dg-uml04parkinglot-ah)" style="stroke:var(--dg-9b9a94)"/>
+<rect x="649.58" y="204.5" width="80.84" height="16.5" rx="4" opacity="0.92" style="fill:var(--dg-191919)"/>
+<text x="690" y="216" font-size="11.5" text-anchor="middle" style="fill:var(--dg-9b9a97)">0..1 parked</text>
+<polyline points="501,290 544,290" fill="none" stroke-width="1.4" marker-end="url(#dg-uml04parkinglot-ah)" style="stroke:var(--dg-9b9a94)"/>
+<polyline points="400,250 400,200 600,200 600,183" fill="none" stroke-width="1.4" marker-end="url(#dg-uml04parkinglot-ah)" style="stroke:var(--dg-9b9a94)"/>
+<polyline points="139,165 139,248" fill="none" stroke-width="1.4" marker-end="url(#dg-uml04parkinglot-ah)" style="stroke:var(--dg-9b9a94)"/>
+<rect x="147.12" y="199.5" width="35.76" height="16.5" rx="4" opacity="0.92" style="fill:var(--dg-191919)"/>
+<text x="165" y="211" font-size="11.5" text-anchor="middle" style="fill:var(--dg-9b9a97)">uses</text>
+<text x="24" y="470" font-size="11.5" style="fill:var(--dg-c0dd97)">◆ composition (lot owns floors, floor owns spots) · → association · ▷ extends · dashed ▷ implements</text>
+</svg></div></figure>
+<h3 class="sub">From diagram to code (verified)</h3>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="ln"><span class="tk-k">class</span> <span class="tk-t">ParkingLot</span> {</span><span class="ln">    <span class="tk-k">private</span> <span class="tk-k">final</span> <span class="tk-t">List</span>&lt;<span class="tk-t">Floor</span>&gt; floors = <span class="tk-k">new</span> <span class="tk-t">ArrayList</span>&lt;&gt;();    <span class="tk-c">// ◆ composition: the lot creates its floors</span></span><span class="ln">    <span class="tk-k">private</span> <span class="tk-k">final</span> <span class="tk-t">PricingStrategy</span> pricing;                    <span class="tk-c">// → association through an interface</span></span><span class="ln">    <span class="tk-t">ParkingLot</span>(<span class="tk-k">int</span> floorCount, <span class="tk-t">PricingStrategy</span> pricing) {</span><span class="ln">        <span class="tk-k">for</span> (<span class="tk-k">int</span> i = <span class="tk-n">0</span>; i &lt; floorCount; i++) floors.<span class="tk-f">add</span>(<span class="tk-k">new</span> <span class="tk-t">Floor</span>(i, <span class="tk-n">1</span>, <span class="tk-n">1</span>));</span><span class="ln">        <span class="tk-k">this</span>.pricing = pricing;</span><span class="ln">    }</span><span class="ln">    <span class="tk-t">Ticket</span> <span class="tk-f">park</span>(<span class="tk-t">Vehicle</span> v, <span class="tk-k">long</span> hour) {</span><span class="ln">        <span class="tk-k">for</span> (<span class="tk-t">Floor</span> f : floors) {</span><span class="ln">            <span class="tk-t">Optional</span>&lt;<span class="tk-t">ParkingSpot</span>&gt; s = f.<span class="tk-f">findFreeSpot</span>(v.<span class="tk-f">type</span>());</span><span class="ln">            <span class="tk-k">if</span> (s.<span class="tk-f">isPresent</span>()) { s.<span class="tk-f">get</span>().<span class="tk-f">assign</span>(v); <span class="tk-k">return</span> <span class="tk-k">new</span> <span class="tk-t">Ticket</span>(<span class="tk-s">"T"</span> + next++, v, s.<span class="tk-f">get</span>(), hour); }</span><span class="ln">        }</span><span class="ln">        <span class="tk-k">throw</span> <span class="tk-k">new</span> <span class="tk-t">IllegalStateException</span>(<span class="tk-s">"lot full for "</span> + v.<span class="tk-f">type</span>());</span><span class="ln">    }</span><span class="ln">    <span class="tk-k">int</span> <span class="tk-f">unpark</span>(<span class="tk-t">Ticket</span> t, <span class="tk-k">long</span> hour) { t.<span class="tk-f">spot</span>().<span class="tk-f">release</span>(); <span class="tk-k">return</span> pricing.<span class="tk-f">calculate</span>(t, hour); }</span><span class="ln">}</span><span class="ln"><span class="tk-k">abstract</span> <span class="tk-k">class</span> <span class="tk-t">Vehicle</span> { <span class="tk-k">abstract</span> <span class="tk-t">VehicleType</span> <span class="tk-f">type</span>(); }      <span class="tk-c">// «abstract»</span></span><span class="ln"><span class="tk-k">class</span> <span class="tk-t">Car</span> <span class="tk-k">extends</span> <span class="tk-t">Vehicle</span> { ... }                             <span class="tk-c">// ▷ extends</span></span><span class="ln"><span class="tk-k">class</span> <span class="tk-t">HourlyPricing</span> <span class="tk-k">implements</span> <span class="tk-t">PricingStrategy</span> { ... }        <span class="tk-c">// dashed ▷ implements</span></span><span class="ln"></span><span class="ln"><span class="tk-c">// 2 floors with 1 car spot each, 40 per hour:</span></span><span class="ln"><span class="tk-c">// T1 at 0-C0, T2 at 1-C0 · unpark T1 after 3 hours → fee 120 · third + fourth car → lot full for CAR</span></span></code></pre></figure>
+<aside class="co co-gotcha cl-yellow"><p class="co-label">Gotchas</p><div class="co-body"><ul><li>Draw entities first, relationships second, methods last</li><li>Leave out getters / setters: show only what explains the design</li><li>The diamond goes on the <b>whole</b>, the triangle points at the <b>parent</b></li></ul></div></aside>
+<div class="deep"><div class="deep-head"><span class="deep-k">Deep dive</span><span class="deep-t">SDE-2</span><span class="deep-n">what interviewers push on</span></div><div class="deep-body"><ul><li><b>Avoid the god class</b> <span class="ar">→</span> don't put parking, pricing, payment and display into <code>ParkingLot</code> <span class="ar">→</span> split: domain objects (<code>Floor</code>, <code>Spot</code>, <code>Ticket</code>) + a service that coordinates the use case (GRASP Controller)</li><li><b>State behind repositories</b> <span class="ar">→</span> keep tickets in a <code>TicketRepository</code> interface backed by a <code>ConcurrentHashMap</code> <span class="ar">→</span> swapping to a DB later changes one class</li><li><b>IDs</b> <span class="ar">→</span> <code>UUID</code> or an <code>AtomicLong</code> counter <span class="sep">·</span> a plain <code>int next++</code> gives duplicate ids under concurrency</li><li><b>Show extension points on the diagram</b> <span class="ar">→</span> interfaces for what will vary (pricing, spot allocation, payment) <span class="ar">→</span> that's where follow-up questions land</li><li><b>Thread safety is part of the class design</b> <span class="ar">→</span> decide which object owns the lock (verified race in 🏁 below)</li></ul></div></div>
+<aside class="co co-say"><p class="say-label">Say it in the interview</p><div class="co-body"><p>a class diagram shows the static structure: each class with its key fields and methods, and the relationships between them. I use it to make ownership and extension points explicit: composition where the whole owns its parts, interfaces where behaviour is pluggable, and multiplicities that tell me what can be empty or many.</p></div></aside></div></section>
+<section id="n-16" class="note card" data-title="Sequence Diagrams"><div class="note-head"><span class="note-no">03</span><h2>Sequence Diagrams</h2></div><div class="note-body"><aside class="co co-tldr cl-blue"><p class="co-label">TL;DR</p><div class="co-body"><ul><li>Shows the <b>dynamic behaviour</b> of one flow: who calls whom, in what order</li><li>Lifelines (objects over time), solid arrows (calls), dashed arrows (returns)</li><li>Open arrowhead = async (fire and forget)</li><li>Frames: <code>loop</code>, <code>alt</code> (if / else), <code>opt</code></li></ul></div></aside>
+<h3 class="sub">Why it exists</h3>
+<ul><li>❌ <b>A class diagram can look perfect and still not work</b> <span class="ar">→</span> doesn't show if the right object has the data at the right moment</li><li>✅ <b>Sequence diagram</b> <span class="ar">→</span> walks one real use case through the classes in time order<ul><li>a step needs data no object has <span class="ar">→</span> visible</li><li>one class making every call (god class) <span class="ar">→</span> visible</li><li><span class="ar">→</span> cheapest <b>proof the structure supports the behaviour</b></li></ul></li><li>⏱️ <b>Timing becomes visible</b> <span class="ar">→</span> solid arrow = caller waits <span class="sep">·</span> open arrowhead = doesn't <span class="ar">→</span> async (publish event, SMS later) is a design decision you can see</li></ul>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">Sequence for a car entering: Driver, EntryGate, ParkingLot, Floor and ParkingSpot with a loop over floors and an alt for spot found versus lot full</span></figcaption><div class="dg-frame"><svg id="dg-uml05seqpark" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 760 518" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+<marker id="dg-uml05seqpark-ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5 L0,9.5 z" style="fill:var(--dg-b4b2a9)"/></marker>
+</defs>
+<rect width="760" height="518" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="30" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">Sequence: a car enters the parking lot</text>
+<line x1="70" y1="94" x2="70" y2="478" stroke-dasharray="4 4" style="stroke:var(--dg-4a4a47)"/>
+<line x1="210" y1="94" x2="210" y2="478" stroke-dasharray="4 4" style="stroke:var(--dg-4a4a47)"/>
+<line x1="370" y1="94" x2="370" y2="478" stroke-dasharray="4 4" style="stroke:var(--dg-4a4a47)"/>
+<line x1="520" y1="94" x2="520" y2="478" stroke-dasharray="4 4" style="stroke:var(--dg-4a4a47)"/>
+<line x1="670" y1="94" x2="670" y2="478" stroke-dasharray="4 4" style="stroke:var(--dg-4a4a47)"/>
+<rect x="22.0" y="62" width="96" height="32" rx="7" stroke-width="1.2" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="70.0" y="82.32" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-ededed)">Driver</text>
+<rect x="162.0" y="62" width="96" height="32" rx="7" stroke-width="1.2" style="fill:var(--dg-0d3a5c);stroke:var(--dg-6ab0e8)"/>
+<text x="210.0" y="82.32" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-e3f1fc)">EntryGate</text>
+<rect x="322.0" y="62" width="96" height="32" rx="7" stroke-width="1.2" style="fill:var(--dg-0d3a5c);stroke:var(--dg-6ab0e8)"/>
+<text x="370.0" y="82.32" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-e3f1fc)">ParkingLot</text>
+<rect x="472.0" y="62" width="96" height="32" rx="7" stroke-width="1.2" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="520.0" y="82.32" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-e1f5ee)">Floor</text>
+<rect x="622.0" y="62" width="96" height="32" rx="7" stroke-width="1.2" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="670.0" y="82.32" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-e1f5ee)">ParkingSpot</text>
+<polyline points="73,124 208,124" fill="none" stroke-width="1.4" marker-end="url(#dg-uml05seqpark-ah)" style="stroke:var(--dg-9b9a94)"/>
+<text x="140.0" y="117" font-size="11.5" text-anchor="middle" style="fill:var(--dg-ededed)">arrive(car)</text>
+<polyline points="213,156 368,156" fill="none" stroke-width="1.4" marker-end="url(#dg-uml05seqpark-ah)" style="stroke:var(--dg-9b9a94)"/>
+<text x="290.0" y="149" font-size="11.5" text-anchor="middle" style="fill:var(--dg-ededed)">park(car)</text>
+<polyline points="373,206 518,206" fill="none" stroke-width="1.4" marker-end="url(#dg-uml05seqpark-ah)" style="stroke:var(--dg-9b9a94)"/>
+<text x="445.0" y="199" font-size="11.5" text-anchor="middle" style="fill:var(--dg-ededed)">findFreeSpot(CAR)</text>
+<polyline points="517,238 372,238" fill="none" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#dg-uml05seqpark-ah)" style="stroke:var(--dg-9b9a94)"/>
+<text x="445.0" y="231" font-size="11.5" text-anchor="middle" style="fill:var(--dg-9b9a97)">spot or null</text>
+<rect x="30" y="174" width="700" height="84" rx="6" fill="none" stroke-dasharray="4 3" style="stroke:var(--dg-6b6a66)"/>
+<path d="M30,174 h250.08 v12 l-6,6 h-244.08 z" style="fill:var(--dg-2e2e2c);stroke:var(--dg-6b6a66)"/>
+<text x="37" y="187" font-size="11" font-weight="600" style="fill:var(--dg-ededed)">loop  each floor until a spot is found</text>
+<polyline points="373,294 668,294" fill="none" stroke-width="1.4" marker-end="url(#dg-uml05seqpark-ah)" style="stroke:var(--dg-9b9a94)"/>
+<text x="520.0" y="287" font-size="11.5" text-anchor="middle" style="fill:var(--dg-ededed)">assign(car)</text>
+<polyline points="367,326 212,326" fill="none" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#dg-uml05seqpark-ah)" style="stroke:var(--dg-9b9a94)"/>
+<text x="290.0" y="319" font-size="11.5" text-anchor="middle" style="fill:var(--dg-9b9a97)">Ticket</text>
+<polyline points="207,358 72,358" fill="none" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#dg-uml05seqpark-ah)" style="stroke:var(--dg-9b9a94)"/>
+<text x="140.0" y="351" font-size="11.5" text-anchor="middle" style="fill:var(--dg-9b9a97)">print ticket</text>
+<polyline points="367,408 212,408" fill="none" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#dg-uml05seqpark-ah)" style="stroke:var(--dg-e57373)"/>
+<text x="290.0" y="401" font-size="11.5" text-anchor="middle" style="fill:var(--dg-9b9a97)">ParkingFullException</text>
+<polyline points="207,440 72,440" fill="none" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#dg-uml05seqpark-ah)" style="stroke:var(--dg-e57373)"/>
+<text x="140.0" y="433" font-size="11.5" text-anchor="middle" style="fill:var(--dg-9b9a97)">show &quot;Lot full&quot;</text>
+<rect x="30" y="262" width="700" height="198" rx="6" fill="none" stroke-dasharray="4 3" style="stroke:var(--dg-6b6a66)"/>
+<path d="M30,262 h108.4 v12 l-6,6 h-102.4 z" style="fill:var(--dg-2e2e2c);stroke:var(--dg-6b6a66)"/>
+<text x="37" y="275" font-size="11" font-weight="600" style="fill:var(--dg-ededed)">alt  spot found</text>
+<line x1="30" y1="380" x2="730" y2="380" stroke-dasharray="4 3" style="stroke:var(--dg-6b6a66)"/>
+<text x="38" y="393" font-size="11" style="fill:var(--dg-9b9a97)">[lot full]</text>
+<text x="24" y="500" font-size="11.5" style="fill:var(--dg-9b9a97)">solid arrow = call · dashed = return · frames: loop / alt (if-else)</text>
+</svg></div></figure>
+<figure class="diagram"><figcaption><span class="fig-k">Diagram</span><span class="fig-t">Async sequence: ExitGate pays PaymentService synchronously, then PaymentService publishes an event that NotificationService handles without blocking the gate</span></figcaption><div class="dg-frame"><svg id="dg-uml06seqasync" class="dg" role="img" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 760 346" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+<marker id="dg-uml06seqasync-ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5 L0,9.5 z" style="fill:var(--dg-b4b2a9)"/></marker>
+<marker id="dg-uml06seqasync-oah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5 L0,9.5" fill="none" stroke-width="1.4" stroke-dasharray="none" style="stroke:var(--dg-b4b2a9)"/></marker>
+</defs>
+<rect width="760" height="346" rx="14" style="fill:var(--dg-191919)"/>
+<text x="24" y="30" font-size="15" font-weight="600" style="fill:var(--dg-ededed)">Sequence: async event after payment</text>
+<line x1="90" y1="94" x2="90" y2="306" stroke-dasharray="4 4" style="stroke:var(--dg-4a4a47)"/>
+<line x1="280" y1="94" x2="280" y2="306" stroke-dasharray="4 4" style="stroke:var(--dg-4a4a47)"/>
+<line x1="470" y1="94" x2="470" y2="306" stroke-dasharray="4 4" style="stroke:var(--dg-4a4a47)"/>
+<line x1="650" y1="94" x2="650" y2="306" stroke-dasharray="4 4" style="stroke:var(--dg-4a4a47)"/>
+<rect x="42.0" y="62" width="96" height="32" rx="7" stroke-width="1.2" style="fill:var(--dg-0d3a5c);stroke:var(--dg-6ab0e8)"/>
+<text x="90.0" y="82.32" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-e3f1fc)">ExitGate</text>
+<rect x="221.95" y="62" width="116.08" height="32" rx="7" stroke-width="1.2" style="fill:var(--dg-085041);stroke:var(--dg-5dcaa5)"/>
+<text x="280.0" y="82.32" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-e1f5ee)">PaymentService</text>
+<rect x="422.0" y="62" width="96" height="32" rx="7" stroke-width="1.2" style="fill:var(--dg-2e2e2c);stroke:var(--dg-888780)"/>
+<text x="470.0" y="82.32" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-ededed)">EventBus</text>
+<rect x="575.16" y="62" width="149.68" height="32" rx="7" stroke-width="1.2" style="fill:var(--dg-3a2a5e);stroke:var(--dg-a990ef)"/>
+<text x="650.0" y="82.32" font-size="12" text-anchor="middle" font-weight="600" style="fill:var(--dg-efe9fd)">NotificationService</text>
+<polyline points="93,124 278,124" fill="none" stroke-width="1.4" marker-end="url(#dg-uml06seqasync-ah)" style="stroke:var(--dg-9b9a94)"/>
+<text x="185.0" y="117" font-size="11.5" text-anchor="middle" style="fill:var(--dg-ededed)">pay(ticket, amount)</text>
+<polyline points="277,156 92,156" fill="none" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#dg-uml06seqasync-ah)" style="stroke:var(--dg-9b9a94)"/>
+<text x="185.0" y="149" font-size="11.5" text-anchor="middle" style="fill:var(--dg-9b9a97)">PaymentReceipt</text>
+<polyline points="283,188 468,188" fill="none" stroke-width="1.4" marker-end="url(#dg-uml06seqasync-oah)" style="stroke:var(--dg-9b9a94)"/>
+<text x="375.0" y="181" font-size="11.5" text-anchor="middle" style="fill:var(--dg-ededed)">publish(PaymentCompleted)</text>
+<polyline points="473,220 648,220" fill="none" stroke-width="1.4" marker-end="url(#dg-uml06seqasync-oah)" style="stroke:var(--dg-9b9a94)"/>
+<text x="560.0" y="213" font-size="11.5" text-anchor="middle" style="fill:var(--dg-ededed)">PaymentCompleted</text>
+<rect x="569.16" y="238" width="161.68" height="40" rx="7" stroke-width="1.2" style="fill:var(--dg-3a2a5e);stroke:var(--dg-a990ef)"/>
+<text x="650.0" y="254.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-efe9fd)">sends SMS without</text>
+<text x="650.0" y="270.14" font-size="11.5" text-anchor="middle" style="fill:var(--dg-efe9fd)">blocking the exit gate</text>
+<text x="24" y="328" font-size="11.5" style="fill:var(--dg-9b9a97)">open arrowhead = async (fire and forget) · the gate gets its receipt before the SMS is even sent</text>
+</svg></div></figure>
+<div class="tbl"><table><thead><tr><th>Element</th><th>Meaning</th></tr></thead><tbody><tr><td>Lifeline</td><td>one object over time</td></tr><tr><td>Solid arrow</td><td>a call: the caller waits</td></tr><tr><td>Dashed arrow</td><td>a return value</td></tr><tr><td>Open arrowhead</td><td>async message: the caller doesn't wait</td></tr><tr><td><code>loop</code> / <code>alt</code> / <code>opt</code></td><td>loop <span class="sep">·</span> if-else <span class="sep">·</span> optional</td></tr></tbody></table></div>
+<h3 class="sub">When to draw one</h3>
+<ul><li>For the 1–2 most important flows only (park and unpark, book a seat)</li><li>When concurrency or async behaviour is part of the answer</li><li>To prove the class diagram works end to end</li></ul>
+<div class="deep"><div class="deep-head"><span class="deep-k">Deep dive</span><span class="deep-t">SDE-2</span><span class="deep-n">what interviewers push on</span></div><div class="deep-body"><ul><li><b>State diagrams for lifecycles</b> <span class="ar">→</span> anything with a status (order, ticket, booking, elevator) <span class="ar">→</span> draw states + allowed transitions <span class="ar">→</span> becomes the State pattern or a transition table (06 <span class="sep">·</span> State)</li><li><b>Draw the failure path</b> <span class="ar">→</span> an <code>alt</code> frame for "payment fails <span class="ar">→</span> release the spot" <span class="sep">·</span> SDE-2 answers cover unhappy paths without being asked</li><li><b>Idempotency</b> <span class="ar">→</span> the exit gate retries <code>unpark(T1)</code> after a timeout <span class="ar">→</span> the second call must not charge twice <span class="ar">→</span> check the ticket's state first</li><li><b>Async means eventual consistency</b> <span class="ar">→</span> if the SMS is sent from an event, say what happens when it fails (retry, dead-letter) <span class="ar">→</span> bridges into HLD</li><li><b>Activity / use-case diagrams</b> <span class="ar">→</span> rarely asked in LLD rounds; class + sequence + state cover almost everything</li></ul></div></div>
+<aside class="co co-say"><p class="say-label">Say it in the interview</p><div class="co-body"><p>a sequence diagram shows one use case as messages between objects over time, with frames for loops and conditions. I draw it for the key flows to prove the class design supports them, and to make sync versus async calls explicit, like publishing a payment event so the gate isn't blocked by notifications.</p></div></aside></div></section>
+<section id="n-16-5" class="note card" data-title="The SDE-2 LLD round"><div class="note-head"><span class="note-no">04</span><h2>The SDE-2 LLD round</h2></div><div class="note-body"><aside class="co co-tldr cl-blue"><p class="co-label">TL;DR</p><div class="co-body"><ul><li>45–60 minutes, judged on <b>process + design + code</b>, not a finished product</li><li>SDE-2 bar: <b>you</b> drive the requirements, justify each pattern, and handle concurrency and extensions without prompting</li></ul></div></aside>
+<h3 class="sub">Why it exists</h3>
+<ul><li>🎯 The round simulates the job: vague ask <span class="ar">→</span> working, extendable code</li><li>🔑 SDE-1 is expected to code a given design <span class="sep">·</span> SDE-2 is expected to <b>make the design decisions and defend the trade-offs</b></li></ul>
+<h3 class="sub">Time plan (60 min)</h3>
+<div class="tbl"><table><thead><tr><th>Minutes</th><th>Do</th><th>Output</th></tr></thead><tbody><tr><td>0–8</td><td>requirements, assumptions, out of scope</td><td>short list on the board</td></tr><tr><td>8–18</td><td>entities, relationships, public API</td><td>class diagram + method signatures</td></tr><tr><td>18–22</td><td>key flow</td><td>one sequence (park / book)</td></tr><tr><td>22–50</td><td>code the core: models, services, 1–2 patterns</td><td>compiling, readable Java</td></tr><tr><td>50–60</td><td>concurrency, extensions, testing</td><td>spoken trade-offs</td></tr></tbody></table></div>
+<h3 class="sub">What gets scored</h3>
+<div class="tbl"><table><thead><tr><th>Area</th><th>SDE-2 signal</th></tr></thead><tbody><tr><td>Requirements</td><td>asks questions that change the design, states assumptions</td></tr><tr><td>Modelling</td><td>right responsibilities, no god class, clear ownership</td></tr><tr><td>Patterns</td><td>used where variation exists, and <b>named with the reason</b></td></tr><tr><td>Extensibility</td><td>new vehicle type / pricing = a new class, no edits</td></tr><tr><td>Concurrency</td><td>identifies the race and picks a lock granularity</td></tr><tr><td>Code quality</td><td>small methods, good names, immutability, enums, no magic values</td></tr><tr><td>Testability</td><td>dependencies injected, could unit-test the service</td></tr><tr><td>Communication</td><td>thinks aloud, takes hints, discusses trade-offs</td></tr></tbody></table></div>
+<h3 class="sub">Concurrency in LLD (verified)</h3>
+<ul><li>❌ <b>Check-then-act</b> on a spot ("is it free? then take it") lets two gates take the same spot</li><li>✅ <b>Atomic claim</b> <span class="ar">→</span> <code>compareAndSet(true, false)</code> succeeds for exactly one thread</li></ul>
+<figure class="code code-java"><figcaption><span>Java</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code><span class="tk-k">class</span> <span class="tk-t">UnsafeSpot</span> { <span class="tk-k">boolean</span> free = <span class="tk-k">true</span>;
+    <span class="tk-k">boolean</span> <span class="tk-f">tryPark</span>() { <span class="tk-k">if</span> (free) { <span class="tk-c">/* gap */</span> free = <span class="tk-k">false</span>; <span class="tk-k">return</span> <span class="tk-k">true</span>; } <span class="tk-k">return</span> <span class="tk-k">false</span>; } }
+<span class="tk-k">class</span> <span class="tk-t">SafeSpot</span> { <span class="tk-k">private</span> <span class="tk-k">final</span> <span class="tk-t">AtomicBoolean</span> free = <span class="tk-k">new</span> <span class="tk-t">AtomicBoolean</span>(<span class="tk-k">true</span>);
+    <span class="tk-k">boolean</span> <span class="tk-f">tryPark</span>() { <span class="tk-k">return</span> free.<span class="tk-f">compareAndSet</span>(<span class="tk-k">true</span>, <span class="tk-k">false</span>); } }
+<span class="tk-c">// 50 threads on one UnsafeSpot → usually MORE than 1 car gets the same spot (race)</span>
+<span class="tk-c">// 100 threads, 10 SafeSpots → safe: 10 cars parked in 10 spots, every run</span></code></pre></figure>
+<div class="tbl"><table><thead><tr><th>Option</th><th>Granularity</th><th>Use when</th></tr></thead><tbody><tr><td><code>synchronized</code> on the lot's <code>park()</code></td><td>whole lot</td><td>simplest, low traffic — say it's coarse</td></tr><tr><td><code>ReentrantLock</code> per floor</td><td>per floor</td><td>gates on different floors shouldn't block each other</td></tr><tr><td><code>AtomicBoolean</code> CAS per spot</td><td>per spot</td><td>lock-free, high contention</td></tr><tr><td><code>BlockingQueue</code> of free spots per type</td><td>per type</td><td>O(1) "next free spot" + thread-safe</td></tr><tr><td><code>ConcurrentHashMap</code> for tickets</td><td>per bucket</td><td>active-ticket store</td></tr></tbody></table></div>
+<h3 class="sub">Follow-ups to expect</h3>
+<ul><li>"Add an EV spot / a truck" <span class="ar">→</span> new enum value or class + allocation strategy, no edits elsewhere</li><li>"Two gates at once?" <span class="ar">→</span> the table above</li><li>"Persist it" <span class="ar">→</span> repositories behind interfaces, swap the in-memory one</li><li>"Change pricing at night" <span class="ar">→</span> Strategy chosen by time, maybe Decorator for surcharges</li><li>"How do you test it?" <span class="ar">→</span> inject a fake clock and fake payment, unit-test the service</li><li>"Undo / audit" <span class="ar">→</span> Command + log</li></ul>
+<aside class="co co-say"><p class="say-label">Say it in the interview</p><div class="co-body"><p>I spend the first few minutes fixing scope and assumptions, then model entities and the public API, walk one flow, and code the core with patterns only where behaviour varies. Before time runs out I cover concurrency, for example claiming a spot atomically or locking per floor, and explain how new vehicle types or pricing rules plug in without changing existing classes.</p></div></aside></div></section>

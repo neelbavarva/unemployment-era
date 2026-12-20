@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="724" viewBox="0 0 770 362" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#ef9f27" stroke-width="1.6"/></marker></defs>
+<rect width="770" height="362" rx="14" fill="#191919"/>
+<text x="24" y="32" fill="#ededed" font-size="15" font-weight="600">#40 Modern Java features</text>
+<rect x="24" y="62" width="355" height="120" rx="8" fill="#0c447c" stroke="#85b7eb"/>
+<text x="201.5" y="93.0" fill="#e6f1fb" font-size="11.5" text-anchor="middle" font-weight="600">var (Java 10)</text>
+<text x="201.5" y="109.5" fill="#85b7eb" font-size="11.5" text-anchor="middle">var list = new ArrayList&lt;String&gt;();</text>
+<text x="201.5" y="126.0" fill="#85b7eb" font-size="11.5" text-anchor="middle">type inferred at compile time, still static</text>
+<text x="201.5" y="142.5" fill="#85b7eb" font-size="11.5" text-anchor="middle">locals only · needs an initializer</text>
+<text x="201.5" y="159.0" fill="#85b7eb" font-size="11.5" text-anchor="middle">not for fields / params / return types</text>
+<rect x="391" y="62" width="355" height="120" rx="8" fill="#085041" stroke="#5dcaa5"/>
+<text x="568.5" y="93.0" fill="#e1f5ee" font-size="11.5" text-anchor="middle" font-weight="600">record (Java 16)</text>
+<text x="568.5" y="109.5" fill="#5dcaa5" font-size="11.5" text-anchor="middle">record Point(int x, int y) { }</text>
+<text x="568.5" y="126.0" fill="#5dcaa5" font-size="11.5" text-anchor="middle">ctor + x() + equals/hashCode/toString</text>
+<text x="568.5" y="142.5" fill="#5dcaa5" font-size="11.5" text-anchor="middle">fields private final → immutable</text>
+<text x="568.5" y="159.0" fill="#5dcaa5" font-size="11.5" text-anchor="middle">compact ctor for validation</text>
+<rect x="24" y="196" width="355" height="120" rx="8" fill="#26215c" stroke="#afa9ec"/>
+<text x="201.5" y="227.0" fill="#eeedfe" font-size="11.5" text-anchor="middle" font-weight="600">sealed (Java 17) + pattern switch (21)</text>
+<text x="201.5" y="243.5" fill="#afa9ec" font-size="11.5" text-anchor="middle">sealed interface Shape permits Circle, Sq</text>
+<text x="201.5" y="260.0" fill="#afa9ec" font-size="11.5" text-anchor="middle">return switch (s) {</text>
+<text x="201.5" y="276.5" fill="#afa9ec" font-size="11.5" text-anchor="middle">  case Circle c -&gt; …; case Sq(double d) -&gt; …; };</text>
+<text x="201.5" y="293.0" fill="#afa9ec" font-size="11.5" text-anchor="middle">no default needed: compiler knows every case</text>
+<rect x="391" y="196" width="355" height="120" rx="8" fill="#633806" stroke="#ef9f27"/>
+<text x="568.5" y="227.0" fill="#faeeda" font-size="11.5" text-anchor="middle" font-weight="600">switch expr (14) · text block (15) · instanceof (16)</text>
+<text x="568.5" y="243.5" fill="#ef9f27" font-size="11.5" text-anchor="middle">int h = switch (d) { case "SAT", "SUN" -&gt; 0; … };</text>
+<text x="568.5" y="260.0" fill="#ef9f27" font-size="11.5" text-anchor="middle">String json = """ … """;  (multi-line)</text>
+<text x="568.5" y="276.5" fill="#ef9f27" font-size="11.5" text-anchor="middle">if (o instanceof String s) { s.length(); }</text>
+<text x="568.5" y="293.0" fill="#ef9f27" font-size="11.5" text-anchor="middle">arrow cases: no fall-through, yield in blocks</text>
+<text x="24" y="346" fill="#ef9f27" font-size="12" text-anchor="start">Interview angle: records + sealed + pattern switch = "data-oriented" Java: model data, then switch on its shape.</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="652" viewBox="0 0 770 326" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#ef9f27" stroke-width="1.6"/></marker></defs>
+<rect width="770" height="326" rx="14" fill="#191919"/>
+<text x="24" y="32" fill="#ededed" font-size="15" font-weight="600">#33 Wildcards: PECS</text>
+<rect x="24" y="70" width="346" height="130" rx="8" fill="#0c447c" stroke="#85b7eb"/>
+<text x="197.0" y="105.2" fill="#e6f1fb" font-size="12" text-anchor="middle" font-weight="600">? extends T — PRODUCER (read)</text>
+<text x="197.0" y="122.2" fill="#85b7eb" font-size="12" text-anchor="middle">List&lt;? extends Number&gt; l</text>
+<text x="197.0" y="139.2" fill="#85b7eb" font-size="12" text-anchor="middle">Number n = l.get(0);   ✓</text>
+<text x="197.0" y="156.2" fill="#85b7eb" font-size="12" text-anchor="middle">l.add(1);   ✗ might be a List&lt;Double&gt;</text>
+<text x="197.0" y="173.2" fill="#85b7eb" font-size="12" text-anchor="middle">accepts List&lt;Integer&gt;, List&lt;Double&gt;…</text>
+<rect x="400" y="70" width="346" height="130" rx="8" fill="#26215c" stroke="#afa9ec"/>
+<text x="573.0" y="105.2" fill="#eeedfe" font-size="12" text-anchor="middle" font-weight="600">? super T — CONSUMER (write)</text>
+<text x="573.0" y="122.2" fill="#afa9ec" font-size="12" text-anchor="middle">List&lt;? super Integer&gt; l</text>
+<text x="573.0" y="139.2" fill="#afa9ec" font-size="12" text-anchor="middle">l.add(1);   ✓</text>
+<text x="573.0" y="156.2" fill="#afa9ec" font-size="12" text-anchor="middle">Integer x = l.get(0);   ✗ only Object</text>
+<text x="573.0" y="173.2" fill="#afa9ec" font-size="12" text-anchor="middle">accepts List&lt;Integer&gt;, List&lt;Number&gt;, List&lt;Object&gt;</text>
+<rect x="24" y="222" width="722" height="56" rx="8" fill="#633806" stroke="#ef9f27"/>
+<text x="385.0" y="245.6" fill="#faeeda" font-size="12.5" text-anchor="middle" font-weight="600">PECS: Producer Extends, Consumer Super</text>
+<text x="385.0" y="263.1" fill="#ef9f27" font-size="12.5" text-anchor="middle">static &lt;T&gt; void copy(List&lt;? super T&gt; dest, List&lt;? extends T&gt; src)</text>
+<text x="24" y="306" fill="#b4b2a9" font-size="12" text-anchor="start">List&lt;?&gt; = "some type": read as Object, add only null · use a plain T when you both read AND write</text>
+</svg>

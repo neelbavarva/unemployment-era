@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Removing evens three ways</title>
+<style>
+:root{--bg:#191919;--s2:#262626;--s3:#2e2e2c;--t1:#ededed;--t2:#b4b2a9;--tm:#888780;--bs:#4a4a47;--sel:#85b7eb;
+--del:#791f1f;--delb:#f09595;--delt:#fcebeb;--sh:#712b13;--shb:#f0997b;--sht:#faece7;--mv:#085041;--mvb:#5dcaa5;--mvt:#e1f5ee}
+@media (prefers-color-scheme:light){:root{--bg:#fff;--s2:#fff;--s3:#f1efe8;--t1:#2c2c2a;--t2:#5f5e5a;--tm:#888780;--bs:#c9c7bf;--sel:#185fa5;
+--del:#fcebeb;--delb:#a32d2d;--delt:#791f1f;--sh:#faece7;--shb:#993c1d;--sht:#712b13;--mv:#e1f5ee;--mvb:#0f6e56;--mvt:#085041}}
+*{box-sizing:border-box}body{margin:0;padding:16px 18px 20px;background:var(--bg);color:var(--t1);font:14px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+h1{font-size:17px;margin:0 0 2px}.sub{color:var(--t2);font-size:13px;margin:0 0 12px}
+button{font:inherit;font-size:13px;padding:6px 14px;border-radius:8px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.modes button.on{background:var(--t1);color:var(--bg);border-color:var(--t1)}
+.code{font-size:12.5px;color:var(--t2);margin:0 0 10px;overflow-x:auto;white-space:nowrap}
+.row{display:flex;align-items:center;flex-wrap:wrap;min-height:60px;row-gap:6px}
+.c{width:50px;height:46px;border:1px solid var(--bs);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;line-height:1.1}
+.c small{font-size:11px;color:var(--tm)}.c.emp{border-style:dashed;color:var(--tm)}.nd{border-radius:8px;width:46px}
+.lb{font-size:12px;color:var(--tm);padding:0 4px}.ar{width:20px;text-align:center;font-size:12px;color:var(--tm)}
+.del{background:var(--del);border-color:var(--delb);color:var(--delt)}.sh{background:var(--sh);border-color:var(--shb);color:var(--sht)}.mv{background:var(--mv);border-color:var(--mvb);color:var(--mvt)}
+.del small,.sh small,.mv small{color:inherit}.cur{outline:2px solid var(--sel);outline-offset:2px}
+.note{font-size:15px;margin:12px 0 0;min-height:48px}
+.ctrl{display:flex;align-items:center;gap:10px;margin:10px 0 0}.cnt{font-size:13px;color:var(--t2)}
+.mets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0}.m{background:var(--s3);border-radius:10px;padding:10px 12px}
+.m p{margin:0;font-size:12px;color:var(--t2)}.m b{font-size:21px;font-weight:600}
+.leg{font-size:12px;color:var(--tm);margin:10px 0 0}
+</style></head><body>
+<h1>Removing evens three ways</h1>
+<p class="sub">Cinema seats (ArrayList) · holding hands (LinkedList) · the usher (removeIf). Prev / Next or ← → keys.</p>
+<div class="modes" id="modes"></div>
+<p class="code mono" id="code"></p>
+<div class="row mono" id="row"></div>
+<p class="note" id="note"></p>
+<div class="ctrl"><button id="prev">← Prev</button><button id="next">Next →</button><span class="cnt" id="cnt"></span></div>
+<div class="mets" id="mets"></div>
+<p class="leg">Blue outline = where the iterator or usher is · red = leaving · coral = has to shuffle · green = moved or relinked</p>
+<script>
+const $=id=>document.getElementById(id);
+function alIt(){let a=[1,2,3,4,5,6,7,8],f=[],t=0,i=0;f.push({a:a.slice(),h:{},cur:0,t,n:'Start. The iterator\'s cursor is on slot [0].'});
+while(i<a.length){const v=a[i];if(v%2){f.push({a:a.slice(),h:{},cur:i,t,n:v+' is odd → keep it. The cursor moves on.'});i++;}
+else{const s=a.length-i-1,h={};h[i]='del';for(let k=i+1;k<a.length;k++)h[k]='sh';f.push({a:a.slice(),h,cur:i,t,n:v+' is even → it.remove(). Slot ['+i+'] empties, so the '+s+' people to the right must ALL shuffle left.'});
+a.splice(i,1);t+=s;const h2={};for(let k=i;k<a.length;k++)h2[k]='mv';f.push({a:a.slice(),h:h2,cur:i,t,n:s+' shuffles done (green). Total so far: '+t+'. The cursor checks slot ['+i+'] again.'});}}
+f.push({a:a.slice(),h:{},cur:-1,t,n:'Done: 6 + 4 + 2 + 0 = 12 shuffles for 8 people. Each removal shifts about half the row, and ~n/2 people leave → ~n²/8 moves = O(n²).'});return f;}
+function llIt(){let a=[1,2,3,4,5,6,7,8],f=[],t=0,i=0;f.push({a:a.slice(),h:{},cur:0,t,ll:1,n:'Start. The iterator\'s finger is on the first node.'});
+while(i<a.length){const v=a[i];if(v%2){f.push({a:a.slice(),h:{},cur:i,t,ll:1,n:v+' is odd → keep it. The finger hops to the next node.'});i++;}
+else{const h={};h[i]='del';if(i>0)h[i-1]='mv';if(i<a.length-1)h[i+1]='mv';
+f.push({a:a.slice(),h,cur:i,t,ll:1,n:v+' is even → it.remove(). The finger is ALREADY on this node: '+(i<a.length-1?a[i-1]+'.next = '+a[i+1]+', '+a[i+1]+'.prev = '+a[i-1]:a[i-1]+'.next = null, last = '+a[i-1])+'. 2 arrow changes, nobody moves.'});
+a.splice(i,1);t+=2;f.push({a:a.slice(),h:{},cur:i<a.length?i:-1,t,ll:1,n:'Unlinked. Total arrow changes: '+t+'.'});}}
+f.push({a:a.slice(),h:{},cur:-1,t,ll:1,n:'Done: 4 removals × 2 arrows = 8 changes. One walk over n nodes, with O(1) per remove → O(n).'});return f;}
+function rIf(){let a=[1,2,3,4,5,6,7,8],f=[],t=0,w=0;f.push({a:a.slice(),h:{},cur:0,t,n:'removeIf: read pointer r walks once. Write pointer w = next free seat (starts at [0]).'});
+for(let r=0;r<8;r++){const v=a[r];
+if(v%2===0){const h={};h[r]='del';f.push({a:a.slice(),h,cur:r,t,n:'r=['+r+'] holds '+v+', which is even → skip it. Its seat will be overwritten later. w stays at ['+w+'].'});}
+else if(r===w){const h={};h[r]='mv';f.push({a:a.slice(),h,cur:r,t,n:'r=['+r+'] holds '+v+', odd and already in its final seat. w → ['+(w+1)+'].'});w++;}
+else{a[w]=v;t++;const h={};h[w]='mv';f.push({a:a.slice(),h,cur:r,t,n:'r=['+r+'] holds '+v+', odd → copy it straight to its FINAL seat ['+w+']. One move. w → ['+(w+1)+'].'});w++;}}
+for(let k=w;k<8;k++)a[k]=null;f.push({a:a.slice(),h:{},cur:-1,t,n:'Cut the tail: size = '+w+'. Each element moved at most once ('+t+' moves) → O(n).'});return f;}
+const MODES=[{t:'ArrayList + it.remove()',code:'Iterator<Integer> it = arrayList.iterator(); while (it.hasNext()) if (it.next() % 2 == 0) it.remove();',fr:alIt(),u:'shuffles',big:'O(n²)',ms:'~900 ms'},
+{t:'LinkedList + it.remove()',code:'Iterator<Integer> it = linkedList.iterator(); while (it.hasNext()) if (it.next() % 2 == 0) it.remove();',fr:llIt(),u:'arrow changes',big:'O(n)',ms:'~2–6 ms'},
+{t:'ArrayList.removeIf',code:'arrayList.removeIf(x -> x % 2 == 0);',fr:rIf(),u:'moves',big:'O(n)',ms:'~8–16 ms'}];
+let m=0,s=0;
+$('modes').innerHTML=MODES.map((x,i)=>'<button data-i="'+i+'">'+x.t+'</button>').join('');
+$('modes').querySelectorAll('button').forEach(b=>b.onclick=()=>{m=+b.dataset.i;s=0;draw();});
+$('prev').onclick=()=>{if(s>0){s--;draw();}};$('next').onclick=()=>{if(s<MODES[m].fr.length-1){s++;draw();}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('next').click();}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click();}});
+function draw(){const M=MODES[m],F=M.fr[s];$('modes').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===m));
+$('code').textContent=M.code;let h='';
+if(F.ll){h='<span class="lb">first</span>';F.a.forEach((v,k)=>{h+=(k?'<span class="ar">⇄</span>':'<span class="ar">→</span>')+'<div class="c nd '+(F.h[k]||'')+(k===F.cur?' cur':'')+'">'+v+'</div>';});h+='<span class="ar">←</span><span class="lb">last</span>';}
+else{for(let k=0;k<8;k++){const v=F.a[k];const has=k<F.a.length&&v!==null&&v!==undefined;h+='<div class="c '+(has?(F.h[k]||''):'emp')+(k===F.cur?' cur':'')+'">'+(has?v:'·')+'<small>['+k+']</small></div>';}}
+$('row').innerHTML=h;$('note').textContent=F.n;$('cnt').textContent='Step '+(s+1)+' / '+M.fr.length;
+$('mets').innerHTML='<div class="m"><p>'+M.u+' so far (n = 8)</p><b>'+F.t+'</b></div><div class="m"><p>Big-O</p><b>'+M.big+'</b></div><div class="m"><p>n = 200,000 (measured)</p><b>'+M.ms+'</b></div>';}
+draw();
+</script></body></html>

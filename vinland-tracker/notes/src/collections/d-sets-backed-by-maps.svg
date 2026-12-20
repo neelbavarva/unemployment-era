@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="660" viewBox="0 0 770 330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#ef9f27" stroke-width="1.6"/></marker></defs>
+<rect width="770" height="330" rx="14" fill="#191919"/>
+<text x="24" y="32" fill="#ededed" font-size="15" font-weight="600">#28 Every Set is a Map in disguise</text>
+<rect x="24" y="70" width="220" height="56" rx="8" fill="#0c447c" stroke="#85b7eb"/>
+<text x="134.0" y="93.7" fill="#e6f1fb" font-size="12" text-anchor="middle" font-weight="600">HashSet&lt;E&gt;</text>
+<text x="134.0" y="110.7" fill="#85b7eb" font-size="12" text-anchor="middle">private HashMap&lt;E, Object&gt; map</text>
+<rect x="24" y="146" width="220" height="56" rx="8" fill="#0c447c" stroke="#85b7eb"/>
+<text x="134.0" y="169.7" fill="#e6f1fb" font-size="12" text-anchor="middle" font-weight="600">LinkedHashSet&lt;E&gt;</text>
+<text x="134.0" y="186.7" fill="#85b7eb" font-size="12" text-anchor="middle">extends HashSet → a LinkedHashMap</text>
+<rect x="24" y="222" width="220" height="56" rx="8" fill="#0c447c" stroke="#85b7eb"/>
+<text x="134.0" y="245.7" fill="#e6f1fb" font-size="12" text-anchor="middle" font-weight="600">TreeSet&lt;E&gt;</text>
+<text x="134.0" y="262.7" fill="#85b7eb" font-size="12" text-anchor="middle">private TreeMap&lt;E, Object&gt; m</text>
+<line x1="244" y1="98" x2="300" y2="98" stroke="#ef9f27" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="244" y1="174" x2="300" y2="174" stroke="#ef9f27" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="244" y1="250" x2="300" y2="250" stroke="#ef9f27" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="300" y="70" width="440" height="56" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="520.0" y="93.7" fill="#ededed" font-size="12" text-anchor="middle" font-weight="600">set.add(x)  →  map.put(x, PRESENT)</text>
+<text x="520.0" y="110.7" fill="#888780" font-size="12" text-anchor="middle">returns map.put(...) == null  → true if x was new</text>
+<rect x="300" y="146" width="440" height="56" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="520.0" y="169.7" fill="#ededed" font-size="12" text-anchor="middle" font-weight="600">same buckets, same equals + hashCode rules</text>
+<text x="520.0" y="186.7" fill="#888780" font-size="12" text-anchor="middle">+ a linked list → insertion order</text>
+<rect x="300" y="222" width="440" height="56" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="520.0" y="245.7" fill="#ededed" font-size="12" text-anchor="middle" font-weight="600">same tree, sorted by compareTo / Comparator</text>
+<text x="520.0" y="262.7" fill="#888780" font-size="12" text-anchor="middle">compare() == 0 means "duplicate" → equals is never called</text>
+<text x="24" y="310" fill="#ededed" font-size="12.5" text-anchor="start" font-weight="600">Your element is the KEY; PRESENT is one shared dummy Object used as every value.</text>
+</svg>

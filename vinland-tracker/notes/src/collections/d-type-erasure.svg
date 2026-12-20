@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="740" viewBox="0 0 770 370" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#ef9f27" stroke-width="1.6"/></marker></defs>
+<rect width="770" height="370" rx="14" fill="#191919"/>
+<text x="24" y="32" fill="#ededed" font-size="15" font-weight="600">#34 Type erasure: generics vanish after compiling</text>
+<rect x="24" y="70" width="330" height="130" rx="8" fill="#0c447c" stroke="#85b7eb"/>
+<text x="189.0" y="113.7" fill="#e6f1fb" font-size="12" text-anchor="middle" font-weight="600">What you write</text>
+<text x="189.0" y="130.7" fill="#85b7eb" font-size="12" text-anchor="middle">List&lt;String&gt; names = new ArrayList&lt;&gt;();</text>
+<text x="189.0" y="147.7" fill="#85b7eb" font-size="12" text-anchor="middle">names.add("Neel");</text>
+<text x="189.0" y="164.7" fill="#85b7eb" font-size="12" text-anchor="middle">String s = names.get(0);</text>
+<line x1="354" y1="135" x2="412" y2="135" stroke="#ef9f27" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="383" y="124" fill="#888780" font-size="11" text-anchor="middle">javac</text>
+<rect x="414" y="70" width="332" height="130" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="580.0" y="113.7" fill="#ededed" font-size="12" text-anchor="middle" font-weight="600">What the JVM runs (erased)</text>
+<text x="580.0" y="130.7" fill="#888780" font-size="12" text-anchor="middle">List names = new ArrayList();</text>
+<text x="580.0" y="147.7" fill="#888780" font-size="12" text-anchor="middle">names.add("Neel");</text>
+<text x="580.0" y="164.7" fill="#888780" font-size="12" text-anchor="middle">String s = (String) names.get(0);  ← cast inserted</text>
+<text x="24" y="232" fill="#ededed" font-size="13" text-anchor="start" font-weight="600">Because &lt;T&gt; is gone at runtime, you CAN'T:</text>
+<text x="36" y="256" fill="#f0997b" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">✕ new T()</text>
+<text x="36" y="276" fill="#f0997b" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">✕ new T[10] / new List&lt;String&gt;[3]</text>
+<text x="36" y="296" fill="#f0997b" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">✕ x instanceof List&lt;String&gt;</text>
+<text x="36" y="316" fill="#f0997b" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">✕ overload f(List&lt;String&gt;) + f(List&lt;Integer&gt;)</text>
+<text x="36" y="336" fill="#f0997b" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">✕ use T in a static field</text>
+<text x="420" y="256" fill="#ededed" font-size="13" text-anchor="start" font-weight="600">Workarounds</text>
+<text x="420" y="280" fill="#b4b2a9" font-size="12" text-anchor="start">pass a Class&lt;T&gt; token</text>
+<text x="420" y="300" fill="#b4b2a9" font-size="12" text-anchor="start">use List&lt;T&gt; instead of T[]</text>
+<text x="420" y="320" fill="#b4b2a9" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">instanceof List&lt;?&gt;</text>
+</svg>

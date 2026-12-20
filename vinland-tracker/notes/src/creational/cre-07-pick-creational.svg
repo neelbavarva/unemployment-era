@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="940" viewBox="0 0 760 470" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#b4b2a9"/></marker>
+</defs>
+<rect width="760" height="470" rx="14" fill="#191919"/>
+<text x="24" y="30" fill="#ededed" font-size="15" font-weight="600">Which creational pattern?</text>
+<polygon points="265.0,60 380,98.0 265.0,136 150,98.0" fill="#5a4410" stroke="#e8b64c" stroke-width="1.2"/>
+<text x="265.0" y="94.5" fill="#fbf0d9" font-size="11.5" text-anchor="middle">Need exactly</text>
+<text x="265.0" y="109.5" fill="#fbf0d9" font-size="11.5" text-anchor="middle">one instance?</text>
+<rect x="480" y="78" width="220" height="40" rx="7" fill="#085041" stroke="#5dcaa5" stroke-width="1.2"/>
+<text x="590.0" y="102.5" fill="#e1f5ee" font-size="12.5" text-anchor="middle" font-weight="600">Singleton</text>
+<polyline points="380,98 478,98" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="415.34" y="81.5" width="29.32" height="16.5" rx="4" fill="#191919" opacity="0.92"/>
+<text x="430" y="93" fill="#9b9a97" font-size="11.5" text-anchor="middle">yes</text>
+<polyline points="265,136 265,152" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="275.56" y="137.5" width="22.88" height="16.5" rx="4" fill="#191919" opacity="0.92"/>
+<text x="287" y="149" fill="#9b9a97" font-size="11.5" text-anchor="middle">no</text>
+<polygon points="265.0,150 380,188.0 265.0,226 150,188.0" fill="#5a4410" stroke="#e8b64c" stroke-width="1.2"/>
+<text x="265.0" y="184.5" fill="#fbf0d9" font-size="11.5" text-anchor="middle">Many optional</text>
+<text x="265.0" y="199.5" fill="#fbf0d9" font-size="11.5" text-anchor="middle">fields / complex setup?</text>
+<rect x="480" y="168" width="220" height="40" rx="7" fill="#085041" stroke="#5dcaa5" stroke-width="1.2"/>
+<text x="590.0" y="192.5" fill="#e1f5ee" font-size="12.5" text-anchor="middle" font-weight="600">Builder</text>
+<polyline points="380,188 478,188" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="415.34" y="171.5" width="29.32" height="16.5" rx="4" fill="#191919" opacity="0.92"/>
+<text x="430" y="183" fill="#9b9a97" font-size="11.5" text-anchor="middle">yes</text>
+<polyline points="265,226 265,242" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="275.56" y="227.5" width="22.88" height="16.5" rx="4" fill="#191919" opacity="0.92"/>
+<text x="287" y="239" fill="#9b9a97" font-size="11.5" text-anchor="middle">no</text>
+<polygon points="265.0,240 380,278.0 265.0,316 150,278.0" fill="#5a4410" stroke="#e8b64c" stroke-width="1.2"/>
+<text x="265.0" y="274.5" fill="#fbf0d9" font-size="11.5" text-anchor="middle">Copy an existing</text>
+<text x="265.0" y="289.5" fill="#fbf0d9" font-size="11.5" text-anchor="middle">object cheaply?</text>
+<rect x="480" y="258" width="220" height="40" rx="7" fill="#085041" stroke="#5dcaa5" stroke-width="1.2"/>
+<text x="590.0" y="282.5" fill="#e1f5ee" font-size="12.5" text-anchor="middle" font-weight="600">Prototype</text>
+<polyline points="380,278 478,278" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="415.34" y="261.5" width="29.32" height="16.5" rx="4" fill="#191919" opacity="0.92"/>
+<text x="430" y="273" fill="#9b9a97" font-size="11.5" text-anchor="middle">yes</text>
+<polyline points="265,316 265,332" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="275.56" y="317.5" width="22.88" height="16.5" rx="4" fill="#191919" opacity="0.92"/>
+<text x="287" y="329" fill="#9b9a97" font-size="11.5" text-anchor="middle">no</text>
+<polygon points="265.0,330 380,368.0 265.0,406 150,368.0" fill="#5a4410" stroke="#e8b64c" stroke-width="1.2"/>
+<text x="265.0" y="364.5" fill="#fbf0d9" font-size="11.5" text-anchor="middle">Create a matching</text>
+<text x="265.0" y="379.5" fill="#fbf0d9" font-size="11.5" text-anchor="middle">family of objects?</text>
+<rect x="480" y="348" width="220" height="40" rx="7" fill="#085041" stroke="#5dcaa5" stroke-width="1.2"/>
+<text x="590.0" y="372.5" fill="#e1f5ee" font-size="12.5" text-anchor="middle" font-weight="600">Abstract Factory</text>
+<polyline points="380,368 478,368" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="415.34" y="351.5" width="29.32" height="16.5" rx="4" fill="#191919" opacity="0.92"/>
+<text x="430" y="363" fill="#9b9a97" font-size="11.5" text-anchor="middle">yes</text>
+<polyline points="265,406 265,422" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="275.56" y="407.5" width="22.88" height="16.5" rx="4" fill="#191919" opacity="0.92"/>
+<text x="287" y="419" fill="#9b9a97" font-size="11.5" text-anchor="middle">no</text>
+<rect x="170" y="422" width="190" height="34" rx="7" fill="#085041" stroke="#5dcaa5" stroke-width="1.2"/>
+<text x="265.0" y="443.32" fill="#e1f5ee" font-size="12" text-anchor="middle" font-weight="600">Factory / Factory Method</text>
+</svg>

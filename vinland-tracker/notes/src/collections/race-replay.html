@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Race replay: why each experiment lost (or kept) data</title>
+<style>
+:root{--bg:#191919;--s2:#262626;--s3:#2e2e2c;--t1:#ededed;--t2:#b4b2a9;--tm:#888780;--b:#333331;--bs:#4a4a47;--sel:#85b7eb;
+--ok:#173404;--okb:#97c459;--okt:#c0dd97;--bad:#501313;--badb:#e24b4a;--badt:#f7c1c1;--lk:#412402;--lkb:#ef9f27;--lkt:#fac775}
+@media (prefers-color-scheme:light){:root{--bg:#fff;--s2:#fff;--s3:#f1efe8;--t1:#2c2c2a;--t2:#5f5e5a;--tm:#888780;--b:#e3e1da;--bs:#c9c7bf;--sel:#185fa5;
+--ok:#eaf3de;--okb:#639922;--okt:#27500a;--bad:#fcebeb;--badb:#e24b4a;--badt:#791f1f;--lk:#faeeda;--lkb:#ba7517;--lkt:#633806}}
+*{box-sizing:border-box}body{margin:0;padding:16px 18px 20px;background:var(--bg);color:var(--t1);font:14px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}h1{font-size:17px;margin:0 0 2px}.sub{color:var(--t2);font-size:13px;margin:0 0 12px}
+button{font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+button.on{background:var(--t1);color:var(--bg);border-color:var(--t1)}
+.sc{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.code{background:var(--s3);border-radius:10px;padding:8px 12px;font-size:12.5px;margin:0 0 10px;white-space:pre-wrap}
+.real{font-size:13px;margin:0 0 12px}.real b{font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:12px}@media (max-width:680px){.grid{grid-template-columns:1fr}}
+.col h3{font-size:12px;color:var(--tm);margin:0 0 6px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.st{font-size:12.5px;padding:6px 9px;border-radius:8px;border:1px solid var(--b);margin:0 0 5px;color:var(--tm);min-height:32px}
+.st.past{color:var(--t2)}.st.now{border-color:var(--sel);outline:1px solid var(--sel);color:var(--t1)}
+.st.bad.past,.st.bad.now{background:var(--bad);border-color:var(--badb);color:var(--badt)}.st.good.past,.st.good.now{background:var(--ok);border-color:var(--okb);color:var(--okt)}
+.st.blank{border-style:dashed;opacity:.4}
+.mem{border:1px solid var(--bs);border-radius:12px;padding:10px 12px}.mem p{margin:0 0 4px;font-size:12px;color:var(--tm)}
+.val{font-size:20px;font-weight:600;margin:0 0 10px}
+.lock{display:inline-block;font-size:12.5px;padding:3px 9px;border-radius:7px;background:var(--s3);color:var(--t2)}.lock.held{background:var(--lk);color:var(--lkt);border:1px solid var(--lkb)}
+.note{font-size:14.5px;margin:12px 0 0;min-height:48px}
+.ctrl{display:flex;gap:8px;align-items:center;margin:8px 0 0}.cnt{font-size:13px;color:var(--t2)}
+.verdict{margin:12px 0 0;padding:10px 12px;border-radius:10px;font-size:14px;display:none}.verdict.bad{display:block;background:var(--bad);color:var(--badt);border:1px solid var(--badb)}.verdict.good{display:block;background:var(--ok);color:var(--okt);border:1px solid var(--okb)}
+</style></head><body>
+<h1>Race replay: why each experiment lost (or kept) data</h1>
+<p class="sub">Two threads, slowed down to one step at a time. Prev / Next or ← → keys. The real numbers come from 4 threads on real Java.</p>
+<div class="sc" id="sc"></div>
+<div class="code mono" id="code"></div>
+<p class="real" id="real"></p>
+<div class="grid"><div class="col"><h3>Thread T1</h3><div id="c1"></div></div><div class="col"><h3>Thread T2</h3><div id="c2"></div></div>
+<div class="col"><h3>Shared memory</h3><div class="mem"><p id="memlab"></p><div class="val mono" id="val"></div><p>Lock</p><span class="lock mono" id="lock"></span></div></div></div>
+<p class="note" id="note"></p>
+<div class="ctrl"><button id="prev">← Prev</button><button id="next">Next →</button><span class="cnt" id="cnt"></span></div>
+<div class="verdict" id="verdict"></div>
+<script>
+const $=id=>document.getElementById(id);
+const S=[
+{t:'1 · HashMap: lost entries',code:'// 4 threads, each puts 250k DIFFERENT keys\nmap.put(key, value);',real:'Real result: size <b>950,602 / 961,502 / 904,109</b> instead of 1,000,000.',memlab:'table[3]   ·   size',
+steps:[{w:1,a:'put("A") → hash → bucket 3',v:'null · 10',n:'Both threads hash their (different) keys into the same bucket 3. That is just a normal collision.'},
+{w:2,a:'put("B") → hash → bucket 3',v:'null · 10',n:'No lock, so T2 runs at the same time.'},
+{w:1,a:'reads table[3] → null "empty, I\'ll put my node here"',v:'null · 10',n:'Inside putVal: if (tab[i] == null) tab[i] = newNode(...). This check-then-act has no lock.'},
+{w:2,a:'reads table[3] → null "empty, I\'ll put mine here"',v:'null · 10',n:'T2 checks BEFORE T1 writes, so it also sees an empty bucket.'},
+{w:1,a:'table[3] = Node A',v:'A · 10',n:'T1 writes its node.'},
+{w:2,a:'table[3] = Node B',v:'B · 10',n:'T2 overwrites the same slot. Node A is gone: nothing points to it any more.',bad:1},
+{w:1,a:'size++  (reads 10, writes 11)',v:'B · 11',n:'size++ is also three steps: read, add, write.'},
+{w:2,a:'size++  (reads 10, writes 11)',v:'B · 11',n:'T2 read 10 before T1\'s write landed, so it also writes 11. Two puts, size + 1.',bad:1}],
+verdict:['bad','Lost entry A, and size is wrong. Over 1 million puts this happens tens of thousands of times. A concurrent resize can lose whole chains too (in Java 7 it could even create a cycle → infinite loop).']},
+{t:'2 · HashMap: get + put counter',code:'map.put("k", map.get("k") + 1);   // 4 threads × 250k',real:'Real result: <b>582,040</b> instead of 1,000,000.',memlab:'"k" =',
+steps:[{w:1,a:'get("k") → 5',v:'5',n:'Read-modify-write: three steps, no lock anywhere.'},{w:2,a:'get("k") → 5',v:'5',n:'T2 reads the same old value.'},
+{w:1,a:'computes 5 + 1 = 6',v:'5',n:''},{w:2,a:'computes 5 + 1 = 6',v:'5',n:''},{w:1,a:'put("k", 6)',v:'6',n:''},{w:2,a:'put("k", 6)',v:'6',n:'Two increments, value went up by only 1. This is a LOST UPDATE.',bad:1}],
+verdict:['bad','Two increments → +1. On top of that, HashMap itself is unsafe (scenario 1).']},
+{t:'3 · Hashtable: get + put counter',code:'table.put("k", table.get("k") + 1);   // every method is synchronized',real:'Real result: <b>389,838</b> ❌, even though Hashtable is "thread-safe".',memlab:'"k" =',
+steps:[{w:1,a:'get("k"): 🔒 lock → read 5 → 🔓 unlock',v:'5',lock:'',n:'get() is synchronized: it locks, reads, and UNLOCKS as soon as it returns.'},
+{w:2,a:'get("k"): 🔒 lock → read 5 → 🔓 unlock',v:'5',lock:'',n:'The lock is free again, so T2 gets it and reads the same 5.'},
+{w:1,a:'put("k", 6): 🔒 lock → write → 🔓',v:'6',lock:'',n:'Each CALL is safe. But the gap BETWEEN the two calls has no lock.'},
+{w:2,a:'put("k", 6): 🔒 lock → write → 🔓',v:'6',lock:'',n:'T2 writes its stale 6 over T1\'s 6. Lost update again.',bad:1}],
+verdict:['bad','Thread-safe methods ≠ thread-safe code. The map was never corrupted, but YOUR logic (get, then put) is two separate locked calls.']},
+{t:'4 · ConcurrentHashMap: get + put counter',code:'chm.put("k", chm.get("k") + 1);',real:'Real result: <b>359,993</b> ❌',memlab:'"k" =',
+steps:[{w:1,a:'get("k") → 5 (no lock, volatile read)',v:'5',n:'CHM reads without any lock.'},{w:2,a:'get("k") → 5',v:'5',n:'Same stale value.'},
+{w:1,a:'put("k", 6): 🔒 bucket → write → 🔓',v:'6',lock:'',n:'The put itself is safe.'},{w:2,a:'put("k", 6): 🔒 bucket → write → 🔓',v:'6',lock:'',n:'Still two separate calls → lost update.',bad:1}],
+verdict:['bad','Same mistake as Hashtable. A better map does not fix check-then-act: you need ONE atomic call.']},
+{t:'5 · ConcurrentHashMap: merge ✅',code:'chm.merge("k", 1, Integer::sum);   // read + add + write in ONE call',real:'Real result: <b>1,000,000</b> ✅',memlab:'"k" =',
+steps:[{w:1,a:'merge: 🔒 lock bucket of "k"',v:'5',lock:'T1',n:'merge locks the bucket (synchronized on its first node) BEFORE reading.'},
+{w:2,a:'merge: wants the same bucket → ⏳ waits',v:'5',lock:'T1',n:'T2 cannot read until T1 is done.'},
+{w:1,a:'reads 5 → 5 + 1 → writes 6 → 🔓',v:'6',lock:'',n:'Read, add and write happen while holding the lock: atomic.',good:1},
+{w:2,a:'🔒 → reads 6 → writes 7 → 🔓',v:'7',lock:'',n:'T2 sees T1\'s result.',good:1}],
+verdict:['good','Every increment counted. Only threads on THIS bucket waited; other keys stay fully parallel. Same idea: compute, computeIfAbsent, putIfAbsent.']},
+{t:'6 · Hashtable + synchronized block ✅',code:'synchronized (table) {\n    table.put("k", table.get("k") + 1);\n}',real:'Real result: <b>1,000,000</b> ✅ but slower (~200 ms vs ~120 ms for merge).',memlab:'"k" =',
+steps:[{w:1,a:'enter synchronized(table) 🔒',v:'5',lock:'T1',n:'Hashtable\'s methods lock on the table object itself, so YOUR block takes the very same lock.'},
+{w:2,a:'synchronized(table) → ⏳ waits',v:'5',lock:'T1',n:'T2 is blocked before it can even call get().'},
+{w:1,a:'get → 5 · put 6 (re-entering the lock it already holds)',v:'6',lock:'T1',n:'Locks are re-entrant: T1 can call the synchronized get/put while holding it.',good:1},
+{w:1,a:'leave the block 🔓',v:'6',lock:'',n:'Only now can anyone else touch the table.'},
+{w:2,a:'🔒 → get 6 · put 7 → 🔓',v:'7',lock:'',n:'Correct.',good:1}],
+verdict:['good','Correct, but EVERY operation on EVERY key now waits for this one lock. Prefer CHM + merge.']},
+{t:'7 · Reads: Hashtable vs CHM',code:'// 4 threads, 2M ops each, 90% get / 10% put, 10k keys',real:'Real result: Hashtable <b>566 ms</b> · synchronizedMap <b>577 ms</b> · ConcurrentHashMap <b>201 ms</b>.',memlab:'Hashtable → then CHM',
+steps:[{w:1,a:'Hashtable.get(5): 🔒 whole table',v:'reading',lock:'T1',n:'Hashtable: even a read takes the one table-wide lock.'},
+{w:2,a:'Hashtable.get(9): ⏳ waits (different key!)',v:'reading',lock:'T1',n:'T2 wants an unrelated key, but still waits. Readers block readers.',bad:1},
+{w:1,a:'CHM.get(5): no lock',v:'reading',lock:'',n:'ConcurrentHashMap: get() is a plain volatile read, no lock at all.'},
+{w:2,a:'CHM.get(9): no lock, same instant',v:'reading',lock:'',n:'Both read at the same time.',good:1},
+{w:1,a:'CHM.put(7): 🔒 only bucket of 7',v:'writing b7',lock:'T1 (bucket 7)',n:'A write locks one bucket (or uses CAS if the bucket is empty).'},
+{w:2,a:'CHM.get(9) / put(3): runs',v:'writing b7',lock:'T1 (bucket 7)',n:'Work on other buckets carries on.',good:1}],
+verdict:['good','~2.8× faster here on a 2-core machine, and the gap grows with more cores. synchronizedMap is as slow as Hashtable because it is also ONE lock.']}];
+let s=0,i=0;
+$('sc').innerHTML=S.map((x,k)=>'<button data-k="'+k+'">'+x.t+'</button>').join('');
+$('sc').querySelectorAll('button').forEach(b=>b.onclick=()=>{s=+b.dataset.k;i=0;draw();});
+$('prev').onclick=()=>{if(i>0){i--;draw();}};$('next').onclick=()=>{if(i<S[s].steps.length-1){i++;draw();}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('next').click();}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click();}});
+function cell(st,k){const cls='st'+(k<i?' past':k===i?' now':'')+(k<=i&&st.bad?' bad':'')+(k<=i&&st.good?' good':'');return '<div class="'+cls+'">'+(k<=i?st.a:'…')+'</div>';}
+function draw(){const X=S[s];$('sc').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===s));
+$('code').textContent=X.code;$('real').innerHTML=X.real;$('memlab').textContent=X.memlab;
+let a='',b='';X.steps.forEach((st,k)=>{if(st.w===1){a+=cell(st,k);b+='<div class="st blank"></div>';}else{b+=cell(st,k);a+='<div class="st blank"></div>';}});
+$('c1').innerHTML=a;$('c2').innerHTML=b;const cur=X.steps[i];$('val').textContent=cur.v;
+let lk='free';for(let k=0;k<=i;k++)if(X.steps[k].lock!==undefined)lk=X.steps[k].lock||'free';$('lock').textContent=lk==='free'?'free':'held by '+lk;$('lock').classList.toggle('held',lk!=='free');
+$('note').textContent=cur.n;$('cnt').textContent='Step '+(i+1)+' / '+X.steps.length;
+const v=$('verdict');v.className='verdict';if(i===X.steps.length-1){v.classList.add(X.verdict[0]);v.textContent=(X.verdict[0]==='bad'?'❌ ':'✅ ')+X.verdict[1];}}
+draw();
+</script></body></html>

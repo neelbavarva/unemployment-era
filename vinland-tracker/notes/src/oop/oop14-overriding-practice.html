@@ -1,0 +1,139 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#14 Overriding Rules · practice</title>
+<style>
+:root{--bg:#191919;--s1:#202020;--s2:#262626;--s3:#2e2e2c;--t1:#ededed;--t2:#b4b2a9;--tm:#888780;--b:#333331;--bs:#4a4a47;
+--hl:#3d2a0a;--hlt:#fac775;--hlb:#ef9f27;--acc:#85b7eb;--accbg:#0c447c;--obj:#085041;--objb:#5dcaa5;--objt:#e1f5ee;
+--chg:#633806;--chgb:#ef9f27;--chgt:#faeeda;--ex:#501313;--ext:#f7c1c1;--exb:#e24b4a;--term:#0e0e0e;--termt:#c0dd97;--btn:#ededed;--btnt:#191919}
+@media (prefers-color-scheme:light){:root{--bg:#fff;--s1:#f7f6f3;--s2:#fff;--s3:#f1efe8;--t1:#2c2c2a;--t2:#5f5e5a;--tm:#888780;--b:#e3e1da;--bs:#c9c7bf;
+--hl:#faeeda;--hlt:#633806;--hlb:#ba7517;--acc:#185fa5;--accbg:#e6f1fb;--obj:#e1f5ee;--objb:#0f6e56;--objt:#085041;
+--chg:#faeeda;--chgb:#ba7517;--chgt:#633806;--ex:#fcebeb;--ext:#791f1f;--exb:#e24b4a;--term:#1f1f1e;--termt:#c0dd97;--btn:#2c2c2a;--btnt:#fff}}
+*{box-sizing:border-box}body{margin:0;padding:16px 18px 20px;background:var(--bg);color:var(--t1);font:14px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+button{font:inherit}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.pick{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+.pick.cur{background:var(--btn);color:var(--btnt);border-color:var(--btn)}.pick .cx{color:var(--exb);font-weight:700;margin-left:5px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}.title{font-size:17px;font-weight:600;margin:0}
+.tag{font-size:11.5px;color:var(--t2);background:var(--s3);padding:2px 8px;border-radius:6px}
+.desc{color:var(--t2);margin:2px 0 12px;font-size:13.5px}
+.layout{display:grid;grid-template-columns:minmax(320px,6fr) minmax(0,6fr);gap:16px;align-items:start}@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.code{border:1px solid var(--b);border-radius:12px;background:var(--s1);font-size:12.5px;line-height:1.8;padding:8px 0;overflow-x:auto;margin:0}
+.ln{padding:0 14px 0 6px;white-space:pre;color:var(--t2);border-left:3px solid transparent}.ln.on{background:var(--hl);color:var(--hlt);border-left-color:var(--hlb)}
+.ln .no{display:inline-block;width:22px;color:var(--tm);text-align:right;margin-right:12px;user-select:none}
+.ln.file{color:var(--acc);font-weight:600;border-top:1px dashed var(--bs);margin-top:4px;padding-top:2px}.ln.file:first-child{border-top:none;margin-top:0}
+.term{background:var(--term);color:var(--termt);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:12.5px;min-height:56px}
+.term .pr{color:#888780}.term pre{margin:4px 0 0;font:inherit;white-space:pre-wrap}.term .crash{color:#f09595}.term .new{background:rgba(151,196,89,.18);border-radius:3px}
+.step{background:var(--s3);border-radius:12px;padding:12px 14px;margin:0 0 10px;border-left:4px solid var(--hlb)}
+.stepno{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tm);margin:0 0 3px}
+.stepq{font-size:15px;font-weight:600;margin:0 0 5px}.stepn{margin:0;line-height:1.6}
+.ctrl{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.btn{font-size:13px;padding:7px 15px;border-radius:8px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+.btn.pri{background:var(--btn);color:var(--btnt);border-color:var(--btn)}.btn:disabled{opacity:.35;cursor:default}
+.bar{display:flex;gap:3px;flex:1;min-width:120px}.seg{flex:1;height:7px;border-radius:4px;background:var(--b);cursor:pointer}.seg.done{background:var(--bs)}.seg.on{background:var(--hlb)}
+.cnt{font-size:12.5px;color:var(--t2)}
+.panel{border:1px solid var(--b);background:var(--s1);border-radius:12px;padding:9px 11px;margin:0 0 10px}
+.h{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tm);margin:0 0 7px}
+.vr{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:0 0 5px;flex-wrap:wrap}
+.vn{background:var(--s3);border-radius:6px;padding:2px 8px}.vt{color:var(--tm);font-size:11.5px}.vv{color:var(--t1)}
+.ref{color:var(--acc)}
+.objs{display:flex;flex-wrap:wrap;gap:8px}
+.ob{border:1px solid var(--objb);background:var(--obj);color:var(--objt);border-radius:10px;padding:6px 10px;font-size:12px;min-width:120px}
+.ob.chg{border-color:var(--chgb);background:var(--chg);color:var(--chgt)}.ob.gone{opacity:.4;border-style:dashed}
+.ob b{display:block;font-size:12.5px;margin:0 0 2px}.ob .f{display:block;white-space:pre}
+.none{font-size:12.5px;color:var(--tm);font-style:italic}
+.ce{border:1px solid var(--exb);background:var(--ex);color:var(--ext);border-radius:12px;padding:10px 12px;font-size:12.5px;white-space:pre-wrap}.ce .h{color:var(--ext)}
+.flash{outline:2px solid var(--hlb);outline-offset:2px}
+.foot{font-size:12px;color:var(--t2);margin:14px 0 0;border-top:1px solid var(--b);padding-top:10px}
+</style></head><body>
+<div class="chips" id="chips"></div>
+<div class="head"><h1 class="title" id="title"></h1><span id="tags" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>
+<p class="desc" id="desc"></p>
+<div class="layout">
+<div><pre class="code mono" id="code"></pre><div class="term mono" id="term"></div></div>
+<div><div class="step"><p class="stepno" id="stepno"></p><p class="stepq" id="stepq"></p><p class="stepn" id="stepn"></p></div>
+<div class="ctrl"><button class="btn" id="prev">← Prev</button><button class="btn pri" id="next">Next →</button><div class="bar" id="bar"></div><span class="cnt" id="cnt"></span></div>
+<div id="panels"></div></div></div>
+<p class="foot" id="foot"></p>
+<script>
+const FOOT=`#14 Overriding Rules · overridden methods → runtime, the OBJECT decides · fields, static, private, overload choice → compile time, the REFERENCE type decides · covariant return ✅ · access can't narrow · checked exceptions can't widen · ✕ = compile-error case`;
+const ANIMAL=[`class Animal {`,`    String name = "animal";`,`    String sound() { return "..."; }`,`}`,`class Dog extends Animal {`,`    String name = "dog";`,`    @Override String sound() { return "woof"; }`,`}`];
+const P=[
+{name:`Runtime dispatch`,main:`Main`,tags:[`override`,`runtime`],desc:`The reference says Animal, the object is a Dog. An overridden method asks the object.`,
+code:[...ANIMAL,`class Main {`,`    public static void main(String[] a) {`,`        Animal x = new Dog();`,`        System.out.println(x.sound());`,`    }`,`}`],
+s:[{l:10,q:`Animal x = new Dog()`,n:`The variable's type (the "door label") is Animal. The object in the heap is a Dog.`,v:[[`x`,`Animal`,`→ #1`]],h:[[`#1`,`Dog`,`name = "animal" (Animal's)\nname = "dog"    (Dog's)`]]},
+{l:11,q:`x.sound()`,n:`The compiler only checks that Animal HAS sound(). At runtime the JVM looks at the real object → Dog.sound().`,o:`woof\n`}]},
+{name:`Fields are hidden, not overridden`,main:`Main`,tags:[`field hiding`,`compile time`],desc:`Same setup, but reading the field. Fields are never polymorphic.`,
+code:[...ANIMAL,`class Main {`,`    public static void main(String[] a) {`,`        Animal x = new Dog();`,`        System.out.println(x.name + " " + ((Dog) x).name);`,`    }`,`}`],
+s:[{l:10,q:`a Dog object has TWO name fields`,n:`Dog's name doesn't replace Animal's: both exist inside the object.`,v:[[`x`,`Animal`,`→ #1`]],h:[[`#1`,`Dog`,`Animal.name = "animal"\nDog.name    = "dog"`]]},
+{l:11,q:`x.name vs ((Dog) x).name`,n:`Fields are picked at COMPILE time from the reference type. Animal reference → Animal's field. Cast to Dog → Dog's field.`,o:`animal dog\n`}]},
+{name:`Static methods are hidden`,main:`Main`,tags:[`static`,`hiding`],desc:`A static method with the same signature in a subclass HIDES the parent's one. No polymorphism.`,
+code:[`class Animal { static String kind() { return "Animal.kind"; } }`,`class Dog extends Animal { static String kind() { return "Dog.kind"; } }`,`class Main {`,`    public static void main(String[] a) {`,`        Animal x = new Dog();`,`        System.out.println(x.kind());`,`        System.out.println(Dog.kind());`,`    }`,`}`],
+s:[{l:4,q:`Animal x = new Dog()`,n:``,v:[[`x`,`Animal`,`→ #1`]],h:[[`#1`,`Dog`,``]]},
+{l:5,q:`x.kind()`,n:`Static belongs to the CLASS, so the compiler picks it from the reference type (Animal). The object is ignored. (Calling statics through a variable is legal but confusing.)`,o:`Animal.kind\n`},
+{l:6,q:`Dog.kind()`,n:`Call statics by class name: then there's no confusion.`,o:`Dog.kind\n`}]},
+{name:`Private is not overridden`,main:`Main`,tags:[`private`],desc:`A private method isn't inherited, so a same-named method in the child is a brand-new method.`,
+code:[`class Animal {`,`    private String secret() { return "Animal.secret"; }`,`    String reveal() { return secret(); }`,`}`,`class Dog extends Animal {`,`    String secret() { return "Dog.secret"; }`,`}`,`class Main {`,`    public static void main(String[] a) {`,`        System.out.println(new Dog().reveal());`,`    }`,`}`],
+s:[{l:9,q:`new Dog().reveal()`,n:`reveal() is inherited from Animal.`,h:[[`#1`,`Dog`,``]]},
+{l:2,q:`inside Animal: secret()`,n:`Animal's secret() is private, so it's bound at compile time to Animal's own version. Dog.secret() is unrelated: it doesn't override anything.`,o:`Animal.secret\n`}]},
+{name:`Overloading = compile time`,main:`Main`,tags:[`overload`,`compile time`],desc:`Overloads are chosen by the declared (reference) types, before the program runs.`,
+code:[`class Animal { void feed(Object o) { System.out.println("feed(Object)"); } }`,`class Dog extends Animal { void feed(String s) { System.out.println("feed(String)"); } }`,`class Main {`,`    public static void main(String[] a) {`,`        Animal x = new Dog();`,`        x.feed("hi");`,`        ((Dog) x).feed("hi");`,`    }`,`}`],
+s:[{l:4,q:`Animal x = new Dog()`,n:`feed(String) is an OVERLOAD (different parameter), not an override.`,v:[[`x`,`Animal`,`→ #1`]],h:[[`#1`,`Dog`,`feed(Object)  (inherited)\nfeed(String)  (its own)`]]},
+{l:5,q:`x.feed("hi")`,n:`The compiler looks at type Animal: it only knows feed(Object). That choice is frozen into the bytecode.`,o:`feed(Object)\n`},
+{l:6,q:`((Dog) x).feed("hi")`,n:`Now the compiler sees both and picks the most specific: feed(String).`,o:`feed(String)\n`}]},
+{name:`Covariant return`,main:`Main`,tags:[`covariant`],desc:`An override may return a SUBTYPE of the parent's return type.`,
+code:[`class Animal { Animal copy() { return new Animal(); } }`,`class Dog extends Animal {`,`    @Override Dog copy() { return new Dog(); }   // Dog, not Animal`,`    void bark() { System.out.println("woof"); }`,`}`,`class Main {`,`    public static void main(String[] a) {`,`        Dog d = new Dog().copy();     // no cast needed`,`        d.bark();`,`    }`,`}`],
+s:[{l:2,q:`Dog copy() overrides Animal copy()`,n:`Allowed: anyone expecting an Animal still gets one (a Dog IS-A Animal).`},
+{l:7,q:`no cast`,n:`Because Dog.copy() returns Dog, the caller gets a Dog directly.`,v:[[`d`,`Dog`,`→ #2`]],h:[[`#1`,`Dog`,`(temporary)`,`g`],[`#2`,`Dog`,`the copy`]]},
+{l:8,q:`bark`,n:``,o:`woof\n`}]},
+{name:`Access can't narrow`,main:`C`,ce:1,cm:`attempting to assign weaker access privileges; was public`,tags:[`access`,`compile error`],desc:`public in the parent → the override must stay public.`,
+code:[`class P { public void run() {} }`,`class C extends P {`,`    void run() {}           // package-private`,`    public static void main(String[] a) {}`,`}`],
+s:[{l:2,q:`javac: narrower access`,n:`Code allowed to call P.run() (everyone) must still be allowed to call it on a C.`,ce:`C.java:3: error: run() in C cannot override run() in P\n  attempting to assign weaker access privileges; was public`},
+{l:2,q:`Rule`,n:`Same or WIDER access: private < package < protected < public.`}]},
+{name:`Checked exception can't widen`,main:`C`,ce:1,cm:`overridden method does not throw Exception`,tags:[`exceptions`,`compile error`],desc:`The override may throw the same, narrower, or no checked exceptions.`,
+code:[`import java.io.*;`,`class P { void load() throws IOException {} }`,`class C extends P {`,`    void load() throws Exception {}`,`    public static void main(String[] a) {}`,`}`],
+s:[{l:3,q:`javac: throws Exception (wider than IOException)`,n:`Callers of P.load() only catch IOException. A C that throws any Exception would sneak past them.`,ce:`C.java:4: error: load() in C cannot override load() in P\n  overridden method does not throw Exception`},
+{l:3,q:`Fix`,n:`throws IOException, or a subclass like FileNotFoundException, or nothing. Unchecked exceptions are always fine.`}]},
+{name:`@Override catches typos`,main:`C`,ce:1,cm:`method does not override or implement a method from a supertype`,tags:[`@Override`,`compile error`],desc:`Without @Override, a typo silently creates a NEW method.`,
+code:[`class P { String toStr() { return "P"; } }`,`class C extends P {`,`    @Override String toStrr() { return "C"; }`,`    public static void main(String[] a) {}`,`}`],
+s:[{l:2,q:`javac: nothing called toStrr in P`,n:`@Override tells the compiler "this MUST override something". It doesn't, so you find the bug now instead of in production.`,ce:`C.java:3: error: method does not override or implement a method from a supertype`},
+{l:2,q:`Classic case`,n:`equals(Point p) instead of equals(Object o) is an overload. @Override turns it into a compile error (see #16).`}]},
+{name:`final can't be overridden`,main:`C`,ce:1,cm:`overridden method is final`,tags:[`final`,`compile error`],desc:`final methods are locked: subclasses can't change them.`,
+code:[`class P { final int fee() { return 10; } }`,`class C extends P {`,`    int fee() { return 0; }`,`    public static void main(String[] a) {}`,`}`],
+s:[{l:2,q:`javac: overriding a final method`,n:`Use final when a subclass changing the behaviour would break your class (e.g. security or billing rules).`,ce:`C.java:3: error: fee() in C cannot override fee() in P\n  overridden method is final`},
+{l:0,q:`Related`,n:`A final CLASS can't be extended at all (String, Integer, records).`}]},
+{name:`Constructor calls an override`,main:`Main`,tags:[`constructor trap`],desc:`The parent constructor runs BEFORE the child's fields are set, but it still dispatches to the child's override.`,
+code:[`class Base {`,`    Base() { describe(); }`,`    void describe() { System.out.println("base"); }`,`}`,`class Child extends Base {`,`    String name = "child";`,`    @Override void describe() { System.out.println("name = " + name); }`,`}`,`class Main {`,`    public static void main(String[] a) {`,`        new Child().describe();`,`    }`,`}`],
+s:[{l:10,q:`new Child()`,n:`The object is created with all fields at default values (null), then constructors run parent-first.`,h:[[`#1`,`Child`,`name = null`]]},
+{l:1,q:`Base() calls describe()`,n:`Dispatch looks at the real object: it's a Child, so Child.describe() runs, but Child's field initializer hasn't run yet.`,h:[[`#1`,`Child`,`name = null`,`c`]],o:`name = null\n`},
+{l:5,q:`now Child's fields initialize`,n:`name becomes "child" only after Base() returns.`,h:[[`#1`,`Child`,`name = "child"`,`c`]]},
+{l:10,q:`describe() again`,n:`Rule: never call overridable methods from a constructor (make them private or final).`,o:`name = child\n`}]}
+];
+
+
+let p=0,i=0;const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function state(pr,k){let v=[],h=[],out='',outNew='',ce=null,pv=null,ph=null;
+for(let j=0;j<=k;j++){const s=pr.s[j];pv=v;ph=h;if(s.v!==undefined)v=s.v;if(s.h!==undefined)h=s.h;if(s.ce!==undefined)ce=s.ce;if(s.o){out+=s.o;if(j===k)outNew=s.o;}}
+return{v,h,out,outNew,ce,vChg:JSON.stringify(v)!==JSON.stringify(pv),hChg:JSON.stringify(h)!==JSON.stringify(ph)};}
+function lines(t,cls){return t.split('\n').map((ln,ix,arr)=>{if(ix===arr.length-1&&ln==='')return '';const c=ln.startsWith('!')?'crash':'';return '<span class="'+[c,cls].filter(Boolean).join(' ')+'">'+esc(ln.replace(/^!/,''))+'</span>\n';}).join('');}
+function render(){const pr=P[p],st=pr.s[i],S=state(pr,i);
+$('chips').innerHTML=P.map((x,k)=>'<button class="pick'+(k===p?' cur':'')+'" data-k="'+k+'">'+(k+1)+' · '+esc(x.name)+(x.ce?'<span class="cx" title="compile error case">✕</span>':'')+'</button>').join('');
+$('chips').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{p=+b.dataset.k;i=0;render();});
+$('title').textContent=pr.name;$('tags').innerHTML=(pr.tags||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('');$('desc').textContent=pr.desc;
+let n=0;$('code').innerHTML=pr.code.map((c,k)=>{if(c.startsWith('@@ ')){n=0;return '<div class="ln file">// '+esc(c.slice(3))+'</div>';}n++;return '<div class="ln'+(k===st.l?' on':'')+'"><span class="no">'+n+'</span>'+esc(c)+'</div>';}).join('');
+const old=S.out.slice(0,S.out.length-S.outNew.length);
+let t='<span class="pr">$ '+(pr.ce?'javac':'java '+esc(pr.main))+'</span><pre>';
+if(S.ce)t+='<span class="crash">'+esc(S.ce)+'</span>';else t+=lines(old,'')+lines(S.outNew,'new')+(S.out?'':'<span class="pr">(no output yet)</span>');$('term').innerHTML=t+'</pre>';
+$('stepno').textContent='Step '+(i+1)+' of '+pr.s.length;$('stepq').textContent=st.q;$('stepn').textContent=st.n;
+let ph='';
+if(S.ce)ph='<div class="ce mono"><p class="h">compile error · the program never runs</p>'+esc(S.ce)+'</div>';
+else{ph+='<div class="panel'+(S.vChg&&S.v.length?' flash':'')+'"><p class="h">variables</p>'+(S.v.length?S.v.map(x=>'<div class="vr mono"><span class="vn">'+esc(x[0])+'</span><span class="vt">'+esc(x[1])+'</span><span class="vv'+(String(x[2]).startsWith('→')?' ref':'')+'">'+esc(x[2])+'</span></div>').join(''):'<p class="none">none yet</p>')+'</div>';
+ph+='<div class="panel'+(S.hChg&&S.h.length?' flash':'')+'"><p class="h">heap objects</p>'+(S.h.length?'<div class="objs">'+S.h.map(o=>'<div class="ob mono'+(o[3]==='c'?' chg':o[3]==='g'?' gone':'')+'"><b>'+esc(o[0])+' · '+esc(o[1])+'</b>'+(o[2]?'<span class="f">'+esc(o[2])+'</span>':'')+'</div>').join('')+'</div>':'<p class="none">none yet</p>')+'</div>';}
+$('panels').innerHTML=ph;
+$('prev').disabled=i===0;$('next').disabled=i===pr.s.length-1;$('cnt').textContent=(i+1)+' / '+pr.s.length;
+$('bar').innerHTML=pr.s.map((_,k)=>'<span class="seg'+(k===i?' on':k<i?' done':'')+'" data-k="'+k+'"></span>').join('');
+$('bar').querySelectorAll('.seg').forEach(d=>d.onclick=()=>{i=+d.dataset.k;render();});}
+$('next').onclick=()=>{if(i<P[p].s.length-1){i++;render();}};$('prev').onclick=()=>{if(i>0){i--;render();}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('next').click();}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click();}});
+$('foot').textContent=FOOT;render();
+</script></body></html>

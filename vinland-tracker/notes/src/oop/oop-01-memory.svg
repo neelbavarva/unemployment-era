@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="720" viewBox="0 0 760 360" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#b4b2a9"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#5dcaa5"/></marker>
+</defs>
+<rect width="760" height="360" rx="14" fill="#191919"/>
+<text x="24" y="30" fill="#ededed" font-size="15" font-weight="600">new BankAccount(1001): what lives where</text>
+<rect x="24" y="64" width="200" height="210" rx="12" fill="none" stroke="#5f5e5a" stroke-dasharray="5 4"/>
+<text x="36" y="82" fill="#9b9a97" font-size="11.5" font-weight="600">Stack · local variables</text>
+<rect x="44" y="100" width="160" height="44" rx="7" fill="#2e2e2c" stroke="#888780" stroke-width="1.2"/>
+<text x="124.0" y="118.0" fill="#ededed" font-size="12.5" text-anchor="middle" font-weight="600">a</text>
+<text x="124.0" y="135.0" fill="#9b9a97" font-size="12.5" text-anchor="middle">reference (an arrow)</text>
+<rect x="44" y="190" width="160" height="44" rx="7" fill="#2e2e2c" stroke="#888780" stroke-width="1.2"/>
+<text x="124.0" y="208.0" fill="#ededed" font-size="12.5" text-anchor="middle" font-weight="600">b</text>
+<text x="124.0" y="225.0" fill="#9b9a97" font-size="12.5" text-anchor="middle">reference (an arrow)</text>
+<rect x="270" y="64" width="250" height="210" rx="12" fill="none" stroke="#5dcaa5" stroke-dasharray="5 4"/>
+<text x="282" y="82" fill="#5dcaa5" font-size="11.5" font-weight="600">Heap · objects</text>
+<rect x="290" y="92" width="210" height="72" rx="7" fill="#085041" stroke="#5dcaa5" stroke-width="1.2"/>
+<text x="395.0" y="115.5" fill="#e1f5ee" font-size="12.5" text-anchor="middle" font-weight="600">BankAccount object</text>
+<text x="395.0" y="132.5" fill="#e1f5ee" font-size="12.5" text-anchor="middle">accountNumber = 1001</text>
+<text x="395.0" y="149.5" fill="#e1f5ee" font-size="12.5" text-anchor="middle">balance = 0</text>
+<rect x="290" y="184" width="210" height="72" rx="7" fill="#085041" stroke="#5dcaa5" stroke-width="1.2"/>
+<text x="395.0" y="207.5" fill="#e1f5ee" font-size="12.5" text-anchor="middle" font-weight="600">BankAccount object</text>
+<text x="395.0" y="224.5" fill="#e1f5ee" font-size="12.5" text-anchor="middle">accountNumber = 1002</text>
+<text x="395.0" y="241.5" fill="#e1f5ee" font-size="12.5" text-anchor="middle">balance = 500</text>
+<rect x="566" y="64" width="170" height="210" rx="12" fill="none" stroke="#f0997b" stroke-dasharray="5 4"/>
+<text x="578" y="82" fill="#f0997b" font-size="11.5" font-weight="600">Metaspace · classes</text>
+<rect x="582" y="120" width="138" height="90" rx="7" fill="#712b13" stroke="#f0997b" stroke-width="1.2"/>
+<text x="651.0" y="144.57" fill="#faece7" font-size="12" text-anchor="middle" font-weight="600">class BankAccount</text>
+<text x="651.0" y="161.07" fill="#faece7" font-size="12" text-anchor="middle">the blueprint</text>
+<text x="651.0" y="177.57" fill="#faece7" font-size="12" text-anchor="middle">loaded ONCE</text>
+<text x="651.0" y="194.07" fill="#faece7" font-size="12" text-anchor="middle">fields · methods</text>
+<polyline points="204,122 288,122" fill="none" stroke="#5dcaa5" stroke-width="1.4" marker-end="url(#ahg)"/>
+<polyline points="204,212 288,212" fill="none" stroke="#5dcaa5" stroke-width="1.4" marker-end="url(#ahg)"/>
+<polyline points="500,128 580,150" fill="none" stroke="#9b9a94" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<rect x="506.02" y="117.5" width="67.96" height="16.5" rx="4" fill="#191919" opacity="0.92"/>
+<text x="540" y="129" fill="#9b9a97" font-size="11.5" text-anchor="middle">made from</text>
+<polyline points="500,220 580,185" fill="none" stroke="#9b9a94" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<line x1="24" y1="292" x2="736" y2="292" stroke="#333331"/>
+<text x="24" y="314" fill="#ededed" font-size="12.5">① load class (first time only) → ② allocate on heap, fields = 0 / null → ③ constructor runs → ④ arrow stored in a</text>
+<text x="24" y="334" fill="#c0dd97" font-size="12.5">a is NOT the object, it points to it · 2 objects = 2 copies of the fields · 1 shared class</text>
+</svg>

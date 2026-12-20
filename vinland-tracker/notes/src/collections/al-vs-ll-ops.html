@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArrayList vs LinkedList: operations</title>
+<style>
+:root{--bg:#191919;--s2:#262626;--s3:#2e2e2c;--t1:#ededed;--t2:#b4b2a9;--tm:#888780;--b:#333331;--bs:#4a4a47;--sel:#85b7eb;
+--hit:#633806;--hitb:#ef9f27;--hitt:#faeeda;--walk:#712b13;--walkb:#f0997b;--walkt:#faece7;--new:#085041;--newb:#5dcaa5;--newt:#e1f5ee}
+@media (prefers-color-scheme:light){:root{--bg:#fff;--s2:#fff;--s3:#f1efe8;--t1:#2c2c2a;--t2:#5f5e5a;--tm:#888780;--b:#e3e1da;--bs:#c9c7bf;--sel:#185fa5;
+--hit:#faeeda;--hitb:#ba7517;--hitt:#633806;--walk:#faece7;--walkb:#993c1d;--walkt:#712b13;--new:#e1f5ee;--newb:#0f6e56;--newt:#085041}}
+*{box-sizing:border-box}body{margin:0;padding:16px 18px 20px;background:var(--bg);color:var(--t1);font:14px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+h1{font-size:17px;margin:0 0 2px}.sub{color:var(--t2);font-size:13px;margin:0 0 12px}
+.ops{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.ops button{font:inherit;font-size:13px;padding:6px 14px;border-radius:8px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+.ops button.on{background:var(--t1);color:var(--bg);border-color:var(--t1)}
+.lbl{font-size:12.5px;color:var(--t2);margin:14px 0 6px}
+.al{display:flex;flex-wrap:wrap}.c{width:48px;height:42px;border:1px solid var(--bs);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13.5px;line-height:1.1}
+.c small{font-size:11px;color:var(--tm)}.c.sp{border-style:dashed;color:var(--tm)}
+.ll{display:flex;align-items:center;flex-wrap:wrap;row-gap:6px}.n{width:44px;height:42px;border-radius:8px;border:1px solid var(--bs);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13.5px;line-height:1.1}
+.n small{font-size:11px;color:var(--tm)}.lb{font-size:12px;color:var(--tm);padding:0 4px}.ar{width:20px;text-align:center;font-size:12px;color:var(--tm)}
+.hit{background:var(--hit);border-color:var(--hitb);color:var(--hitt)}.walk{background:var(--walk);border-color:var(--walkb);color:var(--walkt)}.new{background:var(--new);border-color:var(--newb);color:var(--newt)}
+.hit small,.walk small,.new small{color:inherit}
+.why{font-size:14px;margin:8px 0 0;min-height:22px}.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;background:var(--s3);margin-right:6px}
+.bench{margin:16px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.m{background:var(--s3);border-radius:10px;padding:10px 12px}
+.m p{margin:0;font-size:12px;color:var(--t2)}.m b{font-size:21px;font-weight:600}
+.note{font-size:12.5px;color:var(--t2);margin:8px 0 0}.leg{font-size:12px;color:var(--tm);margin:8px 0 0}
+</style></head><body>
+<h1>ArrayList vs LinkedList: what each operation touches</h1>
+<p class="sub">Click an operation. Timings measured on real Java with n = 100,000.</p>
+<div class="ops" id="ops"></div>
+<p class="lbl mono">ArrayList: one block of memory, slot i is at base + i × 4 bytes</p>
+<div class="al mono" id="al"></div><p class="why" id="alw"></p>
+<p class="lbl mono">LinkedList: nodes scattered in memory, first ⇄ … ⇄ last</p>
+<div class="ll mono" id="ll"></div><p class="why" id="llw"></p>
+<div class="bench" id="bench"></div><p class="note" id="bnote"></p>
+<p class="leg">Amber = the target · coral = shifted (ArrayList) or walked through (LinkedList) · green = new</p>
+<script>
+const N=8,$=id=>document.getElementById(id);
+const OPS=[
+{t:'get(5)',al:{hit:[5],sh:[],nw:-1,ins:false},ll:{walk:[7,6],hit:5,pos:-1},alw:['O(1)','Address = base + 5 × 4. One jump, no matter how big the list.'],llw:['O(n)','5 ≥ size/2, so Java starts at last and hops 7 → 6 → 5. Worst case is about n/2 hops.'],b:['100k × get(i)','~1–6 ms','~4,400 ms'],bn:'A for loop with get(i) on a LinkedList is O(n²). With for-each (an iterator) both take only a few ms.'},
+{t:'add(x) at end',al:{hit:[],sh:[],nw:8,ins:false},ll:{walk:[],hit:-1,pos:8},alw:['O(1)*','Write into a spare slot. *Amortized: only when it is full does it copy into a 1.5× array.'],llw:['O(1)','Create a node, then last.next = node, node.prev = last, last = node.'],b:['add at end','both fast','both fast'],bn:'Both are fine here. ArrayList usually still wins because there is no node object per element.'},
+{t:'add(0, x)',al:{hit:[],sh:[0,1,2,3,4,5,6,7],nw:0,ins:true},ll:{walk:[],hit:-1,pos:0},alw:['O(n)','Every element shifts one slot right (System.arraycopy), then x goes into slot 0.'],llw:['O(1)','New node before first: change 2 arrows. Nothing moves.'],b:['20k × add(0, x)','~190 ms','~1 ms'],bn:'LinkedList\'s real win: adding or removing at the ends. ArrayDeque does this too, and faster.'},
+{t:'add(4, x)',al:{hit:[],sh:[4,5,6,7],nw:4,ins:true},ll:{walk:[7,6,5],hit:4,pos:4},alw:['O(n)','Shift 4..7 right in one fast memory copy (contiguous, cache-friendly).'],llw:['O(n)','The link itself is O(1), but first it must walk 7 → 6 → 5 → 4 to find the spot. Chasing pointers is slow.'],b:['20k × add(mid, x)','~110 ms','~2,700 ms'],bn:'The surprise: both are O(n), yet ArrayList is ~25× faster, because one block copy beats chasing scattered nodes.'},
+{t:'remove(0)',al:{hit:[0],sh:[1,2,3,4,5,6,7],nw:-1,ins:false},ll:{walk:[],hit:0,pos:-1},alw:['O(n)','Remove slot 0, then everyone shifts one slot left.'],llw:['O(1)','first = first.next, first.prev = null. Done.'],b:['20k × remove(0)','~235 ms','~1 ms'],bn:'Need a queue? Use ArrayDeque: O(1) at both ends and no node objects.'}];
+let cur=0;
+$('ops').innerHTML=OPS.map((o,i)=>'<button class="mono" data-i="'+i+'">'+o.t+'</button>').join('');
+$('ops').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw();});
+function draw(){const o=OPS[cur],A=o.al;$('ops').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===cur));
+let h='';
+if(A.ins){for(let i=0;i<=N;i++){let cls='c',lab;if(i===A.nw){cls+=' new';lab='x';}else{const src=i<A.nw?i:i-1;lab=String(src*10);if(A.sh.includes(src))cls+=' walk';}h+='<div class="'+cls+'">'+lab+'<small>['+i+']</small></div>';}h+='<div class="c sp">·<small>['+(N+1)+']</small></div>';}
+else if(A.nw===N){for(let i=0;i<N;i++)h+='<div class="c">'+i*10+'<small>['+i+']</small></div>';h+='<div class="c new">x<small>['+N+']</small></div><div class="c sp">·<small>['+(N+1)+']</small></div>';}
+else{for(let i=0;i<N;i++){let cls='c';if(A.hit.includes(i))cls+=' hit';else if(A.sh.includes(i))cls+=' walk';h+='<div class="'+cls+'">'+i*10+'<small>['+i+']</small></div>';}h+='<div class="c sp">·<small>['+N+']</small></div><div class="c sp">·<small>['+(N+1)+']</small></div>';}
+$('al').innerHTML=h;
+const L=o.ll,items=[];for(let i=0;i<N;i++)items.push({v:i*10,i});if(L.pos>=0)items.splice(L.pos,0,{v:'x',i:-1});
+let g='<span class="lb">first</span>';items.forEach((it,k)=>{let cls='n';if(it.i===-1)cls+=' new';else if(it.i===L.hit)cls+=' hit';else if(L.walk.includes(it.i))cls+=' walk';
+g+=(k?'<span class="ar">⇄</span>':'<span class="ar">→</span>')+'<div class="'+cls+'">'+it.v+'<small>'+(it.i===-1?'new':'#'+it.i)+'</small></div>';});
+$('ll').innerHTML=g+'<span class="ar">←</span><span class="lb">last</span>';
+$('alw').innerHTML='<span class="pill mono">'+o.alw[0]+'</span>'+o.alw[1];$('llw').innerHTML='<span class="pill mono">'+o.llw[0]+'</span>'+o.llw[1];
+$('bench').innerHTML='<div class="m"><p>ArrayList · '+o.b[0]+'</p><b>'+o.b[1]+'</b></div><div class="m"><p>LinkedList · '+o.b[0]+'</p><b>'+o.b[2]+'</b></div>';$('bnote').textContent=o.bn;}
+draw();
+</script></body></html>

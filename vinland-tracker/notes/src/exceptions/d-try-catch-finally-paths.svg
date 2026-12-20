@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="330" viewBox="0 0 680 330"><style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.th{font-size:14px;font-weight:600}.ts{font-size:12px;fill:#B4B2A9}rect{stroke-width:1}.n{fill:#2C2C2A;stroke:#5F5E5A}.n1{fill:#F1EFE8}.g{fill:#04342C;stroke:#1D9E75}.g1{fill:#E1F5EE}.p{fill:#26215C;stroke:#7F77DD}.p1{fill:#EEEDFE}.c{fill:#4A1B0C;stroke:#D85A30}.c1{fill:#FAECE7}.c2{fill:#F0997B}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#9C9A92" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<rect width="680" height="330" rx="14" fill="#1E1E1E"/>
+<text class="ts" x="30" y="70" dominant-baseline="central">no exception</text>
+<text class="ts" x="30" y="160" dominant-baseline="central">caught</text>
+<text class="ts" x="30" y="250" dominant-baseline="central">not caught</text>
+<g stroke="#9C9A92" stroke-width="1.5"><line x1="242" y1="70" x2="396" y2="70" marker-end="url(#a)"/><line x1="502" y1="70" x2="536" y2="70" marker-end="url(#a)"/><line x1="242" y1="160" x2="266" y2="160" marker-end="url(#a)"/><line x1="372" y1="160" x2="396" y2="160" marker-end="url(#a)"/><line x1="502" y1="160" x2="536" y2="160" marker-end="url(#a)"/><line x1="242" y1="250" x2="396" y2="250" marker-end="url(#a)"/><line x1="502" y1="250" x2="536" y2="250" marker-end="url(#a)"/></g>
+<rect class="n" x="140" y="48" width="100" height="44" rx="8"/><text class="th n1" x="190" y="70" text-anchor="middle" dominant-baseline="central">try</text>
+<rect class="g" x="400" y="48" width="100" height="44" rx="8"/><text class="th g1" x="450" y="70" text-anchor="middle" dominant-baseline="central">finally</text>
+<rect class="n" x="540" y="48" width="110" height="44" rx="8"/><text class="th n1" x="595" y="70" text-anchor="middle" dominant-baseline="central">next line</text>
+<rect class="n" x="140" y="138" width="100" height="44" rx="8"/><text class="th n1" x="190" y="160" text-anchor="middle" dominant-baseline="central">try 💥</text>
+<rect class="p" x="270" y="138" width="100" height="44" rx="8"/><text class="th p1" x="320" y="160" text-anchor="middle" dominant-baseline="central">catch</text>
+<rect class="g" x="400" y="138" width="100" height="44" rx="8"/><text class="th g1" x="450" y="160" text-anchor="middle" dominant-baseline="central">finally</text>
+<rect class="n" x="540" y="138" width="110" height="44" rx="8"/><text class="th n1" x="595" y="160" text-anchor="middle" dominant-baseline="central">next line</text>
+<rect class="n" x="140" y="228" width="100" height="44" rx="8"/><text class="th n1" x="190" y="250" text-anchor="middle" dominant-baseline="central">try 💥</text>
+<rect class="g" x="400" y="228" width="100" height="44" rx="8"/><text class="th g1" x="450" y="250" text-anchor="middle" dominant-baseline="central">finally</text>
+<rect class="c" x="540" y="228" width="110" height="56" rx="8"/><text class="th c1" x="595" y="246" text-anchor="middle" dominant-baseline="central">to caller</text><text class="ts c2" x="595" y="266" text-anchor="middle" dominant-baseline="central">still thrown</text>
+<text class="ts" x="320" y="236" text-anchor="middle" dominant-baseline="central">no catch matches</text>
+<text class="ts" x="340" y="310" text-anchor="middle" dominant-baseline="central">a catch matches its type OR any subclass · finally runs on every path</text>
+</svg>

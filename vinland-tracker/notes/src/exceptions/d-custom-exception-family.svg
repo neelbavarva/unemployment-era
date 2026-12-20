@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="270" viewBox="0 0 680 270"><style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.th{font-size:14px;font-weight:600}.ts{font-size:12px}rect{stroke-width:1}.n{fill:#2C2C2A;stroke:#5F5E5A}.n1{fill:#F1EFE8}.p{fill:#26215C;stroke:#7F77DD}.p1{fill:#EEEDFE}.g{fill:#04342C;stroke:#1D9E75}.g1{fill:#E1F5EE}.g2{fill:#9FE1CB}</style>
+<rect width="680" height="270" rx="14" fill="#1E1E1E"/>
+<g stroke="#9C9A92" stroke-width="1" fill="none"><path d="M340 74 L340 104"/><path d="M340 148 L340 166 L130 166 L130 186"/><path d="M340 166 L340 186"/><path d="M340 166 L550 166 L550 186"/></g>
+<rect class="n" x="250" y="30" width="180" height="44" rx="8"/><text class="th n1" x="340" y="52" text-anchor="middle" dominant-baseline="central">RuntimeException</text>
+<rect class="p" x="230" y="104" width="220" height="44" rx="8"/><text class="th p1" x="340" y="126" text-anchor="middle" dominant-baseline="central">PaymentException (base)</text>
+<rect class="g" x="40" y="186" width="180" height="56" rx="8"/><text class="th g1" x="130" y="204" text-anchor="middle" dominant-baseline="central">InsufficientFunds…</text><text class="ts g2" x="130" y="224" text-anchor="middle" dominant-baseline="central">balance too low</text>
+<rect class="g" x="250" y="186" width="180" height="56" rx="8"/><text class="th g1" x="340" y="204" text-anchor="middle" dominant-baseline="central">AccountBlocked…</text><text class="ts g2" x="340" y="224" text-anchor="middle" dominant-baseline="central">account frozen</text>
+<rect class="g" x="460" y="186" width="180" height="56" rx="8"/><text class="th g1" x="550" y="204" text-anchor="middle" dominant-baseline="central">PaymentFailed…</text><text class="ts g2" x="550" y="224" text-anchor="middle" dominant-baseline="central">wraps a DB / HTTP error</text>
+</svg>

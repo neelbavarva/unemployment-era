@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="740" viewBox="0 0 760 370" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#ef9f27" stroke-width="1.6"/></marker></defs>
+<rect width="760" height="370" rx="14" fill="#191919"/>
+<text x="24" y="32" fill="#ededed" font-size="15" font-weight="600">#15 Nested classes: four kinds</text>
+<rect x="30" y="52" width="700" height="250" rx="14" fill="none" stroke="#888780" stroke-dasharray="5 4"/>
+<text x="44" y="72" fill="#ededed" font-size="12.5" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">class Outer { int x = 10; …</text>
+<rect x="50" y="90" width="200" height="90" rx="8" fill="#085041" stroke="#5dcaa5"/>
+<text x="150.0" y="114.3" fill="#e1f5ee" font-size="11.5" text-anchor="middle" font-weight="600">static class Nested</text>
+<text x="150.0" y="130.8" fill="#5dcaa5" font-size="11.5" text-anchor="middle">no Outer object needed</text>
+<text x="150.0" y="147.3" fill="#5dcaa5" font-size="11.5" text-anchor="middle">new Outer.Nested()</text>
+<text x="150.0" y="163.8" fill="#5dcaa5" font-size="11.5" text-anchor="middle">e.g. Builder, Map.Entry, Node</text>
+<rect x="280" y="90" width="200" height="90" rx="8" fill="#0c447c" stroke="#85b7eb"/>
+<text x="380.0" y="114.3" fill="#e6f1fb" font-size="11.5" text-anchor="middle" font-weight="600">class Inner</text>
+<text x="380.0" y="130.8" fill="#85b7eb" font-size="11.5" text-anchor="middle">tied to ONE Outer object</text>
+<text x="380.0" y="147.3" fill="#85b7eb" font-size="11.5" text-anchor="middle">o.new Inner()</text>
+<text x="380.0" y="163.8" fill="#85b7eb" font-size="11.5" text-anchor="middle">hidden field: Outer.this →</text>
+<rect x="510" y="200" width="200" height="80" rx="8" fill="#712b13" stroke="#f0997b"/>
+<text x="610.0" y="235.7" fill="#faece7" font-size="12" text-anchor="middle" font-weight="600">outer object #1</text>
+<text x="610.0" y="252.7" fill="#f0997b" font-size="12" text-anchor="middle">x = 10</text>
+<path d="M480 165 Q540 160 560 198" stroke="#85b7eb" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="50" y="200" width="200" height="80" rx="8" fill="#26215c" stroke="#afa9ec"/>
+<text x="150.0" y="227.5" fill="#eeedfe" font-size="11.5" text-anchor="middle" font-weight="600">local class</text>
+<text x="150.0" y="244.0" fill="#afa9ec" font-size="11.5" text-anchor="middle">declared inside a method</text>
+<text x="150.0" y="260.5" fill="#afa9ec" font-size="11.5" text-anchor="middle">captures effectively final vars</text>
+<rect x="280" y="200" width="200" height="80" rx="8" fill="#633806" stroke="#ef9f27"/>
+<text x="380.0" y="227.5" fill="#faeeda" font-size="11.5" text-anchor="middle" font-weight="600">anonymous class</text>
+<text x="380.0" y="244.0" fill="#ef9f27" font-size="11.5" text-anchor="middle">new Runnable() { … }</text>
+<text x="380.0" y="260.5" fill="#ef9f27" font-size="11.5" text-anchor="middle">one-off, no name (Outer$1)</text>
+<text x="30" y="330" fill="#ef9f27" font-size="12.5" text-anchor="start" font-weight="600">Inner keeps its outer alive → memory leaks if it outlives it → prefer static nested</text>
+<text x="30" y="350" fill="#b4b2a9" font-size="12" text-anchor="start">Captured locals are COPIED → must not change (effectively final)  ·  lambda: this = enclosing object · anonymous: this = itself</text>
+</svg>

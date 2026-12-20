@@ -1,0 +1,607 @@
+<!doctype html>
+<html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java code → memory, step by step</title>
+<style>
+:root{
+--bg:#191919;--s1:#202020;--s2:#262626;--s3:#2e2e2c;--t1:#ededed;--t2:#b4b2a9;--tm:#888780;--b:#333331;--bs:#4a4a47;
+--hl:#0c2c4c;--hlb:#85b7eb;--chg:#3d2a0a;--chgb:#ef9f27;--acc:#85b7eb;--accbg:#0c447c;--good:#97c459;--bad:#f0997b;--badbg:#4a1b0c;
+--term:#0e0e0e;--termt:#c0dd97;--btn:#ededed;--btnt:#191919;
+--a1:#0c447c;--a1t:#b5d4f4;--a1l:#85b7eb;--a2:#3c3489;--a2t:#cecbf6;--a2l:#afa9ec;--a3:#085041;--a3t:#9fe1cb;--a3l:#5dcaa5;
+--a4:#712b13;--a4t:#f5c4b3;--a4l:#f0997b;--a5:#72243e;--a5t:#f4c0d1;--a5l:#ed93b1;--a6:#633806;--a6t:#fac775;--a6l:#ef9f27;
+--a0:#27500a;--a0t:#c0dd97;--a0l:#97c459}
+:root[data-theme=light]{
+--bg:#ffffff;--s1:#f7f6f3;--s2:#ffffff;--s3:#f1efe8;--t1:#2c2c2a;--t2:#5f5e5a;--tm:#888780;--b:#e3e1da;--bs:#c9c7bf;
+--hl:#e6f1fb;--hlb:#378add;--chg:#fff4dc;--chgb:#ba7517;--acc:#185fa5;--accbg:#e6f1fb;--good:#3b6d11;--bad:#993c1d;--badbg:#faece7;
+--term:#1f1f1e;--termt:#c0dd97;--btn:#2c2c2a;--btnt:#ffffff;
+--a1:#e6f1fb;--a1t:#0c447c;--a1l:#378add;--a2:#eeedfe;--a2t:#3c3489;--a2l:#7f77dd;--a3:#e1f5ee;--a3t:#085041;--a3l:#1d9e75;
+--a4:#faece7;--a4t:#712b13;--a4l:#d85a30;--a5:#fbeaf0;--a5t:#72243e;--a5l:#d4537e;--a6:#faeeda;--a6t:#633806;--a6l:#ba7517;
+--a0:#eaf3de;--a0t:#27500a;--a0l:#639922}
+*{box-sizing:border-box}
+body{margin:0;padding:18px 20px 22px;background:var(--bg);color:var(--t1);font:14px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+button{font:inherit}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* picker */
+.picker{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;margin:0 0 16px}
+.lvl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tm);white-space:nowrap}
+.lvl i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pick{font-size:12.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+.pick:hover{border-color:var(--t2)}
+.pick.cur{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+/* header */
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin:0 0 4px}
+.title{font-size:18px;font-weight:600;margin:0}
+.lvlpill{font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px}
+.tag{font-size:11.5px;color:var(--t2);background:var(--s3);padding:2px 8px;border-radius:6px}
+.desc{color:var(--t2);margin:0 0 14px;font-size:13.5px}
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(320px,6fr) minmax(0,9fr);gap:18px;align-items:start}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}}
+.card{border:1px solid var(--b);border-radius:12px;background:var(--s1);overflow:hidden}
+.code{font-size:12.5px;line-height:1.8;padding:8px 0;overflow-x:auto}
+.ln{padding:0 14px 0 6px;white-space:pre;color:var(--t2);border-left:3px solid transparent;position:relative}
+.ln.on{background:var(--hl);color:var(--t1);border-left-color:var(--hlb)}
+.ln .no{display:inline-block;width:24px;color:var(--tm);text-align:right;margin-right:12px;user-select:none}
+.ln.on .no{color:var(--hlb);font-weight:600}
+.term{background:var(--term);color:var(--termt);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:12.5px;min-height:62px}
+.term .pr{color:#888780}
+.term pre{margin:4px 0 0;font:inherit;white-space:pre-wrap}
+.term .new{background:rgba(151,196,89,.18);border-radius:3px}
+/* step card */
+.step{background:var(--s3);border-radius:12px;padding:14px 16px;margin:0 0 12px;border-left:4px solid var(--hlb)}
+.stepno{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tm);margin:0 0 4px}
+.stepq{font-size:15.5px;font-weight:600;margin:0 0 6px}
+.stepn{margin:0;color:var(--t1);line-height:1.6}
+.ctrl{display:flex;align-items:center;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.btn{font-size:13px;padding:7px 16px;border-radius:8px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+.btn.pri{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.btn:disabled{opacity:.35;cursor:default}
+.bar{display:flex;gap:3px;flex:1;min-width:140px}
+.seg{flex:1;height:7px;border-radius:4px;background:var(--b);cursor:pointer}
+.seg.done{background:var(--bs)}.seg.on{background:var(--hlb)}
+.cnt{font-size:12.5px;color:var(--t2);white-space:nowrap}
+/* memory */
+.memwrap{position:relative}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;position:relative;z-index:1}
+@media (max-width:720px){.mem{grid-template-columns:1fr;gap:14px}}
+.col{border:1px dashed var(--bs);border-radius:12px;padding:10px;min-height:190px;background:color-mix(in srgb,var(--s1) 60%,transparent)}
+.ch{font-size:13px;font-weight:600;margin:0;display:flex;align-items:center;gap:6px}
+.ch .ic{font-size:14px}
+.cs{font-size:11.5px;color:var(--tm);margin:0 0 9px}
+.sub{font-size:12px;font-weight:600;margin:14px 0 6px;color:var(--t2);border-top:1px dashed var(--bs);padding-top:10px}
+.box{border:1px solid var(--bs);border-radius:10px;margin:0 0 9px;background:var(--s2);overflow:hidden;transition:opacity .2s}
+.box.fresh{border-color:var(--chgb);box-shadow:0 0 0 2px color-mix(in srgb,var(--chgb) 30%,transparent)}
+.box.top{border-color:var(--hlb)}
+.box.dead{opacity:.55;border-style:dashed}
+.bt{font-size:12.5px;font-weight:600;padding:5px 8px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--s3)}
+.bt .l{display:flex;align-items:center;gap:6px;min-width:0}
+.badge{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:5px;white-space:nowrap}
+.b-new{background:var(--chg);color:var(--chgb)}
+.b-top{background:var(--accbg);color:var(--acc)}
+.b-gc{background:var(--badbg);color:var(--bad)}
+.b-keep{background:var(--s3);color:var(--tm)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 8px;font-size:12.5px;border-left:3px solid transparent}
+.row+.row{border-top:1px solid var(--b)}
+.row.chg{background:var(--chg);border-left-color:var(--chgb);animation:flash .9s ease-out}
+@keyframes flash{0%{background:color-mix(in srgb,var(--chgb) 45%,transparent)}100%{background:var(--chg)}}
+.k{color:var(--t2);white-space:nowrap}
+.v{font-size:12px;text-align:right;overflow-wrap:anywhere}
+.nul{color:var(--tm);font-style:italic}
+.ref,.idc{font-size:11.5px;padding:1px 7px;border-radius:6px;white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
+.empty{font-size:12px;color:var(--tm);margin:2px 0 0;font-style:italic}
+.pool{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--bs);border-radius:8px;padding:4px 8px;margin:0 0 6px;background:var(--s2);font-size:12.5px;flex-wrap:wrap;row-gap:3px}
+.pool.fresh{border-color:var(--chgb)}
+svg.arrows{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible}
+/* legend */
+.legend{font-size:12px;color:var(--t2);margin:16px 0 0;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--b);padding-top:12px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.tog{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.kbd{font-size:11px;border:1px solid var(--bs);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--t2)}
+
+/* ---- tracker look ---- */
+:root{--bg:#1b1c1f;--s1:#151618;--s2:#1b1c1f;--s3:#212226;--t1:#ececee;--t2:#b5b6bc;--tm:#8b8c94;--b:#2a2b30;--bs:#3a3b41;
+  --btn:#ececee;--btnt:#0f1011;--hl:rgba(91,155,234,.13);--hlb:#5b9bea;--acc:#8ab8f0;--accbg:rgba(91,155,234,.16);
+  --chg:rgba(240,180,55,.12);--chgb:#f0b437;--term:#121315;--termt:#d6e9c0;
+  --kw:#a98be8;--ty:#8ab8f0;--st:#58b56a;--nu:#f0b437;--co:#8b8c94;--fn:#f06a69;
+  --serif:'Fraunces','Iowan Old Style',Georgia,serif}
+:root[data-theme=light]{--bg:#ffffff;--s1:#fbfcf8;--s2:#ffffff;--s3:#f6f8f1;--t1:#161a16;--t2:#4b524b;--tm:#7c837a;--b:#e0e4d9;--bs:#c8cdc1;
+  --btn:#161a16;--btnt:#ffffff;--hl:rgba(42,120,214,.09);--hlb:#2a78d6;--acc:#1c5cab;--accbg:rgba(42,120,214,.1);
+  --chg:rgba(201,138,0,.1);--chgb:#c98a00;--term:#121315;--termt:#d6e9c0;
+  --kw:#7b4fc4;--ty:#1c5cab;--st:#2f7d3d;--nu:#a26a00;--co:#7c837a;--fn:#b8302f}
+html,body{overflow:hidden}
+body{font-family:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif!important;background:var(--bg)}
+.title{font-family:var(--serif);font-weight:500;font-size:22px}
+.stepq{font-family:var(--serif);font-weight:500;font-size:17px}
+.pick{transition:border-color .15s,background .15s}
+.pick.cur{box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.card{border-radius:10px}
+.code .ln{color:var(--t1)}
+.code .ln.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hlb) 30%,transparent)}
+.tk-k{color:var(--kw);font-weight:500}.tk-t{color:var(--ty)}.tk-s{color:var(--st)}.tk-n{color:var(--nu)}.tk-c{color:var(--co);font-style:italic}.tk-f{color:var(--fn)}
+.term{border:1px solid #26272b;border-radius:10px}
+.term .pr{color:#8b8c94}
+.step{border-radius:10px;background:color-mix(in srgb,var(--hlb) 6%,var(--s3))}
+.btn{border-radius:6px;transition:background .15s,border-color .15s}
+.btn:not(.pri):not(:disabled):hover{border-color:var(--t2)}
+.seg{height:6px}
+.col{border-radius:10px;border-style:solid;border-color:var(--b);background:var(--s1)}
+.box{border-radius:8px;border-color:var(--b)}
+.bt{background:var(--s3)}
+.legend{border-top-color:var(--b)}
+.picker{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0 0 14px;border:1px solid var(--b);border-radius:10px;background:var(--s1);overflow:hidden}
+.picker>.lv{display:flex;align-items:center;min-width:0;height:50px}
+.picker>.lv+.lv{border-top:1px solid var(--b)}
+.picker .lvl{flex:none;width:104px;padding:0 0 0 16px;font-size:10.5px;letter-spacing:.08em}
+.picker .lvl i{width:7px;height:7px;margin-right:7px}
+.picker .chips{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;padding:0 32px 0 0;margin-right:6px;position:relative;
+  scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.picker .chips::-webkit-scrollbar{display:none;width:0;height:0}
+.picker .pick{flex:none;font-size:12px;padding:4px 11px;white-space:nowrap}
+.ln,.ln.on{border-left:0!important;padding-left:9px}
+.row,.row.chg{border-left:0!important}
+.step{border-left:0!important;border:1px solid var(--b)}
+</style></head><body>
+<div class="picker" id="picker"></div>
+<div class="head"><h1 class="title" id="title"></h1><span class="lvlpill" id="lvlpill"></span><span id="tags" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>
+<p class="desc" id="desc"></p>
+<div class="layout">
+  <div>
+    <div class="card code mono" id="code"></div>
+    <div class="term mono" id="term"></div>
+  </div>
+  <div>
+    <div class="step"><p class="stepno" id="stepno"></p><p class="stepq" id="stepq"></p><p class="stepn" id="stepn"></p></div>
+    <div class="ctrl">
+      <button class="btn" id="prev">← Prev</button>
+      <button class="btn pri" id="next">Next →</button>
+      <div class="bar" id="bar"></div>
+      <span class="cnt" id="cnt"></span>
+      <button class="btn" id="restart" title="Back to step 1">↺</button>
+    </div>
+    <div class="memwrap" id="memwrap">
+      <div class="mem">
+        <div class="col"><p class="ch"><span class="ic">▤</span>Stack</p><p class="cs">one frame per method call · newest on top</p><div id="stack"></div></div>
+        <div class="col"><p class="ch"><span class="ic">◉</span>Heap</p><p class="cs">every object made with new</p><div id="heap"></div><p class="sub">String pool <span style="font-weight:400;color:var(--tm)">(inside the heap)</span></p><div id="pool"></div></div>
+        <div class="col"><p class="ch"><span class="ic">◆</span>Metaspace</p><p class="cs">loaded classes · static fields · method code</p><div id="meta"></div></div>
+      </div>
+      <svg class="arrows" id="arrows"></svg>
+    </div>
+  </div>
+</div>
+<div class="legend">
+  <span><span class="sw" style="background:var(--hl);border-left:3px solid var(--hlb)"></span>line running now</span>
+  <span><span class="sw" style="background:var(--chg);border-left:3px solid var(--chgb)"></span>created / changed this step</span>
+  <span><span class="ref" style="background:var(--a1);color:var(--a1t)">→ obj #1</span> arrow (reference), same colour as its object</span>
+  <span><span class="ref" style="background:var(--a0);color:var(--a0t)">→ str #1</span> arrow into the String pool</span>
+  <span><span class="badge b-gc">eligible for GC</span> no arrow from the stack or a static reaches it</span>
+  <label class="tog"><input type="checkbox" id="showArrows" checked> draw arrows</label>
+  <span><span class="kbd">←</span> <span class="kbd">→</span> step</span>
+</div>
+<script>
+const MAINARGS=[`args`,`[ ]`];
+const P=[
+/* ================= WARM-UP ================= */
+{name:`Calc`,lvl:0,main:`Calc`,tags:[`primitives`,`static method`,`stack frames`],
+desc:`Only primitives and a static method, so the heap stays empty the whole time.`,
+code:[`class Calc {`,`    static int square(int x) { int y = x * x; return y; }`,`    public static void main(String[] args) {`,`        int a = 4;`,`        int b = square(a);`,`        System.out.println(b);`,`    }`,`}`],
+s:[
+{l:0,q:`java Calc → the class loads`,n:`The class loader puts Calc into Metaspace: its method bytecode, stored once. There are no static fields.`,o:[[`cls`,`Calc`,[[`methods`,`square(), main()`]]]]},
+{l:2,q:`main() starts`,n:`A stack frame is pushed for main(), holding its parameter args.`,o:[[`push`,`main()`,[MAINARGS]]]},
+{l:3,q:`int a = 4 → where does 4 live?`,n:`a is a primitive, so the value 4 sits right inside main's frame. Nothing goes to the heap.`,o:[[`var`,`a`,`4`]]},
+{l:1,q:`square(a) is called`,n:`A new frame for square(). x is a COPY of a, and y = 16 is computed inside this frame.`,o:[[`push`,`square()`,[[`x`,`4`],[`y`,`16`]]]]},
+{l:4,q:`square returns → what happens to x and y?`,n:`square's frame is popped, so x and y are gone. The returned 16 is copied into b.`,o:[[`pop`],[`var`,`b`,`16`]]},
+{l:5,q:`System.out.println(b)`,n:`The System class gets loaded too. println goes native → the OS writes 16 to the terminal.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`16\n`]]},
+{l:6,q:`main() ends`,n:`main's frame is popped. The heap was never used: primitives and frames were enough.`,o:[[`pop`]]}]},
+
+{name:`Bank`,lvl:0,main:`Bank`,tags:[`constructor`,`instance method`,`static counter`],
+desc:`One object, a constructor, an instance method and a static counter.`,
+code:[`class Bank {`,`    static int accounts = 0;`,`    String owner;`,`    int balance;`,`    Bank(String o, int b) { owner = o; balance = b; accounts++; }`,`    int deposit(int amt) { balance = balance + amt; return balance; }`,`    public static void main(String[] args) {`,`        Bank a = new Bank("Boss", 100);`,`        int r = a.deposit(50);`,`        System.out.println(r);`,`    }`,`}`],
+s:[
+{l:-1,q:`javac Bank.java`,n:`Compiles to Bank.class, a file on disk. Nothing is in memory yet.`,o:[]},
+{l:0,q:`java Bank → the class loads`,n:`Bank goes into Metaspace. Static fields are set up once (accounts = 0). Method code is stored here, one copy for all objects.`,o:[[`cls`,`Bank`,[[`accounts`,`0`],[`methods`,`Bank(), deposit(), main()`]]]]},
+{l:6,q:`main() starts`,n:`A frame for main() is pushed.`,o:[[`push`,`main()`,[MAINARGS]]]},
+{l:7,q:`new Bank("Boss", 100), part 1`,n:`"Boss" is a literal, so it's stored once in the String pool. new reserves obj #1 on the heap with default values (null, 0).`,o:[[`pool`,`str #1`,`"Boss"`],[`new`,`obj #1`,`Bank`,[[`owner`,`null`],[`balance`,`0`]]]]},
+{l:4,q:`The constructor runs`,n:`It gets its own frame with this → obj #1, fills in the fields and bumps the static counter on the class.`,o:[[`push`,`Bank()`,[[`this`,`@obj #1`],[`o`,`@str #1`],[`b`,`100`]]],[`set`,`obj #1`,`owner`,`@str #1`],[`set`,`obj #1`,`balance`,`100`],[`cset`,`Bank`,`accounts`,`1`]]},
+{l:7,q:`Bank a = …  (constructor returns)`,n:`The constructor's frame is gone. a holds an ARROW to obj #1, not the object itself.`,o:[[`pop`],[`var`,`a`,`@obj #1`]]},
+{l:5,q:`a.deposit(50)`,n:`A new frame with this → obj #1 and amt = 50. It changes balance inside the object on the heap.`,o:[[`push`,`deposit()`,[[`this`,`@obj #1`],[`amt`,`50`]]],[`set`,`obj #1`,`balance`,`150`]]},
+{l:8,q:`int r = …  (deposit returns)`,n:`deposit's frame is gone. r = 150 is a primitive, so the value itself sits in main's frame.`,o:[[`pop`],[`var`,`r`,`150`]]},
+{l:9,q:`System.out.println(r)`,n:`System loads, and println goes native → OS → terminal.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`150\n`]]},
+{l:10,q:`main() ends`,n:`main's frame is popped, so nothing reaches obj #1 any more → eligible for GC. The JVM exits and the OS takes all memory back anyway.`,o:[[`pop`]]}]},
+
+{name:`Dog`,lvl:0,main:`Dog`,tags:[`aliasing`,`static`,`String pool`],
+desc:`Two objects, a shared static counter, a reused literal, and two variables pointing at the same object.`,
+code:[`class Dog {`,`    static int count = 0;`,`    String name;`,`    Dog(String n) { name = n; count++; }`,`    public static void main(String[] args) {`,`        Dog d1 = new Dog("Rex");`,`        Dog d2 = new Dog("Rex");`,`        Dog d3 = d1;`,`        d3.name = "Max";`,`        System.out.println(d1.name + " " + d2.name + " " + count);`,`    }`,`}`],
+s:[
+{l:0,q:`The class loads`,n:`Dog goes into Metaspace with static count = 0: one shared copy.`,o:[[`cls`,`Dog`,[[`count`,`0`],[`methods`,`Dog(), main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:5,q:`Dog d1 = new Dog("Rex")`,n:`"Rex" goes to the pool. obj #1 is created with name → "Rex", and the constructor ran count++ → 1.`,o:[[`pool`,`str #1`,`"Rex"`],[`new`,`obj #1`,`Dog`,[[`name`,`@str #1`]]],[`cset`,`Dog`,`count`,`1`],[`var`,`d1`,`@obj #1`]]},
+{l:6,q:`Dog d2 = new Dog("Rex")`,n:`The literal is REUSED from the pool, but new always makes a NEW object: obj #2. count → 2.`,o:[[`new`,`obj #2`,`Dog`,[[`name`,`@str #1`]]],[`cset`,`Dog`,`count`,`2`],[`var`,`d2`,`@obj #2`]]},
+{l:7,q:`Dog d3 = d1 → a third dog?`,n:`No. Only the arrow is copied, so d3 and d1 point to the SAME object (aliasing).`,o:[[`var`,`d3`,`@obj #1`]]},
+{l:8,q:`d3.name = "Max" → who sees it?`,n:`Dot on the left → the object itself changes. d1 sees "Max" too (same object). obj #2 is untouched.`,o:[[`pool`,`str #2`,`"Max"`],[`set`,`obj #1`,`name`,`@str #2`]]},
+{l:9,q:`System.out.println(…)`,n:`d1.name is Max (changed through d3), d2.name is Rex, and count is 2. "Rex" is still used by obj #2.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`Max Rex 2\n`]]}]},
+
+{name:`Array param`,lvl:0,main:`Arr`,tags:[`pass-by-value`,`arrays`,`garbage`],
+desc:`An array passed to a method: changing it through the arrow vs reassigning the copy.`,
+code:[`class Arr {`,`    static void change(int[] arr, int n) {`,`        arr[0] = 99;`,`        n = 99;`,`        arr = new int[]{7};`,`    }`,`    public static void main(String[] args) {`,`        int[] nums = {1, 2, 3};`,`        int k = 5;`,`        change(nums, k);`,`        System.out.println(nums[0] + " " + k);`,`    }`,`}`],
+s:[
+{l:7,q:`int[] nums = {1, 2, 3}`,n:`An array is an object → heap. nums holds an arrow to it.`,o:[[`cls`,`Arr`,[[`methods`,`change(), main()`]]],[`push`,`main()`,[MAINARGS]],[`new`,`arr #1`,`int[3]`,[[`[0]`,`1`],[`[1]`,`2`],[`[2]`,`3`]]],[`var`,`nums`,`@arr #1`]]},
+{l:8,q:`int k = 5`,n:`A primitive, so the value sits in the frame.`,o:[[`var`,`k`,`5`]]},
+{l:9,q:`change(nums, k) is called`,n:`New frame: arr = a COPY of the arrow (same array), n = a COPY of the value 5.`,o:[[`push`,`change()`,[[`arr`,`@arr #1`],[`n`,`5`]]]]},
+{l:2,q:`arr[0] = 99`,n:`Goes THROUGH the arrow, so the shared array changes. main's nums will see it.`,o:[[`set`,`arr #1`,`[0]`,`99`]]},
+{l:3,q:`n = 99 → does k change?`,n:`No. n is only a copy inside change's frame.`,o:[[`var`,`n`,`99`]]},
+{l:4,q:`arr = new int[]{7}`,n:`A new array is created, and only the LOCAL arr moves to it. nums still points to the old one.`,o:[[`new`,`arr #2`,`int[1]`,[[`[0]`,`7`]]],[`var`,`arr`,`@arr #2`]]},
+{l:10,q:`change returns → println`,n:`change's frame is gone, so nothing reaches arr #2 → eligible for GC. nums[0] = 99 and k = 5.`,o:[[`pop`],[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`99 5\n`]]}]},
+
+{name:`Loop sum`,lvl:0,main:`Loop`,tags:[`for loop`,`arrays`,`scope`],
+desc:`A for loop over an array: watch i and sum change in place while the array is only read.`,
+code:[`class Loop {`,`    public static void main(String[] args) {`,`        int[] nums = {4, 7, 1};`,`        int sum = 0;`,`        for (int i = 0; i < nums.length; i++) {`,`            sum += nums[i];`,`        }`,`        System.out.println(sum);`,`    }`,`}`],
+s:[
+{l:1,q:`main() starts`,n:`Loop loads into Metaspace and main gets a frame.`,o:[[`cls`,`Loop`,[[`methods`,`main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:2,q:`int[] nums = {4, 7, 1}`,n:`The array object goes on the heap. Its length (3) is fixed forever and stored in the object.`,o:[[`new`,`arr #1`,`int[3]`,[[`[0]`,`4`],[`[1]`,`7`],[`[2]`,`1`],[`length`,`3`]]],[`var`,`nums`,`@arr #1`]]},
+{l:3,q:`int sum = 0`,n:`Primitive → in the frame.`,o:[[`var`,`sum`,`0`]]},
+{l:4,q:`for: int i = 0 · check 0 < 3`,n:`i is a local in main's frame, but it only exists while the loop runs. 0 < 3 → enter the body.`,o:[[`var`,`i`,`0`]]},
+{l:5,q:`sum += nums[0]`,n:`Follow nums → arr #1 → read [0] = 4. sum = 0 + 4 = 4. The array itself is only read, never changed.`,o:[[`var`,`sum`,`4`]]},
+{l:4,q:`i++ → 1 · check 1 < 3`,n:`The same slot i is overwritten. No new variable per iteration.`,o:[[`var`,`i`,`1`]]},
+{l:5,q:`sum += nums[1]`,n:`4 + 7 = 11.`,o:[[`var`,`sum`,`11`]]},
+{l:4,q:`i++ → 2 · check 2 < 3`,n:`Still true.`,o:[[`var`,`i`,`2`]]},
+{l:5,q:`sum += nums[2]`,n:`11 + 1 = 12.`,o:[[`var`,`sum`,`12`]]},
+{l:4,q:`i++ → 3 · check 3 < 3`,n:`False → leave the loop. i stops existing here (it was declared in the for).`,o:[[`var`,`i`,`3`]]},
+{l:7,q:`System.out.println(sum)`,n:`i is out of scope (gone from the frame). sum = 12 is printed.`,o:[[`unvar`,`i`],[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`12\n`]]}]},
+
+/* ================= CORE ================= */
+{name:`Linked nodes`,lvl:1,main:`Node`,tags:[`references`,`rewiring`,`fingers`],
+desc:`Linked-list nodes: moving a finger (cur = …) vs rewiring an arrow (x.next = …).`,
+code:[`class Node {`,`    int val; Node next;`,`    Node(int v) { val = v; }`,`    public static void main(String[] args) {`,`        Node head = new Node(1);`,`        head.next = new Node(2);`,`        Node cur = head;`,`        cur = cur.next;`,`        cur.next = new Node(3);`,`        head.next = head.next.next;`,`        System.out.println(head.val + " " + head.next.val);`,`    }`,`}`],
+s:[
+{l:4,q:`Node head = new Node(1)`,n:`obj #1 with val = 1 and next = null (the default). head points to it.`,o:[[`cls`,`Node`,[[`methods`,`Node(), main()`]]],[`push`,`main()`,[MAINARGS]],[`new`,`obj #1`,`Node`,[[`val`,`1`],[`next`,`null`]]],[`var`,`head`,`@obj #1`]]},
+{l:5,q:`head.next = new Node(2)`,n:`Dot on the left → obj #1's next field now points to the new obj #2.`,o:[[`new`,`obj #2`,`Node`,[[`val`,`2`],[`next`,`null`]]],[`set`,`obj #1`,`next`,`@obj #2`]]},
+{l:6,q:`Node cur = head`,n:`No new node: only the arrow is copied. cur points to obj #1, like head.`,o:[[`var`,`cur`,`@obj #1`]]},
+{l:7,q:`cur = cur.next → does the list change?`,n:`No dot on the left → only the finger moves. cur → obj #2. The list is unchanged.`,o:[[`var`,`cur`,`@obj #2`]]},
+{l:8,q:`cur.next = new Node(3)`,n:`cur is at obj #2, so obj #2's next → new obj #3. The list is 1 → 2 → 3.`,o:[[`new`,`obj #3`,`Node`,[[`val`,`3`],[`next`,`null`]]],[`set`,`obj #2`,`next`,`@obj #3`]]},
+{l:9,q:`head.next = head.next.next`,n:`obj #1 skips straight to obj #3, so the list is 1 → 3. obj #2 is off the list, but cur still points to it, so it is NOT garbage yet.`,o:[[`set`,`obj #1`,`next`,`@obj #3`]]},
+{l:10,q:`System.out.println(…)`,n:`head.val = 1 and head.next.val = 3.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`1 3\n`]]}]},
+
+{name:`Strings & GC`,lvl:1,main:`StrGC`,tags:[`String pool`,`new String`,`GC eligibility`],
+desc:`Literals vs new String, ==, and exactly when an object becomes eligible for garbage collection.`,
+code:[`class StrGC {`,`    public static void main(String[] args) {`,`        String a = "neel";`,`        String b = new String("neel");`,`        String c = b;`,`        b = null;`,`        c = new String("bavarva");`,`        a = c;`,`        System.out.println(a + " " + c + " " + (a == c));`,`    }`,`}`],
+s:[
+{l:1,q:`main() starts`,n:`StrGC loads and main gets a frame.`,o:[[`cls`,`StrGC`,[[`methods`,`main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:2,q:`String a = "neel"`,n:`A literal → stored once in the String pool. a points INTO the pool. No new on this line.`,o:[[`pool`,`str #1`,`"neel"`],[`var`,`a`,`@str #1`]]},
+{l:3,q:`String b = new String("neel")`,n:`The literal already exists in the pool. new ALWAYS makes a separate heap copy: obj #1.`,o:[[`new`,`obj #1`,`String`,[[`value`,`"neel"`]]],[`var`,`b`,`@obj #1`]]},
+{l:4,q:`String c = b`,n:`Arrow copied: b and c → the same heap copy.`,o:[[`var`,`c`,`@obj #1`]]},
+{l:5,q:`b = null → is obj #1 garbage now?`,n:`No. b no longer points to it, but c still does. One arrow from a root is enough to stay alive.`,o:[[`var`,`b`,`null`]]},
+{l:6,q:`c = new String("bavarva")`,n:`"bavarva" goes to the pool, and a new heap copy obj #2 is made. c moves to it, so now NOTHING reaches obj #1 → eligible for GC.`,o:[[`pool`,`str #2`,`"bavarva"`],[`new`,`obj #2`,`String`,[[`value`,`"bavarva"`]]],[`var`,`c`,`@obj #2`]]},
+{l:7,q:`a = c → is "neel" in the pool collected?`,n:`No. Pool literals belong to the loaded class, so they stay even with zero variables pointing at them.`,o:[[`var`,`a`,`@obj #2`]]},
+{l:8,q:`println(a + " " + c + " " + (a == c))`,n:`a and c point to the SAME object, so == (which compares arrows) is true.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`bavarva bavarva true\n`]]}]},
+
+{name:`Swap trap`,lvl:1,main:`Swap`,tags:[`pass-by-value`,`2 classes`,`dot vs no dot`],
+desc:`Two ways to "swap" two objects: one moves only the method's copies, the other changes the objects.`,
+code:[`class Point {`,`    int x;`,`    Point(int x) { this.x = x; }`,`}`,`class Swap {`,`    static void swapRefs(Point p, Point q) { Point t = p; p = q; q = t; }`,`    static void swapVals(Point p, Point q) { int t = p.x; p.x = q.x; q.x = t; }`,`    public static void main(String[] args) {`,`        Point a = new Point(1);`,`        Point b = new Point(2);`,`        swapRefs(a, b);`,`        System.out.println(a.x + " " + b.x);`,`        swapVals(a, b);`,`        System.out.println(a.x + " " + b.x);`,`    }`,`}`],
+s:[
+{l:7,q:`java Swap → main() starts`,n:`Only Swap is loaded so far. Point loads the first time it's used.`,o:[[`cls`,`Swap`,[[`methods`,`swapRefs(), swapVals(), main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:8,q:`Point a = new Point(1)`,n:`First use of Point → it loads into Metaspace. obj #1 is built with x = 1.`,o:[[`cls`,`Point`,[[`methods`,`Point()`]]],[`new`,`obj #1`,`Point`,[[`x`,`1`]]],[`var`,`a`,`@obj #1`]]},
+{l:9,q:`Point b = new Point(2)`,n:`obj #2 with x = 2.`,o:[[`new`,`obj #2`,`Point`,[[`x`,`2`]]],[`var`,`b`,`@obj #2`]]},
+{l:10,q:`swapRefs(a, b) is called`,n:`p and q are COPIES of the arrows in a and b.`,o:[[`push`,`swapRefs()`,[[`p`,`@obj #1`],[`q`,`@obj #2`]]]]},
+{l:5,q:`t = p; p = q; q = t`,n:`No dots → only the method's own copies cross over. The objects and main's a and b are untouched.`,o:[[`var`,`t`,`@obj #1`],[`var`,`p`,`@obj #2`],[`var`,`q`,`@obj #1`]]},
+{l:11,q:`swapRefs returns → println`,n:`Its frame is gone, along with the crossed copies. Prints 1 2: nothing was swapped.`,o:[[`pop`],[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`1 2\n`]]},
+{l:12,q:`swapVals(a, b) is called`,n:`Again, copies of the same two arrows.`,o:[[`push`,`swapVals()`,[[`p`,`@obj #1`],[`q`,`@obj #2`]]]]},
+{l:6,q:`t = p.x; p.x = q.x; q.x = t`,n:`DOTS → we go through the arrows and change the objects themselves.`,o:[[`var`,`t`,`1`],[`set`,`obj #1`,`x`,`2`],[`set`,`obj #2`,`x`,`1`]]},
+{l:13,q:`swapVals returns → println`,n:`main's a and b still point to the same objects, but their x values were swapped → 2 1.`,o:[[`pop`],[`out`,`2 1\n`]]}]},
+
+{name:`Recursion`,lvl:1,main:`Fact`,tags:[`recursion`,`stack grows`,`base case`],
+desc:`fact(3): every call gets its OWN frame with its own n. The stack grows, then unwinds.`,
+code:[`class Fact {`,`    static int fact(int n) {`,`        if (n == 1) return 1;`,`        return n * fact(n - 1);`,`    }`,`    public static void main(String[] args) {`,`        int r = fact(3);`,`        System.out.println(r);`,`    }`,`}`],
+s:[
+{l:5,q:`main() starts`,n:`Fact loads and main gets a frame.`,o:[[`cls`,`Fact`,[[`methods`,`fact(), main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:6,q:`fact(3) is called`,n:`New frame with n = 3. main is paused, waiting for an answer.`,o:[[`push`,`fact(3)`,[[`n`,`3`]]]]},
+{l:3,q:`3 ≠ 1 → call fact(2)`,n:`fact(3) can't finish yet, it needs fact(2). Another frame goes on top, with its OWN n = 2.`,o:[[`push`,`fact(2)`,[[`n`,`2`]]]]},
+{l:3,q:`2 ≠ 1 → call fact(1)`,n:`Three fact frames now, each with a different n. The code exists once in Metaspace; the frames are separate.`,o:[[`push`,`fact(1)`,[[`n`,`1`]]]]},
+{l:2,q:`n == 1 → base case`,n:`The deepest call answers first: it returns 1 without calling again.`,o:[[`var`,`returns`,`1`]]},
+{l:3,q:`back in fact(2): 2 × 1`,n:`fact(1)'s frame is popped. fact(2) resumes exactly where it paused and returns 2.`,o:[[`pop`],[`var`,`returns`,`2 × 1 = 2`]]},
+{l:3,q:`back in fact(3): 3 × 2`,n:`fact(2) is popped, and fact(3) returns 6.`,o:[[`pop`],[`var`,`returns`,`3 × 2 = 6`]]},
+{l:6,q:`int r = 6`,n:`fact(3) is popped and main gets 6. Without the base case, frames would pile up forever → StackOverflowError.`,o:[[`pop`],[`var`,`r`,`6`]]},
+{l:7,q:`System.out.println(r)`,n:`Only main's frame is left.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`6\n`]]}]},
+
+{name:`String vs Builder`,lvl:1,main:`Build`,tags:[`immutability`,`loops`,`garbage`],
+desc:`Building text in a loop: String makes a new object every round, StringBuilder edits one object in place.`,
+code:[`class Build {`,`    public static void main(String[] args) {`,`        String s = "";`,`        for (int i = 0; i < 3; i++) {`,`            s = s + i;`,`        }`,`        StringBuilder sb = new StringBuilder();`,`        for (int i = 0; i < 3; i++) {`,`            sb.append(i);`,`        }`,`        System.out.println(s + " " + sb);`,`    }`,`}`],
+s:[
+{l:2,q:`String s = ""`,n:`The empty literal lives in the pool.`,o:[[`cls`,`Build`,[[`methods`,`main()`]]],[`push`,`main()`,[MAINARGS]],[`pool`,`str #1`,`""`],[`var`,`s`,`@str #1`]]},
+{l:4,q:`i = 0: s = s + i`,n:`Strings are immutable, so + can't edit s. It builds a brand-new String "0" and moves s to it.`,o:[[`var`,`i`,`0`],[`new`,`obj #1`,`String`,[[`value`,`"0"`]]],[`var`,`s`,`@obj #1`]]},
+{l:4,q:`i = 1: s = s + i`,n:`Another new object, "01". The old "0" is now unreachable → garbage.`,o:[[`var`,`i`,`1`],[`new`,`obj #2`,`String`,[[`value`,`"01"`]]],[`var`,`s`,`@obj #2`]]},
+{l:4,q:`i = 2: s = s + i`,n:`"012" is new again. Each round copies ALL the characters so far → O(n²) work and n garbage objects.`,o:[[`var`,`i`,`2`],[`new`,`obj #3`,`String`,[[`value`,`"012"`]]],[`var`,`s`,`@obj #3`]]},
+{l:6,q:`new StringBuilder()`,n:`ONE object with an internal buffer (16 slots to start) and a count.`,o:[[`unvar`,`i`],[`new`,`obj #4`,`StringBuilder`,[[`buffer`,`[ _ _ _ … ] 16 slots`],[`count`,`0`]]],[`var`,`sb`,`@obj #4`]]},
+{l:8,q:`i = 0: sb.append(0)`,n:`Writes into the buffer IN PLACE. Same object, no garbage.`,o:[[`var`,`i`,`0`],[`set`,`obj #4`,`buffer`,`[ 0 _ _ … ]`],[`set`,`obj #4`,`count`,`1`]]},
+{l:8,q:`i = 1: sb.append(1)`,n:`Same object again.`,o:[[`var`,`i`,`1`],[`set`,`obj #4`,`buffer`,`[ 0 1 _ … ]`],[`set`,`obj #4`,`count`,`2`]]},
+{l:8,q:`i = 2: sb.append(2)`,n:`Still one object → O(n) total. It only grows (once) if the buffer fills up.`,o:[[`var`,`i`,`2`],[`set`,`obj #4`,`buffer`,`[ 0 1 2 … ]`],[`set`,`obj #4`,`count`,`3`]]},
+{l:10,q:`println(s + " " + sb)`,n:`Same text either way: "012". The difference was the 2 dead String objects along the way.`,o:[[`unvar`,`i`],[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`012 012\n`]]}]},
+
+{name:`Integer cache`,lvl:1,main:`Cache`,tags:[`autoboxing`,`== vs equals`,`cache`],
+desc:`Why Integer 127 == 127 is true but 128 == 128 is false.`,
+code:[`class Cache {`,`    public static void main(String[] args) {`,`        Integer a = 127, b = 127;`,`        Integer c = 128, d = 128;`,`        int e = 128;`,`        System.out.println((a == b) + " " + (c == d));`,`        System.out.println(c.equals(d) + " " + (c == e));`,`    }`,`}`],
+s:[
+{l:1,q:`Startup: the Integer cache`,n:`When Integer is loaded, it makes 256 ready objects for −128 … 127, kept alive by a static array. One is shown here.`,o:[[`cls`,`Cache`,[[`methods`,`main()`]]],[`cls`,`Integer`,[[`cache[255]`,`@cache 127`],[`range`,`-128 … 127`]]],[`new`,`cache 127`,`Integer (cached)`,[[`value`,`127`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:2,q:`Integer a = 127, b = 127`,n:`Autoboxing calls Integer.valueOf(127). It's in range → the SAME cached object comes back both times.`,o:[[`var`,`a`,`@cache 127`],[`var`,`b`,`@cache 127`]]},
+{l:3,q:`Integer c = 128, d = 128`,n:`128 is outside the cache → valueOf makes a NEW object on each call.`,o:[[`new`,`obj #1`,`Integer`,[[`value`,`128`]]],[`var`,`c`,`@obj #1`],[`new`,`obj #2`,`Integer`,[[`value`,`128`]]],[`var`,`d`,`@obj #2`]]},
+{l:4,q:`int e = 128`,n:`A primitive: just a value in the frame, no object.`,o:[[`var`,`e`,`128`]]},
+{l:5,q:`(a == b) + " " + (c == d)`,n:`== on objects compares ARROWS. a and b → same object: true. c and d → two objects: false.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`true false\n`]]},
+{l:6,q:`c.equals(d) + " " + (c == e)`,n:`equals compares the VALUES: true. c == e has a primitive on one side, so c is unboxed and the numbers are compared: true.`,o:[[`out`,`true true\n`]]}]},
+
+{name:`Static in constructor`,lvl:1,main:`Garage`,tags:[`static vs instance`,`shadowing`,`2 classes`],
+desc:`A constructor that writes a static field: every new object overwrites the one shared slot.`,
+code:[`class Car {`,`    static int wheels;`,`    String color;`,`    Car(String color, int wheels) {`,`        this.color = color;`,`        Car.wheels = wheels;`,`    }`,`}`,`class Garage {`,`    public static void main(String[] args) {`,`        Car c1 = new Car("red", 4);`,`        Car c2 = new Car("blue", 3);`,`        System.out.println(c1.color + " " + c1.wheels);`,`    }`,`}`],
+s:[
+{l:9,q:`java Garage → main() starts`,n:`Garage is loaded. Car isn't needed yet.`,o:[[`cls`,`Garage`,[[`methods`,`main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:10,q:`new Car(…) → Car loads first`,n:`Car goes into Metaspace and its static wheels exists right away = 0, before any car is built.`,o:[[`cls`,`Car`,[[`wheels`,`0`],[`methods`,`Car()`]]]]},
+{l:4,q:`this.color = color`,n:`The constructor frame has this → obj #1. this.color → the OBJECT's field. The parameter color is a different, local variable.`,o:[[`pool`,`str #1`,`"red"`],[`new`,`obj #1`,`Car`,[[`color`,`null`]]],[`push`,`Car()`,[[`this`,`@obj #1`],[`color`,`@str #1`],[`wheels`,`4`]]],[`set`,`obj #1`,`color`,`@str #1`]]},
+{l:5,q:`Car.wheels = wheels`,n:`Car.wheels → the CLASS's one shared slot gets 4. Note: there's no wheels inside the object at all.`,o:[[`cset`,`Car`,`wheels`,`4`]]},
+{l:10,q:`Car c1 = …`,n:`The constructor returns and c1 holds the arrow.`,o:[[`pop`],[`var`,`c1`,`@obj #1`]]},
+{l:11,q:`Car c2 = new Car("blue", 3)`,n:`The constructor runs again → this.color goes into the NEW object, but Car.wheels overwrites the SAME shared slot → 3.`,o:[[`pool`,`str #2`,`"blue"`],[`new`,`obj #2`,`Car`,[[`color`,`@str #2`]]],[`cset`,`Car`,`wheels`,`3`],[`var`,`c2`,`@obj #2`]]},
+{l:12,q:`println(c1.color + " " + c1.wheels)`,n:`c1.color is red (its own field). c1.wheels quietly reads Car.wheels, which is 3, not the 4 c1 was built with.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`red 3\n`]]}]},
+
+{name:`Static vs instance`,lvl:1,main:`Label`,tags:[`label vs object`,`static hiding`,`overriding`],
+desc:`Same method names, one static and one instance: static follows the variable's LABEL, instance follows the OBJECT. You only see the difference when the two disagree.`,
+code:[`class Animal {`,`    static String sound() { return "..."; }`,`    String kind() { return "animal"; }`,`}`,`class Dog extends Animal {`,`    static String sound() { return "woof"; }`,`    String kind() { return "dog"; }`,`}`,`class Label {`,`    public static void main(String[] args) {`,`        Animal b = new Animal();`,`        Dog a = new Dog();`,`        Animal c = new Dog();`,`        System.out.println(a.sound() + " " + b.sound());`,`        System.out.println(a.kind() + " " + b.kind());`,`        System.out.println(c.sound() + " " + c.kind());`,`    }`,`}`],
+s:[
+{l:9,q:`java Label → main() starts`,n:`Label loads and main gets a frame. Each variable below shows its LABEL (declared type) in brackets.`,o:[[`cls`,`Label`,[[`methods`,`main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:10,q:`Animal b = new Animal()`,n:`Animal loads. Label Animal, object Animal: they agree.`,o:[[`cls`,`Animal`,[[`static`,`sound() → "..."`],[`instance`,`kind() → "animal"`]]],[`new`,`obj #1`,`Animal`,[[`header`,`class = Animal`]]],[`var`,`b (Animal)`,`@obj #1`]]},
+{l:11,q:`Dog a = new Dog()`,n:`Dog loads. Label Dog, object Dog: they agree again.`,o:[[`cls`,`Dog`,[[`extends`,`Animal`],[`static`,`sound() → "woof" (hides)`],[`instance`,`kind() → "dog" (overrides)`]]],[`new`,`obj #2`,`Dog`,[[`header`,`class = Dog`]]],[`var`,`a (Dog)`,`@obj #2`]]},
+{l:12,q:`Animal c = new Dog() → the real test`,n:`Label Animal, but the object is a Dog. This is the only variable where label and object DISAGREE.`,o:[[`new`,`obj #3`,`Dog`,[[`header`,`class = Dog`]]],[`var`,`c (Animal)`,`@obj #3`]]},
+{l:13,q:`a.sound() + " " + b.sound()`,n:`sound() is STATIC → the compiler uses the label. a's label is Dog → "woof". b's label is Animal → "...". The objects aren't even looked at.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`woof ...\n`]]},
+{l:14,q:`a.kind() + " " + b.kind()`,n:`kind() is an INSTANCE method → at runtime the JVM follows the arrow to the object's header. obj #2 is a Dog → "dog", obj #1 is an Animal → "animal".`,o:[[`out`,`dog animal\n`]]},
+{l:15,q:`c.sound() → static, so: label`,n:`c's label is Animal → Animal.sound() runs. A static method gets NO this: obj #3 is never touched. Returns "...".`,o:[[`push`,`Animal.sound()`,[[`(no this)`,`static`],[`returns`,`"..."`]]]]},
+{l:15,q:`c.kind() → instance, so: object`,n:`Follow c → obj #3 → header says Dog → Dog.kind() runs with this → obj #3. Returns "dog".`,o:[[`pop`],[`push`,`Dog.kind()`,[[`this`,`@obj #3`],[`returns`,`"dog"`]]]]},
+{l:15,q:`println → ... dog`,n:`Same variable c, two different answers: static followed the label (Animal), instance followed the object (Dog). Calling a static through a variable is legal but misleading → write Animal.sound().`,o:[[`pop`],[`out`,`... dog\n`]]}]},
+
+/* ================= TOUGH ================= */
+{name:`Composition`,lvl:2,main:`School`,tags:[`3 classes`,`shared object`,`object graph`],
+desc:`Objects that hold arrows to other objects. Two students share one Address, so a change through one is seen by all.`,
+code:[`class Address {`,`    String city;`,`    Address(String c) { city = c; }`,`}`,`class Student {`,`    String name;`,`    Address addr;`,`    Student(String n, Address a) { name = n; addr = a; }`,`}`,`class School {`,`    public static void main(String[] args) {`,`        Address home = new Address("Surat");`,`        Student s1 = new Student("Asha", home);`,`        Student s2 = new Student("Ravi", home);`,`        s2.addr.city = "Pune";`,`        s1.addr = new Address("Delhi");`,`        System.out.println(s1.addr.city + " " + s2.addr.city + " " + home.city);`,`    }`,`}`],
+s:[
+{l:10,q:`java School → main() starts`,n:`Only School is loaded so far.`,o:[[`cls`,`School`,[[`methods`,`main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:11,q:`Address home = new Address("Surat")`,n:`Address loads on first use. obj #1 holds an arrow to the pooled "Surat".`,o:[[`cls`,`Address`,[[`methods`,`Address()`]]],[`pool`,`str #1`,`"Surat"`],[`new`,`obj #1`,`Address`,[[`city`,`@str #1`]]],[`var`,`home`,`@obj #1`]]},
+{l:12,q:`Student s1 = new Student("Asha", home)`,n:`Student loads. The student stores an ARROW to the address, not a copy of it.`,o:[[`cls`,`Student`,[[`methods`,`Student()`]]],[`pool`,`str #2`,`"Asha"`],[`new`,`obj #2`,`Student`,[[`name`,`@str #2`],[`addr`,`@obj #1`]]],[`var`,`s1`,`@obj #2`]]},
+{l:13,q:`Student s2 = new Student("Ravi", home)`,n:`A second student pointing at the SAME address. Three arrows now reach obj #1: home, s1.addr and s2.addr.`,o:[[`pool`,`str #3`,`"Ravi"`],[`new`,`obj #3`,`Student`,[[`name`,`@str #3`],[`addr`,`@obj #1`]]],[`var`,`s2`,`@obj #3`]]},
+{l:14,q:`s2.addr.city = "Pune"`,n:`Follow s2 → obj #3 → addr → obj #1, then change city. home and s1 see "Pune" too: it's one object.`,o:[[`pool`,`str #4`,`"Pune"`],[`set`,`obj #1`,`city`,`@str #4`]]},
+{l:15,q:`s1.addr = new Address("Delhi")`,n:`Only s1's addr field is rewired to a new obj #4. obj #1 is still reached by home and s2.`,o:[[`pool`,`str #5`,`"Delhi"`],[`new`,`obj #4`,`Address`,[[`city`,`@str #5`]]],[`set`,`obj #2`,`addr`,`@obj #4`]]},
+{l:16,q:`println(…)`,n:`s1 → Delhi. s2 and home → the same obj #1 → Pune.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`Delhi Pune Pune\n`]]}]},
+
+{name:`Inheritance & init order`,lvl:2,main:`Init`,tags:[`extends`,`static blocks`,`super()`],
+desc:`Which code runs when, for new Child() twice: class loading happens once, parent first; the object is built parent part first.`,
+code:[`class Parent {`,`    static { System.out.print("P"); }`,`    int a = 1;`,`    Parent() { System.out.print("p"); }`,`}`,`class Child extends Parent {`,`    static { System.out.print("C"); }`,`    int b = 2;`,`    Child() { super(); System.out.print("c"); }`,`}`,`class Init {`,`    public static void main(String[] args) {`,`        Child x = new Child();`,`        Child y = new Child();`,`        Parent z = y;`,`        System.out.println(" " + z.a);`,`    }`,`}`],
+s:[
+{l:11,q:`java Init → main() starts`,n:`Only Init is loaded.`,o:[[`cls`,`Init`,[[`methods`,`main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:1,q:`new Child() → Parent loads FIRST`,n:`Child extends Parent, so the parent class must be loaded first. Its static block runs once → prints P.`,o:[[`cls`,`Parent`,[[`static {}`,`ran → printed P`],[`methods`,`Parent()`]]],[`out`,`P`]]},
+{l:6,q:`then Child loads`,n:`Child's static block runs once → prints C. Both classes are now in Metaspace for good.`,o:[[`cls`,`Child`,[[`extends`,`Parent`],[`static {}`,`ran → printed C`],[`methods`,`Child()`]]],[`out`,`C`]]},
+{l:8,q:`Child() starts → first line super()`,n:`ONE object holds both the parent's field a and the child's field b, all defaults for now. Child() first calls up to Parent().`,o:[[`new`,`obj #1`,`Child`,[[`a (from Parent)`,`0`],[`b`,`0`]]],[`push`,`Child()`,[[`this`,`@obj #1`]]]]},
+{l:3,q:`Parent() builds the parent part`,n:`Field initializer a = 1 runs, then the body prints p. Same this → same object.`,o:[[`push`,`Parent()`,[[`this`,`@obj #1`]]],[`set`,`obj #1`,`a (from Parent)`,`1`],[`out`,`p`]]},
+{l:8,q:`back in Child()`,n:`Parent() returns. Child's field initializer b = 2 runs, then the body prints c.`,o:[[`pop`],[`set`,`obj #1`,`b`,`2`],[`out`,`c`]]},
+{l:12,q:`Child x = …`,n:`The constructors are done and x holds the arrow. Output so far: PCpc.`,o:[[`pop`],[`var`,`x`,`@obj #1`]]},
+{l:13,q:`Child y = new Child()`,n:`Classes are already loaded → NO P or C this time. Only the constructors run again: p then c.`,o:[[`new`,`obj #2`,`Child`,[[`a (from Parent)`,`1`],[`b`,`2`]]],[`out`,`pc`],[`var`,`y`,`@obj #2`]]},
+{l:14,q:`Parent z = y`,n:`A Parent-type variable pointing at the same Child object. The type of the variable limits what you can CALL; the object is unchanged.`,o:[[`var`,`z`,`@obj #2`]]},
+{l:15,q:`println(" " + z.a)`,n:`z.a reads the field from the object = 1. Final output: PCpcpc 1.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,` 1\n`]]}]},
+
+{name:`Polymorphism`,lvl:2,main:`Poly`,tags:[`overriding`,`dynamic dispatch`,`static hiding`],
+desc:`Animal a = new Dog(): an instance method follows the OBJECT, a static method follows the VARIABLE's type.`,
+code:[`class Animal {`,`    String sound() { return "..."; }`,`    static String kind() { return "animal"; }`,`}`,`class Dog extends Animal {`,`    String sound() { return "woof"; }`,`    static String kind() { return "dog"; }`,`}`,`class Poly {`,`    public static void main(String[] args) {`,`        Animal a = new Dog();`,`        Animal b = new Animal();`,`        System.out.println(a.sound() + " " + b.sound());`,`        System.out.println(a.kind() + " " + Dog.kind());`,`    }`,`}`],
+s:[
+{l:9,q:`java Poly → main() starts`,n:`Poly loads.`,o:[[`cls`,`Poly`,[[`methods`,`main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:10,q:`Animal a = new Dog()`,n:`Animal and Dog load. The variable's type is Animal, but the object is a Dog. Every object's header records its REAL class.`,o:[[`cls`,`Animal`,[[`methods`,`sound(), static kind()`]]],[`cls`,`Dog`,[[`extends`,`Animal`],[`methods`,`sound() overrides · kind() hides`]]],[`new`,`obj #1`,`Dog`,[[`header`,`class = Dog`]]],[`var`,`a`,`@obj #1`]]},
+{l:11,q:`Animal b = new Animal()`,n:`A real Animal object.`,o:[[`new`,`obj #2`,`Animal`,[[`header`,`class = Animal`]]],[`var`,`b`,`@obj #2`]]},
+{l:5,q:`a.sound() → which one runs?`,n:`Instance method → at RUN time the JVM follows a → obj #1 → header says Dog → runs Dog.sound() → "woof". This is dynamic dispatch.`,o:[[`push`,`Dog.sound()`,[[`this`,`@obj #1`],[`returns`,`"woof"`]]]]},
+{l:1,q:`b.sound()`,n:`b's object really is an Animal → Animal.sound() → "...".`,o:[[`pop`],[`push`,`Animal.sound()`,[[`this`,`@obj #2`],[`returns`,`"..."`]]]]},
+{l:12,q:`println → woof ...`,n:`Same variable type (Animal) for both, but different objects → different methods.`,o:[[`pop`],[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`woof ...\n`]]},
+{l:13,q:`a.kind() + " " + Dog.kind()`,n:`kind() is STATIC → no object is looked at. The compiler picks it from the VARIABLE type (Animal) → "animal". Static methods are hidden, not overridden.`,o:[[`out`,`animal dog\n`]]}]},
+
+{name:`ArrayList loop`,lvl:2,main:`Cart`,tags:[`ArrayList internals`,`loops`,`2 classes`],
+desc:`What an ArrayList really is: an object wrapping an array of arrows, filled inside a loop.`,
+code:[`import java.util.*;`,`class Item {`,`    String name; int price;`,`    Item(String n, int p) { name = n; price = p; }`,`}`,`class Cart {`,`    public static void main(String[] args) {`,`        List<Item> list = new ArrayList<>();`,`        String[] names = {"pen", "book"};`,`        for (int i = 0; i < names.length; i++) {`,`            list.add(new Item(names[i], (i + 1) * 10));`,`        }`,`        int total = 0;`,`        for (Item it : list) total += it.price;`,`        System.out.println(list.size() + " items, total " + total);`,`    }`,`}`],
+s:[
+{l:6,q:`java Cart → main() starts`,n:`Cart loads.`,o:[[`cls`,`Cart`,[[`methods`,`main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:7,q:`new ArrayList<>()`,n:`The list is an object with 2 important fields: elementData (the real array) and size. It starts with a shared EMPTY array, so there's no capacity yet.`,o:[[`cls`,`ArrayList`,[[`methods`,`add(), get(), size() …`]]],[`new`,`obj #1`,`ArrayList`,[[`elementData`,`{ } (shared empty)`],[`size`,`0`]]],[`var`,`list`,`@obj #1`]]},
+{l:8,q:`String[] names = {"pen", "book"}`,n:`An array of ARROWS into the String pool.`,o:[[`pool`,`str #1`,`"pen"`],[`pool`,`str #2`,`"book"`],[`new`,`arr #1`,`String[2]`,[[`[0]`,`@str #1`],[`[1]`,`@str #2`]]],[`var`,`names`,`@arr #1`]]},
+{l:9,q:`i = 0 · 0 < 2`,n:`Enter the loop.`,o:[[`var`,`i`,`0`]]},
+{l:10,q:`list.add(new Item("pen", 10))`,n:`Item loads, and obj #2 is built. First add → the list creates its real array (capacity 10), and slot [0] gets an ARROW to the item. size → 1.`,o:[[`cls`,`Item`,[[`methods`,`Item()`]]],[`new`,`obj #2`,`Item`,[[`name`,`@str #1`],[`price`,`10`]]],[`new`,`arr #2`,`Object[10]`,[[`[0]`,`@obj #2`],[`[1 … 9]`,`null`]]],[`set`,`obj #1`,`elementData`,`@arr #2`],[`set`,`obj #1`,`size`,`1`]]},
+{l:9,q:`i++ → 1 · 1 < 2`,n:`Next round.`,o:[[`var`,`i`,`1`]]},
+{l:10,q:`list.add(new Item("book", 20))`,n:`There's room, so no new array: slot [1] gets the arrow and size → 2. When all 10 slots fill, add() copies everything into a 1.5× bigger array.`,o:[[`new`,`obj #3`,`Item`,[[`name`,`@str #2`],[`price`,`20`]]],[`delrow`,`arr #2`,`[1 … 9]`],[`set`,`arr #2`,`[1]`,`@obj #3`],[`set`,`arr #2`,`[2 … 9]`,`null`],[`set`,`obj #1`,`size`,`2`]]},
+{l:9,q:`i++ → 2 · 2 < 2`,n:`False → the loop ends and i goes out of scope.`,o:[[`var`,`i`,`2`]]},
+{l:13,q:`for-each, round 1`,n:`it = an arrow to each item in turn, no copies. total += it.price → 10.`,o:[[`unvar`,`i`],[`var`,`total`,`0`],[`var`,`it`,`@obj #2`],[`var`,`total`,`10`]]},
+{l:13,q:`for-each, round 2`,n:`it moves to the next item. total → 30.`,o:[[`var`,`it`,`@obj #3`],[`var`,`total`,`30`]]},
+{l:14,q:`println(…)`,n:`size() just returns the size field (2). It's NOT the capacity (10).`,o:[[`unvar`,`it`],[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`2 items, total 30\n`]]}]},
+/* Extra programs for the code → memory stepper (added on the site, not in Notion).
+   Same format as the originals: l = line (0-based, -1 = none), q = question, n = note, o = memory ops
+   cls · push · pop · var · unvar · new · set · cset · pool · out · delrow */
+
+/* ================= WARM-UP ================= */
+{name:`Method chain`,lvl:0,main:`Chain`,tags:[`call order`,`stack frames`,`return values`],
+desc:`A call inside a call: the inner one runs first, and the stack never holds more than it needs.`,
+code:[`class Chain {`,`    static int mul(int a, int b) { return a * b; }`,`    static int add(int a, int b) { return a + b; }`,`    public static void main(String[] args) {`,`        int r = add(mul(2, 3), 4);`,`        System.out.println(r);`,`    }`,`}`],
+s:[
+{l:3,q:`main() starts`,n:`Chain loads into Metaspace and main gets a frame.`,o:[[`cls`,`Chain`,[[`methods`,`mul(), add(), main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:4,q:`add(mul(2, 3), 4) → which method runs first?`,n:`Arguments are worked out before a method can start, left to right. So mul(2, 3) runs first, in its own frame on top of main.`,o:[[`push`,`mul()`,[[`a`,`2`],[`b`,`3`]]]]},
+{l:1,q:`mul returns 6`,n:`mul's frame is popped. The 6 is held as add's first argument; main has no variable for it.`,o:[[`pop`]]},
+{l:2,q:`add(6, 4) runs`,n:`Now add gets a frame. Its a and b are brand-new variables, not the a and b that mul had.`,o:[[`push`,`add()`,[[`a`,`6`],[`b`,`4`]]]]},
+{l:4,q:`add returns → int r = 10`,n:`add's frame is popped and 10 is copied into r. The stack is back to just main.`,o:[[`pop`],[`var`,`r`,`10`]]},
+{l:5,q:`System.out.println(r)`,n:`System loads, println goes native → the terminal shows 10.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`10\n`]]},
+{l:6,q:`main() ends`,n:`The last frame is popped. The stack was never more than two frames deep: depth follows the call chain, not the number of calls.`,o:[[`pop`]]}]},
+
+{name:`Final reference`,lvl:0,main:`Box`,tags:[`final`,`arrays`,`aliasing`],
+desc:`final locks the arrow, not the object: the array behind a final variable can still change.`,
+code:[`class Box {`,`    public static void main(String[] args) {`,`        final int[] box = {1, 2};`,`        box[0] = 9;`,`        // box = new int[]{5};   ← compile error`,`        int[] other = box;`,`        other[1] = 7;`,`        System.out.println(box[0] + " " + box[1]);`,`    }`,`}`],
+s:[
+{l:1,q:`main() starts`,n:`Box loads and main gets a frame.`,o:[[`cls`,`Box`,[[`methods`,`main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:2,q:`final int[] box = {1, 2}`,n:`The array goes on the heap. final applies to the variable box: its ARROW can never be moved. The array itself is not frozen.`,o:[[`new`,`arr #1`,`int[2]`,[[`[0]`,`1`],[`[1]`,`2`]]],[`var`,`box`,`@arr #1`]]},
+{l:3,q:`box[0] = 9 → allowed?`,n:`Yes. This goes THROUGH the arrow and changes the array. final never stopped that.`,o:[[`set`,`arr #1`,`[0]`,`9`]]},
+{l:4,q:`box = new int[]{5} → allowed?`,n:`No. That would move the arrow itself, so javac rejects it: "cannot assign a value to final variable box". Nothing happens in memory because the line never compiles.`,o:[]},
+{l:5,q:`int[] other = box`,n:`other is not final. It gets a copy of the arrow, so both variables point at the same array.`,o:[[`var`,`other`,`@arr #1`]]},
+{l:6,q:`other[1] = 7 → does box see it?`,n:`Yes: one array, two arrows. Writing through either one changes the same object.`,o:[[`set`,`arr #1`,`[1]`,`7`]]},
+{l:7,q:`println(box[0] + " " + box[1])`,n:`Prints 9 7. For an immutable value you need an immutable object too (List.of, a record), not just a final variable.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`9 7\n`]]}]},
+
+/* ================= CORE ================= */
+{name:`2D grid`,lvl:1,main:`Grid`,tags:[`2D arrays`,`jagged`,`aliasing`],
+desc:`new int[2][3] is three objects, not one: an array of arrows to row arrays.`,
+code:[`class Grid {`,`    public static void main(String[] args) {`,`        int[][] g = new int[2][3];`,`        g[1][2] = 5;`,`        int[] row = g[0];`,`        row[0] = 8;`,`        g[0] = new int[]{4};`,`        System.out.println(g[0].length + " " + row[0] + " " + g[1][2]);`,`    }`,`}`],
+s:[
+{l:1,q:`main() starts`,n:`Grid loads and main gets a frame.`,o:[[`cls`,`Grid`,[[`methods`,`main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:2,q:`new int[2][3] → how many objects?`,n:`Three. The outer array holds 2 ARROWS, and each one points to its own int[3] row, filled with 0. g points to the outer array.`,o:[[`new`,`arr #1`,`int[][2]`,[[`[0]`,`@arr #2`],[`[1]`,`@arr #3`]]],[`new`,`arr #2`,`int[3]`,[[`[0]`,`0`],[`[1]`,`0`],[`[2]`,`0`]]],[`new`,`arr #3`,`int[3]`,[[`[0]`,`0`],[`[1]`,`0`],[`[2]`,`0`]]],[`var`,`g`,`@arr #1`]]},
+{l:3,q:`g[1][2] = 5`,n:`Follow g → outer slot [1] → that row → index 2. Only the second row changes.`,o:[[`set`,`arr #3`,`[2]`,`5`]]},
+{l:4,q:`int[] row = g[0]`,n:`row copies the arrow stored in slot [0], so row and g[0] now share the first row.`,o:[[`var`,`row`,`@arr #2`]]},
+{l:5,q:`row[0] = 8 → does g[0][0] change?`,n:`Yes. It's the same row object, reached two ways.`,o:[[`set`,`arr #2`,`[0]`,`8`]]},
+{l:6,q:`g[0] = new int[]{4}`,n:`A new 1-element row is made and slot [0] now points to it. Rows don't need the same length (a jagged array). The old row stays alive because row still points to it.`,o:[[`new`,`arr #4`,`int[1]`,[[`[0]`,`4`]]],[`set`,`arr #1`,`[0]`,`@arr #4`]]},
+{l:7,q:`println(…)`,n:`g[0].length is 1 (the new row), row[0] is 8 (the old row), and g[1][2] is 5.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`1 8 5\n`]]}]},
+
+{name:`Reassign & GC`,lvl:1,main:`Node`,tags:[`garbage collection`,`reachability`,`null`],
+desc:`An object becomes garbage when nothing reachable points to it, even if it still points to others.`,
+code:[`class Node {`,`    int val; Node next;`,`    Node(int v) { val = v; }`,`    public static void main(String[] args) {`,`        Node a = new Node(1);`,`        a.next = new Node(2);`,`        Node b = a.next;`,`        a = new Node(3);`,`        b = null;`,`        System.out.println(a.val);`,`    }`,`}`],
+s:[
+{l:3,q:`main() starts`,n:`Node loads and main gets a frame.`,o:[[`cls`,`Node`,[[`methods`,`Node(), main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:4,q:`Node a = new Node(1)`,n:`obj #1 goes on the heap with val 1 and next null. a points to it.`,o:[[`new`,`obj #1`,`Node`,[[`val`,`1`],[`next`,`null`]]],[`var`,`a`,`@obj #1`]]},
+{l:5,q:`a.next = new Node(2)`,n:`obj #2 is made and its arrow is stored INSIDE obj #1. No stack variable points at obj #2, but it's reachable: stack → a → obj #1 → next.`,o:[[`new`,`obj #2`,`Node`,[[`val`,`2`],[`next`,`null`]]],[`set`,`obj #1`,`next`,`@obj #2`]]},
+{l:6,q:`Node b = a.next`,n:`b copies that arrow, so obj #2 now has two ways in.`,o:[[`var`,`b`,`@obj #2`]]},
+{l:7,q:`a = new Node(3) → what becomes garbage?`,n:`a moves to obj #3. Nothing reaches obj #1 any more → eligible for GC. Its arrow to obj #2 doesn't count, because obj #1 itself is unreachable. obj #2 survives thanks to b.`,o:[[`new`,`obj #3`,`Node`,[[`val`,`3`],[`next`,`null`]]],[`var`,`a`,`@obj #3`]]},
+{l:8,q:`b = null`,n:`The last arrow into obj #2 is gone, so it's eligible too. GC doesn't run on the spot: the JVM collects when it needs the memory.`,o:[[`var`,`b`,`null`]]},
+{l:9,q:`println(a.val)`,n:`Prints 3. Only obj #3 is still reachable from the stack.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`3\n`]]}]},
+
+/* ================= TOUGH ================= */
+{name:`Exception unwind`,lvl:2,main:`Boom`,tags:[`exceptions`,`stack unwinding`,`try / catch`],
+desc:`A throw pops frames one by one until some method's catch matches. The code after each call never runs.`,
+code:[`class Boom {`,`    static int c(int x) {`,`        if (x == 0) throw new IllegalArgumentException("zero");`,`        return 10 / x;`,`    }`,`    static int b(int x) { return c(x) + 1; }`,`    public static void main(String[] args) {`,`        try {`,`            int r = b(0);`,`            System.out.println(r);`,`        } catch (IllegalArgumentException e) {`,`            System.out.println("caught " + e.getMessage());`,`        }`,`        System.out.println("done");`,`    }`,`}`],
+s:[
+{l:6,q:`main() starts`,n:`Boom loads and main gets a frame.`,o:[[`cls`,`Boom`,[[`methods`,`c(), b(), main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:8,q:`b(0) is called inside the try`,n:`b gets a frame on top of main.`,o:[[`push`,`b()`,[[`x`,`0`]]]]},
+{l:5,q:`b calls c(0)`,n:`c gets a frame on top of b. b is paused, waiting for c's result so it can add 1.`,o:[[`push`,`c()`,[[`x`,`0`]]]]},
+{l:2,q:`throw new IllegalArgumentException("zero")`,n:`The exception is an ordinary object on the heap. Its constructor also records the stack trace (c ← b ← main) while those frames still exist.`,o:[[`cls`,`IllegalArgumentException`,[[`extends`,`RuntimeException`]]],[`pool`,`str #1`,`"zero"`],[`new`,`obj #1`,`IllegalArgumentException`,[[`message`,`@str #1`],[`stackTrace`,`c ← b ← main`]]],[`var`,`⚡ thrown`,`@obj #1`]]},
+{l:2,q:`c has no catch → its frame is thrown away`,n:`The JVM looks for a matching catch in c. There is none, so c's frame is popped and return 10 / x never runs. The exception moves up to b.`,o:[[`pop`],[`var`,`⚡ thrown`,`@obj #1`]]},
+{l:5,q:`b has no catch either`,n:`Same in b: its frame is popped and the + 1 never happens. The exception reaches main.`,o:[[`pop`],[`var`,`⚡ thrown`,`@obj #1`]]},
+{l:10,q:`catch (IllegalArgumentException e) matches`,n:`main's try has a matching catch, so unwinding stops here. e is an arrow to the same exception object. r was never assigned, and line 10 is skipped.`,o:[[`unvar`,`⚡ thrown`],[`var`,`e`,`@obj #1`]]},
+{l:11,q:`println("caught " + e.getMessage())`,n:`getMessage() returns the "zero" passed to the constructor.`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`caught zero\n`]]},
+{l:13,q:`after the catch block`,n:`e only lives inside the catch block, so the exception object is now unreachable → eligible for GC. The program carries on normally.`,o:[[`unvar`,`e`],[`out`,`done\n`]]}]},
+
+{name:`HashMap put`,lvl:2,main:`Freq`,tags:[`HashMap`,`buckets`,`hashCode / equals`],
+desc:`What put() really builds: a table of buckets, and a Node object per entry that points to its key and value.`,
+code:[`import java.util.*;`,`class Freq {`,`    public static void main(String[] args) {`,`        Map<String, Integer> m = new HashMap<>();`,`        m.put("a", 1);`,`        m.put("b", 2);`,`        m.put("a", 5);`,`        System.out.println(m.get("a") + " " + m.size());`,`    }`,`}`],
+s:[
+{l:2,q:`main() starts`,n:`Freq loads and main gets a frame.`,o:[[`cls`,`Freq`,[[`methods`,`main()`]]],[`push`,`main()`,[MAINARGS]]]},
+{l:3,q:`new HashMap<>()`,n:`Only the map object is made. Its bucket table stays null until the first put: the table is created lazily.`,o:[[`cls`,`HashMap`,[[`methods`,`put(), get(), resize(), …`]]],[`new`,`obj #1`,`HashMap`,[[`table`,`null`],[`size`,`0`],[`threshold`,`0`]]],[`var`,`m`,`@obj #1`]]},
+{l:4,q:`m.put("a", 1) → first, a table`,n:`The first put calls resize(), which builds a table of 16 buckets. threshold = 16 × 0.75 = 12: the table doubles when a 13th entry arrives.`,o:[[`new`,`arr #1`,`Node[16]`,[[`[0]`,`null`],[`[1]`,`null`],[`[2]`,`null`],[`[3 … 15]`,`null`]]],[`set`,`obj #1`,`table`,`@arr #1`],[`set`,`obj #1`,`threshold`,`12`]]},
+{l:4,q:`… then a Node in bucket [1]`,n:`"a".hashCode() is 97, and 97 & 15 = 1, so the entry goes in bucket [1]. It's a Node object holding the hash, an arrow to the key, the value (Integer 1, from the Integer cache) and next for collisions.`,o:[[`pool`,`str #1`,`"a"`],[`new`,`obj #2`,`HashMap.Node`,[[`hash`,`97`],[`key`,`@str #1`],[`value`,`Integer 1`],[`next`,`null`]]],[`set`,`arr #1`,`[1]`,`@obj #2`],[`set`,`obj #1`,`size`,`1`]]},
+{l:5,q:`m.put("b", 2)`,n:`"b".hashCode() is 98 → 98 & 15 = 2 → bucket [2]. A different bucket, so no collision and no chain.`,o:[[`pool`,`str #2`,`"b"`],[`new`,`obj #3`,`HashMap.Node`,[[`hash`,`98`],[`key`,`@str #2`],[`value`,`Integer 2`],[`next`,`null`]]],[`set`,`arr #1`,`[2]`,`@obj #3`],[`set`,`obj #1`,`size`,`2`]]},
+{l:6,q:`m.put("a", 5) → a third entry?`,n:`No. Bucket [1] already holds a Node with the same hash, and equals() on the keys is true, so only its value is replaced. size stays 2. This is why keys need consistent hashCode() and equals().`,o:[[`set`,`obj #2`,`value`,`Integer 5`]]},
+{l:7,q:`m.get("a") + " " + m.size()`,n:`get hashes "a" again → bucket [1] → equals() matches → 5. size is a stored field, so size() is O(1).`,o:[[`cls`,`System`,[[`out`,`PrintStream`]]],[`out`,`5 2\n`]]}]}
+];
+
+const LV=[{n:'Warm-up',c:'var(--a3l)',bg:'var(--a3)',t:'var(--a3t)'},{n:'Core',c:'var(--a6l)',bg:'var(--a6)',t:'var(--a6t)'},{n:'Tough',c:'var(--a4l)',bg:'var(--a4)',t:'var(--a4t)'}];
+let p=0,i=0,showArrows=true;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const KW=new Set('abstract assert boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long native new package private protected public return short static super switch synchronized this throw throws transient try void volatile while var record sealed yield true false null'.split(' '));
+function hl(line){
+  const re=/(\/\/.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d[\d_]*(?:\.\d+)?[lLfFdD]?\b)|([A-Za-z_]\w*)/g;let out='',at=0,m;
+  while((m=re.exec(line))){out+=esc(line.slice(at,m.index));const t=esc(m[0]);
+    if(m[1])out+='<span class="tk-c">'+t+'</span>';else if(m[2])out+='<span class="tk-s">'+t+'</span>';else if(m[3])out+='<span class="tk-n">'+t+'</span>';
+    else if(KW.has(m[4]))out+='<span class="tk-k">'+t+'</span>';else if(/^[A-Z]/.test(m[4]))out+='<span class="tk-t">'+t+'</span>';
+    else if(line[re.lastIndex]==='(')out+='<span class="tk-f">'+t+'</span>';else out+=t;at=re.lastIndex;}
+  return out+esc(line.slice(at));
+}
+function setRow(rows,k,v){const r=rows.find(x=>x[0]===k);if(r)r[1]=v;else rows.push([k,v]);}
+function build(prog,k){
+  const S={cls:[],fr:[],hp:[],pl:[],out:'',outNew:''},touched=new Set(),fresh=new Set(),color={};let nc=0;
+  for(let si=0;si<=k;si++){const cur=si===k;
+    for(const op of prog.s[si].o){const [t,...a]=op;const mark=x=>{if(cur)touched.add(x);};const top=S.fr[S.fr.length-1];
+      switch(t){
+      case 'cls':S.cls.push({name:a[0],rows:a[1].map(r=>[...r])});a[1].forEach(r=>mark('c|'+a[0]+'|'+r[0]));if(cur)fresh.add('C|'+a[0]);break;
+      case 'cset':{const c=S.cls.find(c=>c.name===a[0]);setRow(c.rows,a[1],a[2]);mark('c|'+a[0]+'|'+a[1]);break;}
+      case 'push':S.fr.push({t:a[0],rows:a[1].map(r=>[...r])});a[1].forEach(r=>mark('f|'+(S.fr.length-1)+'|'+r[0]));if(cur)fresh.add('F|'+(S.fr.length-1));break;
+      case 'pop':S.fr.pop();break;
+      case 'var':setRow(top.rows,a[0],a[1]);mark('f|'+(S.fr.length-1)+'|'+a[0]);break;
+      case 'unvar':top.rows=top.rows.filter(r=>r[0]!==a[0]);break;
+      case 'new':S.hp.push({id:a[0],t:a[1],rows:a[2].map(r=>[...r])});if(!(a[0] in color))color[a[0]]=(nc++)%6+1;a[2].forEach(r=>mark('o|'+a[0]+'|'+r[0]));if(cur)fresh.add('O|'+a[0]);break;
+      case 'set':{const o=S.hp.find(o=>o.id===a[0]);setRow(o.rows,a[1],a[2]);mark('o|'+a[0]+'|'+a[1]);break;}
+      case 'delrow':{const o=S.hp.find(o=>o.id===a[0]);o.rows=o.rows.filter(r=>r[0]!==a[1]);break;}
+      case 'pool':S.pl.push({id:a[0],v:a[1]});if(cur)fresh.add('P|'+a[0]);break;
+      case 'out':S.out+=a[0];if(cur)S.outNew+=a[0];break;
+      }}}
+  // reachability from roots: stack frames + statics (+ objects under construction this step)
+  const reach=new Set(),q=[];const add=v=>{if(typeof v==='string'&&v[0]==='@'){const id=v.slice(1);if(!reach.has(id)){reach.add(id);q.push(id);}}};
+  S.fr.forEach(f=>f.rows.forEach(r=>add(r[1])));S.cls.forEach(c=>c.rows.forEach(r=>add(r[1])));
+  S.hp.forEach(o=>{if(fresh.has('O|'+o.id))add('@'+o.id);});
+  while(q.length){const id=q.shift();const o=S.hp.find(o=>o.id===id);if(o)o.rows.forEach(r=>add(r[1]));}
+  return {S,touched,fresh,color,reach};
+}
+let ST;
+function cOf(id){if(ST.S.pl.some(x=>x.id===id))return 0;return ST.color[id]||1;}
+function val(v,key){
+  if(typeof v==='string'&&v[0]==='@'){const id=v.slice(1),c=cOf(id);return '<span class="ref" data-ref="'+esc(id)+'" data-key="'+esc(key)+'" style="background:var(--a'+c+');color:var(--a'+c+'t)">→ '+esc(id)+'</span>';}
+  if(v==='null')return '<span class="v nul mono">null</span>';
+  return '<span class="v mono">'+esc(v)+'</span>';
+}
+function rowsHtml(rows,prefix){return rows.map(r=>{const key=prefix+'|'+r[0];return '<div class="row'+(ST.touched.has(key)?' chg':'')+'"><span class="k">'+esc(r[0])+'</span>'+val(r[1],key)+'</div>';}).join('');}
+function render(){
+  const prog=P[p],st=prog.s[i];ST=build(prog,i);const S=ST.S;
+  // picker
+  const keepX=[...$('picker').querySelectorAll('.chips')].map(c=>c.scrollLeft);
+  $('picker').innerHTML=LV.map((lv,li)=>'<div class="lv"><div class="lvl"><i style="background:'+lv.c+'"></i>'+lv.n+'</div><div class="chips">'+P.map((x,k)=>x.lvl!==li?'':'<button class="pick'+(k===p?' cur':'')+'" data-k="'+k+'">'+esc(x.name)+'</button>').join('')+'</div></div>').join('');
+  $('picker').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{p=+b.dataset.k;i=0;render();});
+  $('picker').querySelectorAll('.chips').forEach((c,n)=>{c.style.scrollBehavior='auto';c.scrollLeft=keepX[n]||0;const b=c.querySelector('.cur');if(b&&(b.offsetLeft<c.scrollLeft||b.offsetLeft+b.offsetWidth>c.scrollLeft+c.clientWidth-24))c.scrollLeft=b.offsetLeft-c.clientWidth/2+b.offsetWidth/2;c.style.scrollBehavior='';});
+  const lv=LV[prog.lvl];
+  $('title').textContent=prog.name;
+  $('lvlpill').textContent=lv.n;$('lvlpill').style.cssText='background:'+lv.bg+';color:'+lv.t;
+  $('tags').innerHTML=prog.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join('');
+  $('desc').textContent=prog.desc;
+  $('code').innerHTML=prog.code.map((c,k)=>'<div class="ln'+(k===st.l?' on':'')+'"><span class="no">'+(k+1)+'</span>'+hl(c)+'</div>').join('');
+  const old=S.out.slice(0,S.out.length-S.outNew.length);
+  $('term').innerHTML='<span class="pr">$ java '+esc(prog.main)+'</span><pre>'+esc(old)+(S.outNew?'<span class="new">'+esc(S.outNew)+'</span>':'')+(S.out?'':'<span class="pr">(no output yet)</span>')+'</pre>';
+  $('stepno').textContent='Step '+(i+1)+' of '+prog.s.length+(st.l>=0?'  ·  line '+(st.l+1):'');
+  $('stepq').textContent=st.q;$('stepn').textContent=st.n;
+  // stack (top first)
+  $('stack').innerHTML=S.fr.length?S.fr.map((f,fi)=>({f,fi})).reverse().map(({f,fi})=>{const isTop=fi===S.fr.length-1,fr=ST.fresh.has('F|'+fi);
+    return '<div class="box'+(fr?' fresh':isTop?' top':'')+'"><div class="bt"><span class="l">'+esc(f.t)+'</span>'+(fr?'<span class="badge b-new">new frame</span>':isTop?'<span class="badge b-top">running</span>':'<span class="badge b-keep">paused</span>')+'</div>'+(f.rows.length?rowsHtml(f.rows,'f|'+fi):'<div class="row"><span class="k nul">no locals</span></div>')+'</div>';}).join(''):'<p class="empty">empty</p>';
+  // heap
+  $('heap').innerHTML=S.hp.length?S.hp.map(o=>{const c=cOf(o.id),fr=ST.fresh.has('O|'+o.id),dead=!ST.reach.has(o.id);
+    return '<div class="box'+(fr?' fresh':'')+(dead?' dead':'')+'" data-oid="'+esc(o.id)+'"><div class="bt"><span class="l">'+esc(o.t)+'</span><span class="l">'+(dead?'<span class="badge b-gc">eligible for GC</span>':fr?'<span class="badge b-new">new</span>':'')+'<span class="idc" style="background:var(--a'+c+');color:var(--a'+c+'t)">'+esc(o.id)+'</span></span></div>'+rowsHtml(o.rows,'o|'+o.id)+'</div>';}).join(''):'<p class="empty">empty</p>';
+  $('pool').innerHTML=S.pl.length?S.pl.map(x=>{const fr=ST.fresh.has('P|'+x.id),un=!ST.reach.has(x.id);
+    return '<div class="pool'+(fr?' fresh':'')+'" data-oid="'+esc(x.id)+'"><span class="idc" style="background:var(--a0);color:var(--a0t)">'+esc(x.id)+'</span><span class="mono">'+esc(x.v)+'</span>'+(un?'<span class="badge b-keep" title="Literals belong to the loaded class, so they are not collected">literal · stays</span>':fr?'<span class="badge b-new">new</span>':'')+'</div>';}).join(''):'<p class="empty">empty</p>';
+  $('meta').innerHTML=S.cls.length?S.cls.map(c=>{const fr=ST.fresh.has('C|'+c.name);
+    return '<div class="box'+(fr?' fresh':'')+'"><div class="bt"><span class="l">'+esc(c.name)+' class</span>'+(fr?'<span class="badge b-new">loaded</span>':'')+'</div>'+rowsHtml(c.rows,'c|'+c.name)+'</div>';}).join(''):'<p class="empty">empty</p>';
+  // controls
+  $('prev').disabled=i===0;$('next').disabled=i===prog.s.length-1;
+  $('cnt').textContent=(i+1)+' / '+prog.s.length;
+  $('bar').innerHTML=prog.s.map((_,k)=>'<span class="seg'+(k===i?' on':k<i?' done':'')+'" data-k="'+k+'" title="Step '+(k+1)+'"></span>').join('');
+  $('bar').querySelectorAll('.seg').forEach(d=>d.onclick=()=>{i=+d.dataset.k;render();});
+  requestAnimationFrame(drawArrows);
+}
+function drawArrows(){
+  const svg=$('arrows'),wrap=$('memwrap');const W=wrap.offsetWidth,H=wrap.offsetHeight;
+  svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  if(!showArrows){svg.innerHTML='';return;}
+  const wr=wrap.getBoundingClientRect();let defs='<defs>',paths='';
+  for(let c=0;c<=6;c++)defs+='<marker id="m'+c+'" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" style="fill:var(--a'+c+'l)"/></marker>';
+  defs+='</defs>';
+  const items=[...wrap.querySelectorAll('.ref')].map(el=>({el,id:el.dataset.ref,hot:ST.touched.has(el.dataset.key)}));
+  items.sort((a,b)=>a.hot-b.hot);
+  items.forEach(({el,id,hot})=>{
+    const tgt=wrap.querySelector('[data-oid="'+CSS.escape(id)+'"]');if(!tgt)return;
+    const s=el.getBoundingClientRect(),t=tgt.getBoundingClientRect();
+    const sx0=s.left-wr.left,sx1=s.right-wr.left,sy=s.top-wr.top+s.height/2;
+    const tx0=t.left-wr.left,tx1=t.right-wr.left,ty=t.top-wr.top+Math.min(14,t.height/2);
+    const c=cOf(id);let d;
+    if(tx0>sx1+12){const x1=sx1+3,x2=tx0-3,dx=Math.max(30,(x2-x1)*.5);d='M'+x1+' '+sy+' C'+(x1+dx)+' '+sy+','+(x2-dx)+' '+ty+','+x2+' '+ty;}
+    else if(tx1<sx0-12){const x1=sx0-3,x2=tx1+3,dx=Math.max(30,(x1-x2)*.5);d='M'+x1+' '+sy+' C'+(x1-dx)+' '+sy+','+(x2+dx)+' '+ty+','+x2+' '+ty;}
+    else{const x1=sx1+3,x2=tx1+3,bx=Math.max(sx1,tx1)+12+Math.min(34,Math.abs(ty-sy)*.09);d='M'+x1+' '+sy+' C'+bx+' '+sy+','+bx+' '+ty+','+x2+' '+ty;}
+    const op=hot?1:(c===0?.22:.55),sw=hot?2.6:(c===0?1.1:1.5),cx=+d.split(' ')[0].slice(1);
+    paths+='<path d="'+d+'" fill="none" style="stroke:var(--a'+c+'l)" stroke-width="'+sw+'" stroke-opacity="'+op+'" stroke-linecap="round" marker-end="url(#m'+c+')"/>';
+    paths+='<circle cx="'+cx+'" cy="'+sy+'" r="2.6" style="fill:var(--a'+c+'l)" opacity="'+Math.max(op,.4)+'"/>';
+  });
+  svg.innerHTML=defs+paths;
+}
+$('next').onclick=()=>{if(i<P[p].s.length-1){i++;render();}};
+$('prev').onclick=()=>{if(i>0){i--;render();}};
+$('restart').onclick=()=>{i=0;render();};
+$('showArrows').onchange=e=>{showArrows=e.target.checked;drawArrows();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('next').click();}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click();}});
+new ResizeObserver(()=>requestAnimationFrame(drawArrows)).observe($('memwrap'));
+window.addEventListener('resize',()=>requestAnimationFrame(drawArrows));
+render();
+new MutationObserver(()=>requestAnimationFrame(()=>{try{render()}catch(e){}})).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script></body></html>

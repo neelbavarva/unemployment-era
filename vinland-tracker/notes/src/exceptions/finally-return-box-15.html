@@ -1,0 +1,137 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>finally: the return box</title>
+<style>
+:root{--bg:#191919;--s1:#202020;--s2:#262626;--t1:#ededed;--t2:#b4b2a9;--tm:#888780;--b:#333331;--bs:#4a4a47;--cur:#3d2a0a;--curt:#fac775;--chg:#fac775;
+--val:#173404;--valt:#c0dd97;--valb:#639922;--ref:#0c447c;--reft:#b5d4f4;--refb:#378add;--exc:#501313;--exct:#f7c1c1;--excb:#e24b4a;--btn:#ededed;--btnt:#191919}
+@media (prefers-color-scheme:light){:root{--bg:#fff;--s1:#f7f6f3;--s2:#fff;--t1:#2c2c2a;--t2:#5f5e5a;--tm:#888780;--b:#e3e1da;--bs:#c9c7bf;--cur:#faeeda;--curt:#633806;--chg:#ba7517;
+--val:#eaf3de;--valt:#27500a;--valb:#639922;--ref:#e6f1fb;--reft:#0c447c;--refb:#378add;--exc:#fcebeb;--exct:#791f1f;--excb:#e24b4a;--btn:#2c2c2a;--btnt:#fff}}
+*{box-sizing:border-box}
+body{margin:0;padding:16px 18px;background:var(--bg);color:var(--t1);font:14px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+button{font:inherit;font-size:13px;padding:6px 13px;border-radius:8px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+button.on,button.pri{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+button:disabled{opacity:.35;cursor:default}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.75;border:1px solid var(--b);background:var(--s1);border-radius:12px;padding:8px 0;margin:0}
+.code div{padding:0 12px;white-space:pre;color:var(--t2);border-left:3px solid transparent}
+.code div.cur{background:var(--cur);color:var(--curt);border-left-color:var(--chg)}
+.panel{border:1px solid var(--b);background:var(--s1);border-radius:12px;padding:9px 12px;margin:0 0 10px}
+.h{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tm);margin:0 0 6px}
+.row{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:2px 0}
+.row.chg{color:var(--chg);font-weight:600}
+.box{border-radius:8px;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:15px;text-align:center;min-height:44px;border:1px dashed var(--bs);color:var(--tm)}
+.box.val{background:var(--val);color:var(--valt);border:1px solid var(--valb)}
+.box.ref{background:var(--ref);color:var(--reft);border:1px solid var(--refb)}
+.box.exc{background:var(--exc);color:var(--exct);border:1px solid var(--excb)}
+.box.flash{outline:2px solid var(--chg);outline-offset:3px}
+.box.jmp{background:var(--cur);color:var(--curt);border:1px solid var(--chg)}
+.box.off{background:var(--s2);color:var(--tm);border:1px dashed var(--bs);text-decoration:line-through}
+.note{font-size:14.5px;line-height:1.6;margin:12px 0 10px;min-height:3.3em}
+.nav{display:flex;align-items:center;gap:8px}
+.nav span{font-size:13px;color:var(--tm)}
+.rule{font-size:12.5px;color:var(--t2);margin:14px 0 0;border-top:1px solid var(--b);padding-top:10px}
+</style></head><body>
+<div class="tabs" id="tabs"></div>
+<div class="grid">
+  <pre class="code" id="code"></pre>
+  <div>
+    <div class="panel"><p class="h">variables (stack)</p><div id="vars"></div></div>
+    <div class="panel"><p class="h">return box</p><div class="box" id="box"></div></div>
+    <div class="panel" id="heapP"><p class="h">heap</p><div id="heap"></div></div>
+    <div class="panel"><p class="h">printed / caller receives</p><div id="out" class="row" style="justify-content:flex-start"></div></div>
+  </div>
+</div>
+<p class="note" id="note"></p>
+<div class="nav"><button id="prev">← Prev</button><button class="pri" id="next">Next →</button><span id="pos"></span></div>
+<p class="rule">return / throw → fill the box → run finally → leave with the box. A return or throw inside finally REPLACES the box (b, e, h, j) → never do it. Only System.exit skips finally (f).</p>
+<script>
+const C=[
+{n:'a · plain',code:['int a() {','    try {','        return 1;','    } finally {','        print("finally runs");','    }','}'],s:[
+{l:2,v:[],b:['val','1'],o:'',t:'return 1 → Java puts 1 into the return box. The method does NOT leave yet.'},
+{l:4,v:[],b:['val','1'],o:'printed: finally runs',t:'finally runs its cleanup (a print). It doesn\'t touch the box.'},
+{l:6,v:[],b:['val','1'],o:'caller receives: 1',t:'Now the method leaves and hands the box to the caller → 1. This is the normal, healthy use of finally.'}]},
+{n:'b · return in both',code:['int b() {','    try {','        return 1;','    } finally {','        return 2;','    }','}'],s:[
+{l:2,v:[],b:['val','1'],o:'',t:'return 1 → 1 goes into the box.'},
+{l:4,v:[],b:['val','2'],f:1,o:'',t:'finally has its OWN return → it OVERWRITES the box with 2. The 1 is thrown away.'},
+{l:6,v:[],b:['val','2'],o:'caller receives: 2',t:'The caller gets 2. That\'s why return inside finally is a bad idea: it silently replaces the real answer.'}]},
+{n:'c · change a primitive',code:['int c() {','    int x = 1;','    try {','        return x;','    } finally {','        x = 99;','    }','}'],s:[
+{l:1,v:[['x','1']],b:['','empty'],o:'',t:'x = 1 lives on the stack.'},
+{l:3,v:[['x','1']],b:['val','1'],f:1,o:'',t:'return x COPIES the value of x into the box. From now on the box and x are separate.'},
+{l:5,v:[['x','99',1]],b:['val','1'],o:'',t:'finally changes the variable x to 99. The box still holds its own copy: 1.'},
+{l:7,v:[['x','99']],b:['val','1'],o:'caller receives: 1',t:'The caller gets 1. Same idea as pass-by-value: a copied primitive doesn\'t follow later changes.'}]},
+{n:'d · change an object',code:['List<Integer> d() {','    List<Integer> l = new ArrayList<>();','    try {','        return l;','    } finally {','        l.add(99);','    }','}'],heap:1,s:[
+{l:1,v:[['l','→ list #1']],h:'list #1: [ ]',b:['','empty'],o:'',t:'l holds an ARROW to a list object on the heap.'},
+{l:3,v:[['l','→ list #1']],h:'list #1: [ ]',b:['ref','→ list #1'],f:1,o:'',t:'return l copies the ARROW into the box. The box now points to the same list object.'},
+{l:5,v:[['l','→ list #1']],h:'list #1: [ 99 ]',hc:1,b:['ref','→ list #1'],o:'',t:'finally goes THROUGH the arrow and changes the object itself. The box still points at that same object.'},
+{l:7,v:[['l','→ list #1']],h:'list #1: [ 99 ]',b:['ref','→ list #1'],o:'caller receives: [99]',t:'The caller follows the arrow and sees [99]. Object changed, arrow didn\'t. Same rule as dot vs no dot.'}]},
+{n:'e · exception lost',code:['int e() {','    try {','        throw new RuntimeException();','    } finally {','        return 5;','    }','}'],s:[
+{l:2,v:[],b:['exc','💥 RuntimeException'],f:1,o:'',t:'throw also fills the box, but with an EXCEPTION on its way out instead of a value.'},
+{l:4,v:[],b:['val','5'],f:1,o:'',t:'finally\'s return REPLACES the box. The exception is silently thrown away.'},
+{l:6,v:[],b:['val','5'],o:'caller receives: 5 (no exception!)',t:'The caller never learns something failed. Worst case: the bug disappears without a trace.'}]},
+{n:'f · System.exit',code:['int f() {','    try {','        System.exit(0);','        return 1;','    } finally {','        print("finally runs");','    }','}'],s:[
+{l:2,v:[],b:['off','JVM stopped'],f:1,o:'',t:'System.exit(0) shuts the whole JVM down right here. The box is never even filled.'},
+{l:5,v:[],b:['off','JVM stopped'],o:'nothing: finally never ran',t:'finally does NOT run, because there is no JVM left to run it. This is the one real exception to "finally always runs" (along with a crash or power cut).'}]},
+{n:'g · catch returns',code:['int g() {','    try {','        int x = 1 / 0;','        return 1;','    } catch (ArithmeticException e) {','        return 2;','    } finally {','        print("cleanup");','    }','}'],s:[
+{l:2,v:[],b:['exc','💥 ArithmeticException'],f:1,o:'',t:'1 / 0 throws. The box holds the exception on its way out, and return 1 is skipped.'},
+{l:5,v:[],b:['val','2'],f:1,o:'',t:'The catch matches, so the exception is handled. Its return 2 fills the box.'},
+{l:7,v:[],b:['val','2'],o:'printed: cleanup',t:'finally still runs its cleanup. The box is untouched.'},
+{l:9,v:[],b:['val','2'],o:'printed: cleanup · caller receives: 2',t:'The caller gets 2: the catch decided the answer.'}]},
+{n:'h · catch + finally return',code:['int h() {','    try {','        throw new IllegalStateException();','    } catch (IllegalStateException e) {','        return 2;','    } finally {','        return 3;','    }','}'],s:[
+{l:2,v:[],b:['exc','💥 IllegalStateException'],f:1,o:'',t:'The try throws, so the box holds the exception.'},
+{l:4,v:[],b:['val','2'],f:1,o:'',t:'The catch handles it and fills the box with 2.'},
+{l:6,v:[],b:['val','3'],f:1,o:'',t:'finally\'s return overwrites the box again → 3. Same problem as case b.'},
+{l:8,v:[],b:['val','3'],o:'caller receives: 3',t:'The caller gets 3. The catch\'s answer is lost.'}]},
+{n:'i · not caught',code:['int i() {','    try {','        int x = 1 / 0;','        return 1;','    } catch (NullPointerException e) {','        return 2;','    } finally {','        print("cleanup");','    }','}'],s:[
+{l:2,v:[],b:['exc','💥 ArithmeticException'],f:1,o:'',t:'1 / 0 throws an ArithmeticException.'},
+{l:4,v:[],b:['exc','💥 ArithmeticException'],o:'',t:'Does catch (NullPointerException) match? No: ArithmeticException is not an NPE. The catch is skipped and the box still holds the exception.'},
+{l:7,v:[],b:['exc','💥 ArithmeticException'],o:'printed: cleanup',t:'finally runs anyway.'},
+{l:9,v:[],b:['exc','💥 ArithmeticException'],o:'printed: cleanup · caller receives: 💥 ArithmeticException',t:'The method leaves carrying the exception, so it propagates to the caller. No value is returned.'}]},
+{n:'j · finally throws',code:['int j() {','    try {','        return 1;','    } finally {','        throw new IllegalStateException();','    }','}'],s:[
+{l:2,v:[],b:['val','1'],f:1,o:'',t:'return 1 → the box holds 1.'},
+{l:4,v:[],b:['exc','💥 IllegalStateException'],f:1,o:'',t:'finally throws → the exception REPLACES the box. The 1 is gone.'},
+{l:6,v:[],b:['exc','💥 IllegalStateException'],o:'caller receives: 💥 IllegalStateException',t:'The caller gets an exception instead of 1. This is case e in reverse: never throw from finally either.'}]},
+{n:'k · String reassigned',code:['String k() {','    String s = "hi";','    try {','        return s;','    } finally {','        s = s + "!";','    }','}'],heap:1,s:[
+{l:1,v:[['s','→ "hi"']],h:'"hi"',b:['','empty'],o:'',t:'s points to the String "hi".'},
+{l:3,v:[['s','→ "hi"']],h:'"hi"',b:['ref','→ "hi"'],f:1,o:'',t:'return s copies the ARROW into the box.'},
+{l:5,v:[['s','→ "hi!"',1]],h:'"hi"   "hi!" (new)',hc:1,b:['ref','→ "hi"'],o:'',t:'Strings are immutable, so s + "!" builds a NEW String and only the variable s moves to it. No dot → the box still points to "hi".'},
+{l:7,v:[['s','→ "hi!"']],h:'"hi"   "hi!"',b:['ref','→ "hi"'],o:'caller receives: hi',t:'The caller gets "hi". Reassigning a variable (no dot) never affects the box.'}]},
+{n:'l · StringBuilder',code:['StringBuilder l() {','    StringBuilder sb = new StringBuilder("hi");','    try {','        return sb;','    } finally {','        sb.append("!");','    }','}'],heap:1,s:[
+{l:1,v:[['sb','→ sb #1']],h:'sb #1: "hi"',b:['','empty'],o:'',t:'sb points to ONE mutable builder object.'},
+{l:3,v:[['sb','→ sb #1']],h:'sb #1: "hi"',b:['ref','→ sb #1'],f:1,o:'',t:'The box gets a copy of the arrow.'},
+{l:5,v:[['sb','→ sb #1']],h:'sb #1: "hi!"',hc:1,b:['ref','→ sb #1'],o:'',t:'append changes the object itself (it acts through the arrow, like a dot). The box still points to it.'},
+{l:7,v:[['sb','→ sb #1']],h:'sb #1: "hi!"',b:['ref','→ sb #1'],o:'caller receives: hi!',t:'The caller sees "hi!". Compare with k: String makes a new object, StringBuilder edits the same one.'}]},
+{n:'m · set to null',code:['List<Integer> m() {','    List<Integer> l = new ArrayList<>(List.of(1));','    try {','        return l;','    } finally {','        l = null;','    }','}'],heap:1,s:[
+{l:1,v:[['l','→ list #1']],h:'list #1: [ 1 ]',b:['','empty'],o:'',t:'l points to a list holding 1.'},
+{l:3,v:[['l','→ list #1']],h:'list #1: [ 1 ]',b:['ref','→ list #1'],f:1,o:'',t:'The box gets a copy of the arrow.'},
+{l:5,v:[['l','null',1]],h:'list #1: [ 1 ]',b:['ref','→ list #1'],o:'',t:'l = null only empties the VARIABLE. No dot → the object and the box are untouched.'},
+{l:7,v:[['l','null']],h:'list #1: [ 1 ]',b:['ref','→ list #1'],o:'caller receives: [1]',t:'The caller still gets [1]. Setting a variable to null does not delete the object: the box still reaches it.'}]},
+{n:'n · nested finally',code:['int n() {','    try {','        try {','            return 1;','        } finally {','            print("inner");','        }','    } finally {','        print("outer");','    }','}'],s:[
+{l:3,v:[],b:['val','1'],f:1,o:'',t:'return 1 fills the box. Two finally blocks are waiting.'},
+{l:5,v:[],b:['val','1'],o:'printed: inner',t:'The inner finally runs first, because it is the closest one.'},
+{l:8,v:[],b:['val','1'],o:'printed: inner, outer',t:'Then the outer finally. The box rides through both untouched.'},
+{l:10,v:[],b:['val','1'],o:'printed: inner, outer · caller receives: 1',t:'The method finally leaves with 1. Order: inside → outside.'}]},
+{n:'o · break / continue',code:['void o() {','    for (int i = 0; i < 3; i++) {','        try {','            if (i == 1) continue;','            if (i == 2) break;','            print("body " + i);','        } finally {','            print("finally " + i);','        }','    }','}'],s:[
+{l:5,v:[['i','0']],b:['','nothing pending'],o:'printed: body 0',t:'i = 0: no jump, so the body runs normally.'},
+{l:7,v:[['i','0']],b:['','nothing pending'],o:'printed: body 0, finally 0',t:'Leaving the try normally → finally runs.'},
+{l:3,v:[['i','1',1]],b:['jmp','pending: continue'],f:1,o:'printed: body 0, finally 0',t:'i = 1: continue wants to jump to the next round. It is held in the box, just like a return…'},
+{l:7,v:[['i','1']],b:['jmp','pending: continue'],o:'printed: body 0, finally 0, finally 1',t:'…and finally runs BEFORE the jump happens.'},
+{l:4,v:[['i','2',1]],b:['jmp','pending: break'],f:1,o:'printed: body 0, finally 0, finally 1',t:'i = 2: break wants to leave the loop.'},
+{l:7,v:[['i','2']],b:['jmp','pending: break'],o:'printed: body 0, finally 0, finally 1, finally 2',t:'finally runs again before the loop exits. break, continue, return and throw all pass through finally.'}]}];
+let ci=0,k=0;const $=id=>document.getElementById(id);
+C.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.n;b.onclick=()=>{ci=i;k=0;draw();};$('tabs').appendChild(b);});
+function go(d){k=Math.min(C[ci].s.length-1,Math.max(0,k+d));draw();}
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+function draw(){const c=C[ci],s=c.s[k];
+[...$('tabs').children].forEach((b,i)=>b.classList.toggle('on',i===ci));
+$('code').innerHTML='';c.code.forEach((ln,i)=>{const d=document.createElement('div');d.textContent=ln;if(i===s.l)d.className='cur';$('code').appendChild(d);});
+$('vars').innerHTML='';
+if(!s.v.length){const d=document.createElement('div');d.className='row';d.style.color='var(--tm)';d.textContent='none';$('vars').appendChild(d);}
+s.v.forEach(r=>{const d=document.createElement('div');d.className='row'+(r[2]?' chg':'');const a=document.createElement('span'),b=document.createElement('span');a.textContent=r[0];b.textContent=r[1];d.append(a,b);$('vars').appendChild(d);});
+$('box').className='box'+(s.b[0]?' '+s.b[0]:'')+(s.f?' flash':'');$('box').textContent=s.b[1];
+$('heapP').style.display=c.heap?'block':'none';$('heap').textContent=s.h||'';$('heap').className='row'+(s.hc?' chg':'');
+$('out').textContent=s.o||'—';$('note').textContent=s.t;
+$('pos').textContent='Step '+(k+1)+' / '+c.s.length;$('prev').disabled=k===0;$('next').disabled=k===c.s.length-1;}
+draw();
+</script></body></html>

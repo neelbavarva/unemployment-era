@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="632" viewBox="0 0 770 316" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#ef9f27" stroke-width="1.6"/></marker></defs>
+<rect width="770" height="316" rx="14" fill="#191919"/>
+<text x="24" y="32" fill="#ededed" font-size="15" font-weight="600">9.8 Building a graph from an edge list</text>
+<line x1="104.7" y1="97.1" x2="175.3" y2="82.9" stroke="#4a4a47"/>
+<line x1="90.0" y1="115.0" x2="90.0" y2="175.0" stroke="#4a4a47"/>
+<line x1="192.9" y1="94.7" x2="207.1" y2="165.3" stroke="#4a4a47"/>
+<circle cx="90" cy="100" r="15" fill="#0c447c" stroke="#85b7eb"/>
+<text x="90" y="104.5" fill="#e6f1fb" font-size="12.5" text-anchor="middle">0</text>
+<circle cx="190" cy="80" r="15" fill="#0c447c" stroke="#85b7eb"/>
+<text x="190" y="84.5" fill="#e6f1fb" font-size="12.5" text-anchor="middle">1</text>
+<circle cx="90" cy="190" r="15" fill="#0c447c" stroke="#85b7eb"/>
+<text x="90" y="194.5" fill="#e6f1fb" font-size="12.5" text-anchor="middle">2</text>
+<circle cx="210" cy="180" r="15" fill="#0c447c" stroke="#85b7eb"/>
+<text x="210" y="184.5" fill="#e6f1fb" font-size="12.5" text-anchor="middle">3</text>
+<text x="24" y="238" fill="#b4b2a9" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">edges = {{0,1}, {0,2}, {1,3}}</text>
+<text x="300" y="62" fill="#ededed" font-size="13" text-anchor="start" font-weight="600">Adjacency list: List&lt;List&lt;Integer&gt;&gt;</text>
+<rect x="300" y="74" width="44" height="28" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="322.0" y="92.2" fill="#ededed" font-size="12" text-anchor="middle">0</text>
+<text x="356" y="93" fill="#85b7eb" font-size="12.5" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">[1, 2]</text>
+<rect x="300" y="110" width="44" height="28" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="322.0" y="128.2" fill="#ededed" font-size="12" text-anchor="middle">1</text>
+<text x="356" y="129" fill="#85b7eb" font-size="12.5" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">[0, 3]</text>
+<rect x="300" y="146" width="44" height="28" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="322.0" y="164.2" fill="#ededed" font-size="12" text-anchor="middle">2</text>
+<text x="356" y="165" fill="#85b7eb" font-size="12.5" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">[0]</text>
+<rect x="300" y="182" width="44" height="28" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="322.0" y="200.2" fill="#ededed" font-size="12" text-anchor="middle">3</text>
+<text x="356" y="201" fill="#85b7eb" font-size="12.5" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">[1]</text>
+<text x="470" y="92" fill="#b4b2a9" font-size="12" text-anchor="start">undirected → add BOTH ways</text>
+<text x="470" y="112" fill="#b4b2a9" font-size="12" text-anchor="start">directed → only u → v</text>
+<text x="470" y="140" fill="#b4b2a9" font-size="12" text-anchor="start">labels not 0..n-1 →</text>
+<text x="470" y="158" fill="#5dcaa5" font-size="12" text-anchor="start">Map + computeIfAbsent</text>
+<text x="470" y="186" fill="#b4b2a9" font-size="12" text-anchor="start">weighted → List&lt;List&lt;int[]&gt;&gt;</text>
+<text x="470" y="204" fill="#888780" font-size="11.5" text-anchor="start">   each entry {neighbour, weight}</text>
+<text x="24" y="276" fill="#ef9f27" font-size="12" text-anchor="start">✗ new ArrayList&lt;&gt;(n) has size 0 → add n empty lists first</text>
+<text x="24" y="296" fill="#ef9f27" font-size="12" text-anchor="start">✗ Collections.nCopies(n, new ArrayList&lt;&gt;()) → every slot is the SAME list</text>
+</svg>

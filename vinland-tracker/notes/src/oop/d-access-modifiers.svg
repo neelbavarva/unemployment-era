@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="760" viewBox="0 0 760 380" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#ef9f27" stroke-width="1.6"/></marker></defs>
+<rect width="760" height="380" rx="14" fill="#191919"/>
+<text x="24" y="32" fill="#ededed" font-size="15" font-weight="600">#11 Access modifiers: from most closed to most open</text>
+<rect x="40" y="60" width="420" height="300" rx="16" fill="#0c447c" fill-opacity="0.55" stroke="#85b7eb"/>
+<text x="52" y="80" fill="#e6f1fb" font-size="12.5" text-anchor="start" font-weight="600" font-family="ui-monospace,Menlo,Consolas,monospace">public</text>
+<text x="52" y="95" fill="#85b7eb" font-size="11.5" text-anchor="start">everyone, any package</text>
+<rect x="70" y="100" width="360" height="250" rx="16" fill="#26215c" fill-opacity="0.55" stroke="#afa9ec"/>
+<text x="82" y="120" fill="#eeedfe" font-size="12.5" text-anchor="start" font-weight="600" font-family="ui-monospace,Menlo,Consolas,monospace">protected</text>
+<text x="82" y="135" fill="#afa9ec" font-size="11.5" text-anchor="start">+ subclasses in other packages</text>
+<rect x="100" y="140" width="300" height="200" rx="16" fill="#085041" fill-opacity="0.55" stroke="#5dcaa5"/>
+<text x="112" y="160" fill="#e1f5ee" font-size="12.5" text-anchor="start" font-weight="600" font-family="ui-monospace,Menlo,Consolas,monospace">package-private (no keyword)</text>
+<text x="112" y="175" fill="#5dcaa5" font-size="11.5" text-anchor="start">same package</text>
+<rect x="130" y="180" width="240" height="150" rx="16" fill="#633806" fill-opacity="0.55" stroke="#ef9f27"/>
+<text x="142" y="200" fill="#faeeda" font-size="12.5" text-anchor="start" font-weight="600" font-family="ui-monospace,Menlo,Consolas,monospace">private</text>
+<text x="142" y="215" fill="#ef9f27" font-size="11.5" text-anchor="start">this class only</text>
+<text x="480" y="74" fill="#ededed" font-size="13" text-anchor="start" font-weight="600">Each ring sees everything inside it</text>
+<text x="480" y="100" fill="#b4b2a9" font-size="12.5" text-anchor="start"></text>
+<text x="480" y="100" fill="#888780" font-size="11.5" text-anchor="start"></text>
+<text x="580" y="100" fill="#888780" font-size="11.5" text-anchor="middle">class</text>
+<text x="630" y="100" fill="#888780" font-size="11.5" text-anchor="middle">pkg</text>
+<text x="690" y="100" fill="#888780" font-size="11.5" text-anchor="middle">sub</text>
+<text x="740" y="100" fill="#888780" font-size="11.5" text-anchor="middle">all</text>
+<text x="480" y="124" fill="#ededed" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">private</text>
+<text x="580" y="124" fill="#b4b2a9" font-size="12" text-anchor="middle">✅</text>
+<text x="630" y="124" fill="#b4b2a9" font-size="12" text-anchor="middle">❌</text>
+<text x="690" y="124" fill="#b4b2a9" font-size="12" text-anchor="middle">❌</text>
+<text x="740" y="124" fill="#b4b2a9" font-size="12" text-anchor="middle">❌</text>
+<text x="480" y="148" fill="#ededed" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">(none)</text>
+<text x="580" y="148" fill="#b4b2a9" font-size="12" text-anchor="middle">✅</text>
+<text x="630" y="148" fill="#b4b2a9" font-size="12" text-anchor="middle">✅</text>
+<text x="690" y="148" fill="#b4b2a9" font-size="12" text-anchor="middle">❌</text>
+<text x="740" y="148" fill="#b4b2a9" font-size="12" text-anchor="middle">❌</text>
+<text x="480" y="172" fill="#ededed" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">protected</text>
+<text x="580" y="172" fill="#b4b2a9" font-size="12" text-anchor="middle">✅</text>
+<text x="630" y="172" fill="#b4b2a9" font-size="12" text-anchor="middle">✅</text>
+<text x="690" y="172" fill="#b4b2a9" font-size="12" text-anchor="middle">✅*</text>
+<text x="740" y="172" fill="#b4b2a9" font-size="12" text-anchor="middle">❌</text>
+<text x="480" y="196" fill="#ededed" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">public</text>
+<text x="580" y="196" fill="#b4b2a9" font-size="12" text-anchor="middle">✅</text>
+<text x="630" y="196" fill="#b4b2a9" font-size="12" text-anchor="middle">✅</text>
+<text x="690" y="196" fill="#b4b2a9" font-size="12" text-anchor="middle">✅</text>
+<text x="740" y="196" fill="#b4b2a9" font-size="12" text-anchor="middle">✅</text>
+<text x="480" y="236" fill="#ededed" font-size="12" text-anchor="start" font-weight="600">* protected from ANOTHER package:</text>
+<text x="480" y="254" fill="#b4b2a9" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">this.x ✅  ·  sib.x (a Child) ✅</text>
+<text x="480" y="272" fill="#b4b2a9" font-size="12" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">other.x where other is a Parent ❌</text>
+<text x="480" y="304" fill="#ef9f27" font-size="12.5" text-anchor="start" font-weight="600">No keyword ≠ public</text>
+<text x="480" y="322" fill="#b4b2a9" font-size="12" text-anchor="start">Top-level class: only public or (none)</text>
+<text x="480" y="340" fill="#b4b2a9" font-size="12" text-anchor="start">Private constructor → singleton / utility class</text>
+</svg>

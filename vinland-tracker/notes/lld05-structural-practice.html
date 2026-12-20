@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Structural Patterns · practice</title>
+<style>
+:root{--bg:#191919;--s1:#202020;--s2:#262626;--s3:#2e2e2c;--t1:#ededed;--t2:#b4b2a9;--tm:#888780;--b:#333331;--bs:#4a4a47;
+--hl:#3d2a0a;--hlt:#fac775;--hlb:#ef9f27;--acc:#85b7eb;--accbg:#0c447c;--obj:#085041;--objb:#5dcaa5;--objt:#e1f5ee;
+--chg:#633806;--chgb:#ef9f27;--chgt:#faeeda;--ex:#501313;--ext:#f7c1c1;--exb:#e24b4a;--term:#0e0e0e;--termt:#c0dd97;--btn:#ededed;--btnt:#191919}
+:root[data-theme=light]{--bg:#fff;--s1:#f7f6f3;--s2:#fff;--s3:#f1efe8;--t1:#2c2c2a;--t2:#5f5e5a;--tm:#888780;--b:#e3e1da;--bs:#c9c7bf;
+--hl:#faeeda;--hlt:#633806;--hlb:#ba7517;--acc:#185fa5;--accbg:#e6f1fb;--obj:#e1f5ee;--objb:#0f6e56;--objt:#085041;
+--chg:#faeeda;--chgb:#ba7517;--chgt:#633806;--ex:#fcebeb;--ext:#791f1f;--exb:#e24b4a;--term:#1f1f1e;--termt:#c0dd97;--btn:#2c2c2a;--btnt:#fff}
+*{box-sizing:border-box}body{margin:0;padding:16px 18px 20px;background:var(--bg);color:var(--t1);font:14px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+button{font:inherit}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.pick{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+.pick.cur{background:var(--btn);color:var(--btnt);border-color:var(--btn)}.pick .cx{color:var(--exb);font-weight:700;margin-left:5px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}.title{font-size:17px;font-weight:600;margin:0}
+.tag{font-size:11.5px;color:var(--t2);background:var(--s3);padding:2px 8px;border-radius:6px}
+.desc{color:var(--t2);margin:2px 0 12px;font-size:13.5px}
+.layout{display:grid;grid-template-columns:minmax(320px,6fr) minmax(0,6fr);gap:16px;align-items:start}@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.code{border:1px solid var(--b);border-radius:12px;background:var(--s1);font-size:12.5px;line-height:1.8;padding:8px 0;overflow-x:auto;margin:0}
+.ln{padding:0 14px 0 6px;white-space:pre;color:var(--t2);border-left:3px solid transparent}.ln.on{background:var(--hl);color:var(--hlt);border-left-color:var(--hlb)}
+.ln .no{display:inline-block;width:22px;color:var(--tm);text-align:right;margin-right:12px;user-select:none}
+.term{background:var(--term);color:var(--termt);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:12.5px;min-height:56px}
+.term .pr{color:#888780}.term pre{margin:4px 0 0;font:inherit;white-space:pre-wrap}.term .crash{color:#f09595}.term .new{background:rgba(151,196,89,.18);border-radius:3px}
+.step{background:var(--s3);border-radius:12px;padding:12px 14px;margin:0 0 10px;border-left:4px solid var(--hlb)}
+.stepno{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tm);margin:0 0 3px}
+.stepq{font-size:15px;font-weight:600;margin:0 0 5px}.stepn{margin:0;line-height:1.6}
+.ctrl{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.btn{font-size:13px;padding:7px 15px;border-radius:8px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+.btn.pri{background:var(--btn);color:var(--btnt);border-color:var(--btn)}.btn:disabled{opacity:.35;cursor:default}
+.bar{display:flex;gap:3px;flex:1;min-width:120px}.seg{flex:1;height:7px;border-radius:4px;background:var(--b);cursor:pointer}.seg.done{background:var(--bs)}.seg.on{background:var(--hlb)}
+.cnt{font-size:12.5px;color:var(--t2)}
+.panel{border:1px solid var(--b);background:var(--s1);border-radius:12px;padding:9px 11px;margin:0 0 10px}
+.h{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tm);margin:0 0 7px}
+.vr{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:0 0 5px;flex-wrap:wrap}
+.vn{background:var(--s3);border-radius:6px;padding:2px 8px}.vt{color:var(--tm);font-size:11.5px}.vv{color:var(--t1)}
+.ref{color:var(--acc)}
+.objs{display:flex;flex-wrap:wrap;gap:8px}
+.ob{border:1px solid var(--objb);background:var(--obj);color:var(--objt);border-radius:10px;padding:6px 10px;font-size:12px;min-width:120px}
+.ob.chg{border-color:var(--chgb);background:var(--chg);color:var(--chgt)}.ob.gone{opacity:.4;border-style:dashed}
+.ob b{display:block;font-size:12.5px;margin:0 0 2px}.ob .f{display:block;white-space:pre}
+.none{font-size:12.5px;color:var(--tm);font-style:italic}
+.ce{border:1px solid var(--exb);background:var(--ex);color:var(--ext);border-radius:12px;padding:10px 12px;font-size:12.5px;white-space:pre-wrap}.ce .h{color:var(--ext)}
+.flash{outline:2px solid var(--hlb);outline-offset:2px}
+.foot{font-size:12px;color:var(--t2);margin:14px 0 0;border-top:1px solid var(--b);padding-top:10px}
+
+/* ---- tracker look ---- */
+:root{--bg:#1b1c1f;--s1:#151618;--s2:#1b1c1f;--s3:#212226;--t1:#ececee;--t2:#b5b6bc;--tm:#8b8c94;--b:#2a2b30;--bs:#3a3b41;
+  --btn:#ececee;--btnt:#0f1011;--term:#121315;--sel:#5b9bea;
+  --kw:#a98be8;--ty:#8ab8f0;--st:#58b56a;--nu:#f0b437;--co:#8b8c94;--fn:#f06a69;
+  --serif:'Fraunces','Iowan Old Style',Georgia,serif;--sans:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+:root[data-theme=light]{--bg:#ffffff;--s1:#fbfcf8;--s2:#ffffff;--s3:#f6f8f1;--t1:#161a16;--t2:#4b524b;--tm:#7c837a;--b:#e0e4d9;--bs:#c8cdc1;
+  --btn:#161a16;--btnt:#ffffff;--term:#121315;--sel:#2a78d6;
+  --kw:#7b4fc4;--ty:#1c5cab;--st:#2f7d3d;--nu:#a26a00;--co:#7c837a;--fn:#b8302f}
+html,body{overflow:hidden}
+body{font-family:var(--sans)!important;background:var(--bg);padding:16px 20px 18px}
+button,.pick,.chip,.tab{font-family:var(--sans)}
+h1,.title,.ttl{font-family:var(--serif);font-weight:500;letter-spacing:0}
+.title,.ttl{font-size:21px}
+h1{font-size:20px}
+.stepq,.sq{font-family:var(--serif);font-weight:500;font-size:16.5px}
+#tg,.top{display:none!important}
+.tk-k{color:var(--kw);font-weight:500}.tk-t{color:var(--ty)}.tk-s{color:var(--st)}.tk-n{color:var(--nu)}.tk-c{color:var(--co);font-style:italic}.tk-f{color:var(--fn)}
+.code .ln,.code>div{color:var(--t1)}
+.ln,.ln.on,.ln.err,.code>div,.code>div.cur{border-left:0!important;padding-left:9px}
+.step,.step.x{border-left:0!important;border:1px solid var(--b);border-radius:10px}
+.row,.row.chg{border-left:0!important}
+.simple{border-left:0!important;border:1px solid var(--b);border-radius:8px}
+.code,.term,.panel,.var,.m,.mem,.table{border-radius:10px}
+.term{border:1px solid #26272b}
+button{border-radius:6px}
+/* program chips: one row that scrolls sideways, no scrollbar */
+.chips,.tabs,.sc,.modes,.ops{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;
+  padding:1px 36px 3px 1px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.chips::-webkit-scrollbar,.tabs::-webkit-scrollbar,.sc::-webkit-scrollbar,.modes::-webkit-scrollbar,.ops::-webkit-scrollbar{display:none;width:0;height:0}
+.chips>*,.tabs>*,.sc>*,.modes>*,.ops>*{flex:none;white-space:nowrap}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><script>
+const KW=new Set('abstract assert boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long native new package private protected public return short static super switch synchronized this throw throws transient try void volatile while var record sealed yield true false null'.split(' '));
+const hx=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hl(line){
+  const re=/(\/\/.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d[\d_]*(?:\.\d+)?[lLfFdD]?\b)|([A-Za-z_]\w*)/g;let out='',at=0,m;
+  while((m=re.exec(line))){out+=hx(line.slice(at,m.index));const t=hx(m[0]);
+    if(m[1])out+='<span class="tk-c">'+t+'</span>';else if(m[2])out+='<span class="tk-s">'+t+'</span>';else if(m[3])out+='<span class="tk-n">'+t+'</span>';
+    else if(KW.has(m[4]))out+='<span class="tk-k">'+t+'</span>';else if(/^[A-Z]/.test(m[4]))out+='<span class="tk-t">'+t+'</span>';
+    else if(line[re.lastIndex]==='(')out+='<span class="tk-f">'+t+'</span>';else out+=t;at=re.lastIndex;}
+  return out+hx(line.slice(at));
+}
+</script></head><body>
+<div class="chips" id="chips"></div>
+<div class="head"><h1 class="title" id="title"></h1><span id="tags" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>
+<p class="desc" id="desc"></p>
+<div class="layout">
+<div><pre class="code mono" id="code"></pre><div class="term mono" id="term"></div></div>
+<div><div class="step"><p class="stepno" id="stepno"></p><p class="stepq" id="stepq"></p><p class="stepn" id="stepn"></p></div>
+<div class="ctrl"><button class="btn" id="prev">← Prev</button><button class="btn pri" id="next">Next →</button><div class="bar" id="bar"></div><span class="cnt" id="cnt"></span></div>
+<div id="panels"></div></div></div>
+<p class="foot" id="foot"></p>
+<script>
+const FOOT="Structural · Adapter = make an existing class fit the interface you need · Decorator = add behaviour by wrapping, same interface · Facade = one simple entry point to a subsystem · Proxy = same interface, controls access · Composite = treat one and many alike · Bridge = two axes vary independently · Flyweight = share the heavy, unchanging part";
+const P=[{"name": "Adapter: fit a vendor API", "main": "Main", "tags": ["Adapter"], "desc": "Our code expects pay(rupees). The vendor SDK wants makePayment(paise, currency). The adapter translates.", "code": ["interface PaymentGateway { String pay(int rupees); }", "class StripeSdk {", "    String makePayment(long paise, String currency) { return \"stripe charged \" + paise + \" \" + currency; }", "}", "class StripeAdapter implements PaymentGateway {", "    private final StripeSdk sdk;", "    StripeAdapter(StripeSdk sdk) { this.sdk = sdk; }", "    public String pay(int rupees) { return sdk.makePayment(rupees * 100L, \"INR\"); }", "}", "class Checkout {", "    private final PaymentGateway gateway;", "    Checkout(PaymentGateway g) { gateway = g; }", "    String complete(int amount) { return gateway.pay(amount); }", "}", "class Main {", "    public static void main(String[] args) {", "        Checkout c = new Checkout(new StripeAdapter(new StripeSdk()));", "        System.out.println(c.complete(499));", "    }", "}"], "s": [{"l": 1, "q": "a class we can't change", "n": "Different name, different units, extra parameter."}, {"l": 7, "q": "the adapter translates", "n": "It implements OUR interface and holds the vendor object (composition).", "h": [["#1", "StripeSdk", ""], ["#2", "StripeAdapter", "sdk → #1"], ["#3", "Checkout", "gateway → #2"]]}, {"l": 17, "q": "Checkout never knows Stripe exists", "n": "", "o": "stripe charged 49900 INR\n"}]}, {"name": "Decorator: stack behaviour", "main": "Main", "tags": ["Decorator"], "desc": "Each wrapper has the same interface and adds one thing, then delegates.", "code": ["interface Notifier { String send(String msg); }", "class BasicNotifier implements Notifier { public String send(String msg) { return msg; } }", "abstract class NotifierDecorator implements Notifier {", "    protected final Notifier inner;", "    NotifierDecorator(Notifier inner) { this.inner = inner; }", "}", "class Encrypted extends NotifierDecorator {", "    Encrypted(Notifier n) { super(n); }", "    public String send(String msg) { return inner.send(\"enc(\" + msg + \")\"); }", "}", "class Logged extends NotifierDecorator {", "    Logged(Notifier n) { super(n); }", "    public String send(String msg) { System.out.println(\"log: sending\"); return inner.send(msg); }", "}", "class Main {", "    public static void main(String[] args) {", "        Notifier n = new Logged(new Encrypted(new BasicNotifier()));", "        System.out.println(n.send(\"OTP 4821\"));", "    }", "}"], "s": [{"l": 16, "q": "wrap, wrap, core", "n": "Each layer IS a Notifier and HAS a Notifier. The caller just sees a Notifier.", "v": [["n", "Notifier", "→ #3"]], "h": [["#1", "BasicNotifier", ""], ["#2", "Encrypted", "inner → #1"], ["#3", "Logged", "inner → #2"]]}, {"l": 12, "q": "outer layer runs first", "n": "", "o": "log: sending\n"}, {"l": 8, "q": "then the next layer, then the core", "n": "Combinations are chosen at runtime by how you wrap: no LoggedEncryptedNotifier subclass needed.", "o": "enc(OTP 4821)\n"}]}, {"name": "Facade: one call, many steps", "main": "Main", "tags": ["Facade"], "desc": "Checkout touches inventory, payment and shipping. The facade gives clients one method.", "code": ["class Inventory { boolean reserve(String sku) { System.out.println(\"reserved \" + sku); return true; } }", "class Payments { String charge(int amount) { System.out.println(\"charged \" + amount); return \"P-1\"; } }", "class Shipping { String ship(String sku) { System.out.println(\"shipped \" + sku); return \"TRK-9\"; } }", "class OrderFacade {", "    private final Inventory inv = new Inventory();", "    private final Payments pay = new Payments();", "    private final Shipping ship = new Shipping();", "    String placeOrder(String sku, int amount) {", "        if (!inv.reserve(sku)) throw new IllegalStateException(\"out of stock\");", "        pay.charge(amount);", "        return ship.ship(sku);", "    }", "}", "class Main {", "    public static void main(String[] args) {", "        System.out.println(\"tracking \" + new OrderFacade().placeOrder(\"KB-1\", 2499));", "    }", "}"], "s": [{"l": 7, "q": "the order of steps lives in one place", "n": "Clients don't need to know there are three subsystems or what order they go in."}, {"l": 15, "q": "one call from the client", "n": "", "o": "reserved KB-1\ncharged 2499\nshipped KB-1\ntracking TRK-9\n"}]}, {"name": "Proxy: lazy + cached", "main": "Main", "tags": ["Proxy"], "desc": "Same interface as the real service. The proxy decides when the real work happens.", "code": ["import java.util.*;", "interface PriceService { int price(String sku); }", "class RemotePriceService implements PriceService {", "    public int price(String sku) { System.out.println(\"remote call \" + sku); return sku.length() * 100; }", "}", "class CachingProxy implements PriceService {", "    private PriceService real;", "    private final Map<String, Integer> cache = new HashMap<>();", "    public int price(String sku) {", "        if (real == null) real = new RemotePriceService();", "        return cache.computeIfAbsent(sku, real::price);", "    }", "}", "class Main {", "    public static void main(String[] args) {", "        PriceService p = new CachingProxy();", "        System.out.println(p.price(\"KB-1\"));", "        System.out.println(p.price(\"KB-1\") + \" again\");", "    }", "}"], "s": [{"l": 15, "q": "the real service isn't created yet", "n": "", "v": [["p", "PriceService", "→ #1"]], "h": [["#1", "CachingProxy", "real = null\ncache = {}"]]}, {"l": 16, "q": "first call: create, call, cache", "n": "", "h": [["#1", "CachingProxy", "real → #2\ncache = {KB-1=400}", "c"], ["#2", "RemotePriceService", ""]], "o": "remote call KB-1\n400\n"}, {"l": 17, "q": "second call: no remote call", "n": "The caller can't tell a proxy from the real thing: that's the point.", "o": "400 again\n"}]}, {"name": "Composite: one and many alike", "main": "Main", "tags": ["Composite"], "desc": "A folder and a file both answer size(). The folder just asks its children.", "code": ["import java.util.*;", "interface Node { int size(); }", "class FileNode implements Node {", "    private final int bytes;", "    FileNode(int bytes) { this.bytes = bytes; }", "    public int size() { return bytes; }", "}", "class Folder implements Node {", "    private final List<Node> children = new ArrayList<>();", "    Folder add(Node n) { children.add(n); return this; }", "    public int size() { return children.stream().mapToInt(Node::size).sum(); }", "}", "class Main {", "    public static void main(String[] args) {", "        Folder docs = new Folder().add(new FileNode(100)).add(new FileNode(50));", "        Folder root = new Folder().add(docs).add(new FileNode(25));", "        System.out.println(root.size());", "    }", "}"], "s": [{"l": 10, "q": "recursion through the interface", "n": "Folder doesn't care whether a child is a file or another folder."}, {"l": 15, "q": "a tree", "n": "", "h": [["#1", "Folder docs", "[100, 50]"], ["#2", "Folder root", "[docs, 25]"]]}, {"l": 16, "q": "client calls one method on the root", "n": "100 + 50 + 25.", "o": "175\n"}]}, {"name": "Bridge: two axes, no explosion", "main": "Main", "tags": ["Bridge"], "desc": "Message type and channel vary independently. Message HAS a channel instead of subclassing per pair.", "code": ["interface Channel { String deliver(String text); }", "class Email implements Channel { public String deliver(String t) { return \"EMAIL: \" + t; } }", "class Sms implements Channel { public String deliver(String t) { return \"SMS: \" + t; } }", "abstract class Message {", "    protected final Channel channel;", "    Message(Channel c) { channel = c; }", "    abstract String send();", "}", "class Otp extends Message {", "    Otp(Channel c) { super(c); }", "    String send() { return channel.deliver(\"your OTP is 4821\"); }", "}", "class Alert extends Message {", "    Alert(Channel c) { super(c); }", "    String send() { return channel.deliver(\"ALERT: login from new device\"); }", "}", "class Main {", "    public static void main(String[] args) {", "        System.out.println(new Otp(new Sms()).send());", "        System.out.println(new Alert(new Email()).send());", "    }", "}"], "s": [{"l": 3, "q": "abstraction side", "n": "Message types: Otp, Alert. Channel types: Email, Sms. 2 + 2 classes instead of 2 x 2 subclasses."}, {"l": 18, "q": "pick any pair at runtime", "n": "", "o": "SMS: your OTP is 4821\n"}, {"l": 19, "q": "", "n": "A new channel (WhatsApp) works with every message type without new subclasses.", "o": "EMAIL: ALERT: login from new device\n"}]}, {"name": "Flyweight: share the unchanging part", "main": "Main", "tags": ["Flyweight"], "desc": "10,000 trees, but only 2 species objects. Position is per tree; species data is shared.", "code": ["import java.util.*;", "record Species(String name, String texture) { }", "class SpeciesFactory {", "    private static final Map<String, Species> cache = new HashMap<>();", "    static Species of(String name) { return cache.computeIfAbsent(name, n -> new Species(n, n + \".png\")); }", "    static int created() { return cache.size(); }", "}", "record Tree(int x, int y, Species species) { }", "class Main {", "    public static void main(String[] args) {", "        List<Tree> forest = new ArrayList<>();", "        for (int i = 0; i < 10000; i++)", "            forest.add(new Tree(i, i * 2, SpeciesFactory.of(i % 2 == 0 ? \"oak\" : \"pine\")));", "        System.out.println(forest.size() + \" trees, \" + SpeciesFactory.created() + \" species objects\");", "        System.out.println(forest.get(0).species() == forest.get(2).species());", "    }", "}"], "s": [{"l": 1, "q": "intrinsic state: shared, immutable", "n": "Name and texture are the heavy part and identical for every oak."}, {"l": 7, "q": "extrinsic state: per object", "n": "Position differs per tree, so it stays in the small object."}, {"l": 13, "q": "", "n": "", "o": "10000 trees, 2 species objects\n"}, {"l": 14, "q": "same object, not equal copies", "n": "Sharing is only safe because Species is immutable.", "o": "true\n"}]}];
+let p=0,i=0;const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function state(pr,k){let v=[],h=[],out='',outNew='',ce=null,pv=null,ph=null;
+for(let j=0;j<=k;j++){const s=pr.s[j];pv=v;ph=h;if(s.v!==undefined)v=s.v;if(s.h!==undefined)h=s.h;if(s.ce!==undefined)ce=s.ce;if(s.o){out+=s.o;if(j===k)outNew=s.o;}}
+return{v,h,out,outNew,ce,vChg:JSON.stringify(v)!==JSON.stringify(pv),hChg:JSON.stringify(h)!==JSON.stringify(ph)};}
+function lines(t,cls){return t.split('\n').map((ln,ix,arr)=>{if(ix===arr.length-1&&ln==='')return '';const c=ln.startsWith('!')?'crash':'';return '<span class="'+[c,cls].filter(Boolean).join(' ')+'">'+esc(ln.replace(/^!/,''))+'</span>\n';}).join('');}
+function render(){const pr=P[p],st=pr.s[i],S=state(pr,i);
+$('chips').innerHTML=P.map((x,k)=>'<button class="pick'+(k===p?' cur':'')+'" data-k="'+k+'">'+(k+1)+' · '+esc(x.name)+(x.ce?'<span class="cx" title="compile error case">✕</span>':'')+'</button>').join('');
+$('chips').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{p=+b.dataset.k;i=0;render();});
+$('title').textContent=pr.name;$('tags').innerHTML=(pr.tags||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('');$('desc').textContent=pr.desc;
+let n=0;$('code').innerHTML=pr.code.map((c,k)=>{n++;return '<div class="ln'+(k===st.l?' on':'')+'"><span class="no">'+n+'</span>'+hl(c)+'</div>';}).join('');
+const old=S.out.slice(0,S.out.length-S.outNew.length);
+let t='<span class="pr">$ '+(pr.ce?'javac':'java '+esc(pr.main))+'</span><pre>';
+if(S.ce)t+='<span class="crash">'+esc(S.ce)+'</span>';else t+=lines(old,'')+lines(S.outNew,'new')+(S.out?'':'<span class="pr">(no output yet)</span>');$('term').innerHTML=t+'</pre>';
+$('stepno').textContent='Step '+(i+1)+' of '+pr.s.length;$('stepq').textContent=st.q;$('stepn').textContent=st.n;
+let ph='';
+if(S.ce)ph='<div class="ce mono"><p class="h">compile error · the program never runs</p>'+esc(S.ce)+'</div>';
+else{ph+='<div class="panel'+(S.vChg&&S.v.length?' flash':'')+'"><p class="h">variables</p>'+(S.v.length?S.v.map(x=>'<div class="vr mono"><span class="vn">'+esc(x[0])+'</span><span class="vt">'+esc(x[1])+'</span><span class="vv'+(String(x[2]).startsWith('→')?' ref':'')+'">'+esc(x[2])+'</span></div>').join(''):'<p class="none">none yet</p>')+'</div>';
+ph+='<div class="panel'+(S.hChg&&S.h.length?' flash':'')+'"><p class="h">heap objects</p>'+(S.h.length?'<div class="objs">'+S.h.map(o=>'<div class="ob mono'+(o[3]==='c'?' chg':o[3]==='g'?' gone':'')+'"><b>'+esc(o[0])+' · '+esc(o[1])+'</b>'+(o[2]?'<span class="f">'+esc(o[2])+'</span>':'')+'</div>').join('')+'</div>':'<p class="none">none yet</p>')+'</div>';}
+$('panels').innerHTML=ph;
+$('prev').disabled=i===0;$('next').disabled=i===pr.s.length-1;$('cnt').textContent=(i+1)+' / '+pr.s.length;
+$('bar').innerHTML=pr.s.map((_,k)=>'<span class="seg'+(k===i?' on':k<i?' done':'')+'" data-k="'+k+'"></span>').join('');
+$('bar').querySelectorAll('.seg').forEach(d=>d.onclick=()=>{i=+d.dataset.k;render();});}
+$('next').onclick=()=>{if(i<P[p].s.length-1){i++;render();}};$('prev').onclick=()=>{if(i>0){i--;render();}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('next').click();}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click();}});
+$('foot').textContent=FOOT;render();
+</script><script>
+(()=>{const name=typeof render==='function'?'render':typeof draw==='function'?'draw':null;if(!name)return;
+const rows=()=>[...document.querySelectorAll('.chips,.tabs,.sc,.modes,.ops')];
+const orig=window[name];
+window[name]=function(){const keep=rows().map(r=>r.scrollLeft);const out=orig.apply(this,arguments);
+  rows().forEach((r,n)=>{r.scrollLeft=keep[n]||0;const b=r.querySelector('.cur,.on');
+    if(b&&(b.offsetLeft<r.scrollLeft||b.offsetLeft+b.offsetWidth>r.scrollLeft+r.clientWidth-30))r.scrollLeft=b.offsetLeft-r.clientWidth/2+b.offsetWidth/2;});
+  return out;};
+new MutationObserver(()=>requestAnimationFrame(()=>{try{window[name]()}catch(e){}})).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();
+</script></body></html>

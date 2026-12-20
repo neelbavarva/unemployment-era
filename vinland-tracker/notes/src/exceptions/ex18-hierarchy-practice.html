@@ -1,0 +1,202 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#18 Exception Hierarchy · practice</title>
+<style>
+:root{--bg:#191919;--s1:#202020;--s2:#262626;--s3:#2e2e2c;--t1:#ededed;--t2:#b4b2a9;--tm:#888780;--b:#333331;--bs:#4a4a47;
+--hl:#3d2a0a;--hlt:#fac775;--hlb:#ef9f27;--acc:#85b7eb;--accbg:#0c447c;
+--ex:#501313;--ext:#f7c1c1;--exb:#e24b4a;--sup:#412402;--supt:#fac775;--cau:#26215c;--caut:#cecbf6;
+--ok:#173404;--okt:#c0dd97;--okb:#639922;--term:#0e0e0e;--termt:#c0dd97;--btn:#ededed;--btnt:#191919}
+@media (prefers-color-scheme:light){:root{--bg:#fff;--s1:#f7f6f3;--s2:#fff;--s3:#f1efe8;--t1:#2c2c2a;--t2:#5f5e5a;--tm:#888780;--b:#e3e1da;--bs:#c9c7bf;
+--hl:#faeeda;--hlt:#633806;--hlb:#ba7517;--acc:#185fa5;--accbg:#e6f1fb;
+--ex:#fcebeb;--ext:#791f1f;--exb:#e24b4a;--sup:#faeeda;--supt:#633806;--cau:#eeedfe;--caut:#3c3489;
+--ok:#eaf3de;--okt:#27500a;--okb:#639922;--term:#1f1f1e;--termt:#c0dd97;--btn:#2c2c2a;--btnt:#fff}}
+*{box-sizing:border-box}
+body{margin:0;padding:16px 18px 20px;background:var(--bg);color:var(--t1);font:14px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+button{font:inherit}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.pick{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+.pick.cur{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.pick .cx{color:var(--exb);font-weight:700;margin-left:5px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:0 0 2px}
+.title{font-size:17px;font-weight:600;margin:0}
+.tag{font-size:11.5px;color:var(--t2);background:var(--s3);padding:2px 8px;border-radius:6px}
+.desc{color:var(--t2);margin:2px 0 12px;font-size:13.5px}
+.layout{display:grid;grid-template-columns:minmax(320px,6fr) minmax(0,7fr);gap:16px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.code{border:1px solid var(--b);border-radius:12px;background:var(--s1);font-size:12.5px;line-height:1.8;padding:8px 0;overflow-x:auto;margin:0}
+.ln{padding:0 14px 0 6px;white-space:pre;color:var(--t2);border-left:3px solid transparent}
+.ln.on{background:var(--hl);color:var(--hlt);border-left-color:var(--hlb)}
+.ln .no{display:inline-block;width:22px;color:var(--tm);text-align:right;margin-right:12px;user-select:none}
+.term{background:var(--term);color:var(--termt);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:12.5px;min-height:56px}
+.term .pr{color:#888780}.term pre{margin:4px 0 0;font:inherit;white-space:pre-wrap}
+.term .crash{color:#f09595}.term .new{background:rgba(151,196,89,.18);border-radius:3px}
+.step{background:var(--s3);border-radius:12px;padding:12px 14px;margin:0 0 10px;border-left:4px solid var(--hlb)}
+.stepno{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tm);margin:0 0 3px}
+.stepq{font-size:15px;font-weight:600;margin:0 0 5px}
+.stepn{margin:0;line-height:1.6}
+.ctrl{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.btn{font-size:13px;padding:7px 15px;border-radius:8px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+.btn.pri{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.btn:disabled{opacity:.35;cursor:default}
+.bar{display:flex;gap:3px;flex:1;min-width:120px}
+.seg{flex:1;height:7px;border-radius:4px;background:var(--b);cursor:pointer}
+.seg.done{background:var(--bs)}.seg.on{background:var(--hlb)}
+.cnt{font-size:12.5px;color:var(--t2)}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.panels{grid-template-columns:1fr}}
+.panel{border:1px solid var(--b);background:var(--s1);border-radius:12px;padding:9px 11px}
+.panel.wide{grid-column:1/-1}
+.h{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tm);margin:0 0 7px}
+.fr{border:1px solid var(--bs);border-radius:8px;padding:5px 9px;margin:0 0 6px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;background:var(--s2)}
+.fr.top{border-color:var(--acc)}
+.fr .bd{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--s3);color:var(--tm)}
+.fr.top .bd{background:var(--accbg);color:var(--acc)}
+.none{font-size:12.5px;color:var(--tm);font-style:italic}
+.ex{border:1px solid var(--exb);background:var(--ex);color:var(--ext);border-radius:8px;padding:7px 10px;font-size:12.5px}
+.ex b{font-weight:600}
+.cause{margin-top:6px;padding:4px 8px;border-radius:6px;background:var(--cau);color:var(--caut);font-size:12px}
+.supp{margin-top:6px;padding:4px 8px;border-radius:6px;background:var(--sup);color:var(--supt);font-size:12px}
+.res{display:flex;gap:6px;flex-wrap:wrap}
+.r{font-size:12.5px;padding:4px 9px;border-radius:7px;border:1px dashed var(--bs);color:var(--tm)}
+.r.open{background:var(--ok);color:var(--okt);border:1px solid var(--okb)}
+.r.closed{background:var(--s2);color:var(--t2);border:1px solid var(--bs)}
+.r.fail{background:var(--ex);color:var(--ext);border:1px solid var(--exb)}
+.ce{border:1px solid var(--exb);background:var(--ex);color:var(--ext);border-radius:12px;padding:10px 12px;font-size:12.5px}
+.ce .h{color:var(--ext)}
+.chg{outline:2px solid var(--hlb);outline-offset:2px}
+.foot{font-size:12px;color:var(--t2);margin:14px 0 0;border-top:1px solid var(--b);padding-top:10px}
+</style></head><body>
+<div class="chips" id="chips"></div>
+<div class="head"><h1 class="title" id="title"></h1><span id="tags" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>
+<p class="desc" id="desc"></p>
+<div class="layout">
+  <div><pre class="code mono" id="code"></pre><div class="term mono" id="term"></div></div>
+  <div>
+    <div class="step"><p class="stepno" id="stepno"></p><p class="stepq" id="stepq"></p><p class="stepn" id="stepn"></p></div>
+    <div class="ctrl"><button class="btn" id="prev">← Prev</button><button class="btn pri" id="next">Next →</button><div class="bar" id="bar"></div><span class="cnt" id="cnt"></span></div>
+    <div id="panels"></div>
+  </div>
+</div>
+<p class="foot" id="foot"></p>
+<script>
+const FOOT=`#18 Exception Hierarchy · checked (under Exception, not RuntimeException) → compiler forces handle-or-declare · unchecked (RuntimeException + Error) → compiler silent · a catch matches its type OR any subclass · ✕ = compile-error case`;
+const AIOOBE={t:`ArrayIndexOutOfBoundsException`,m:`Index 5 out of bounds for length 2`};
+const SOE={t:`StackOverflowError`};
+const P=[
+{name:`Unchecked travels up`,main:`Deep`,tags:[`propagation`,`call stack`],desc:`An exception nobody catches moves down the call stack frame by frame until it kills the program.`,
+code:[`class Deep {`,`    static void b() {`,`        int[] arr = new int[2];`,`        arr[5] = 1;`,`    }`,`    static void a() { b(); }`,`    public static void main(String[] args) {`,`        System.out.println("start");`,`        a();`,`        System.out.println("end");`,`    }`,`}`],
+s:[{l:7,q:`main() starts`,n:`Prints "start".`,fr:[`main()`],o:`start\n`},
+{l:8,q:`main calls a()`,n:`a() goes on top of the stack. main waits.`,fr:[`main()`,`a()`]},
+{l:5,q:`a calls b()`,n:`b() is now on top.`,fr:[`main()`,`a()`,`b()`]},
+{l:3,q:`arr[5] on a size-2 array`,n:`Throws ArrayIndexOutOfBoundsException (unchecked). b() has no catch.`,ex:AIOOBE},
+{l:5,q:`b() is popped → the exception lands in a()`,n:`a() has no catch either. Exceptions move DOWN the stack one frame at a time, looking for a matching catch.`,fr:[`main()`,`a()`]},
+{l:8,q:`a() is popped → the exception lands in main()`,n:`main() has no catch.`,fr:[`main()`]},
+{l:9,q:`main() dies → the program crashes`,n:`"end" never prints. The JVM prints the exception and its stack trace (to stderr).`,fr:[],o:`!Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 2\n`}]},
+{name:`Parent catch, child exception`,main:`CatchParent`,tags:[`matching`,`subclass`],desc:`catch (RuntimeException e) catches ArrayIndexOutOfBoundsException, because a catch matches its type or ANY subclass.`,
+code:[`class CatchParent {`,`    public static void main(String[] args) {`,`        try {`,`            int[] arr = new int[2];`,`            arr[5] = 1;`,`            System.out.println("after");`,`        } catch (RuntimeException e) {`,`            System.out.println("caught " + e.getClass().getSimpleName());`,`        }`,`        System.out.println("end");`,`    }`,`}`],
+s:[{l:4,q:`arr[5] = 1`,n:`Throws ArrayIndexOutOfBoundsException. "after" is skipped.`,fr:[`main()`],ex:AIOOBE},
+{l:6,q:`Does catch (RuntimeException) match?`,n:`YES. AIOOBE → IndexOutOfBoundsException → RuntimeException. It IS-A RuntimeException, so the parent catch matches.`},
+{l:7,q:`The catch runs`,n:`The exception is handled (gone). getSimpleName() gives the REAL class name.`,ex:null,o:`caught ArrayIndexOutOfBoundsException\n`},
+{l:9,q:`The program continues after the try`,n:`Once a catch handles it, everything after the try/catch runs normally.`,o:`end\n`}]},
+{name:`Wrong catch type`,main:`WrongCatch`,tags:[`NPE`,`no match`],desc:`A catch only matches its own family. An NPE flies straight past catch (ArrayIndexOutOfBoundsException).`,
+code:[`class WrongCatch {`,`    public static void main(String[] args) {`,`        try {`,`            String s = null;`,`            s.length();`,`        } catch (ArrayIndexOutOfBoundsException e) {`,`            System.out.println("caught");`,`        }`,`        System.out.println("end");`,`    }`,`}`],
+s:[{l:3,q:`String s = null`,n:`s holds no object.`,fr:[`main()`]},
+{l:4,q:`s.length() on null`,n:`Calling a method through a null arrow → NullPointerException. No array is involved here at all.`,ex:{t:`NullPointerException`,m:`Cannot invoke "String.length()"`}},
+{l:5,q:`Does catch (ArrayIndexOutOfBoundsException) match?`,n:`NO. NPE and AIOOBE are siblings under RuntimeException, not parent and child.`},
+{l:8,q:`Not caught → crash`,n:`"caught" and "end" never print. Name the exception from what the line actually does: null → NPE, bad index → AIOOBE, /0 → ArithmeticException.`,fr:[],o:`!Exception in thread "main" java.lang.NullPointerException\n`}]},
+{name:`Divide by zero`,main:`Divide`,tags:[`ArithmeticException`],desc:`Integer division by zero is a runtime bug → ArithmeticException (unchecked). It compiles fine.`,
+code:[`class Divide {`,`    public static void main(String[] args) {`,`        try {`,`            int x = 10 / 0;`,`            System.out.println(x);`,`        } catch (ArithmeticException e) {`,`            System.out.println("caught: " + e.getMessage());`,`        }`,`    }`,`}`],
+s:[{l:3,q:`10 / 0`,n:`Throws ArithmeticException with the message "/ by zero". println(x) is skipped.`,fr:[`main()`],ex:{t:`ArithmeticException`,m:`/ by zero`}},
+{l:5,q:`catch (ArithmeticException) matches`,n:`Exact type → handled.`},
+{l:6,q:`print the message`,n:`getMessage() returns the text the exception was created with.`,ex:null,o:`caught: / by zero\n`}]},
+{name:`Checked, not handled`,main:`Sleep`,ce:1,cm:`unreported exception InterruptedException`,tags:[`checked`,`compile error`],desc:`Thread.sleep throws InterruptedException, a CHECKED exception. Ignoring it doesn't compile.`,
+code:[`class Sleep {`,`    public static void main(String[] args) {`,`        Thread.sleep(100);`,`        System.out.println("woke up");`,`    }`,`}`],
+s:[{l:2,q:`javac checks every call`,n:`Thread.sleep is declared "throws InterruptedException". It's checked: under Exception but NOT under RuntimeException.`,ce:`Sleep.java:3: error: unreported exception InterruptedException; must be caught or declared to be thrown`},
+{l:2,q:`Fix: handle OR declare`,n:`Either wrap the call in try/catch(InterruptedException), or add "throws InterruptedException" to the method. Programs 6 and 7 show both. Tip: methods that touch the outside world (threads, files, DB) usually throw checked exceptions.`}]},
+{name:`Checked: handle it`,main:`SleepHandle`,tags:[`checked`,`throws`,`try/catch`],desc:`load() DECLARES the checked exception, so its caller must catch it. Here nothing actually goes wrong.`,
+code:[`class SleepHandle {`,`    static void load() throws InterruptedException {`,`        Thread.sleep(10);`,`        System.out.println("loaded");`,`    }`,`    public static void main(String[] args) {`,`        try {`,`            load();`,`        } catch (InterruptedException e) {`,`            System.out.println("interrupted");`,`        }`,`        System.out.println("end");`,`    }`,`}`],
+s:[{l:7,q:`main calls load()`,n:`load() says "throws InterruptedException", so main had to put the call inside try/catch.`,fr:[`main()`,`load()`]},
+{l:2,q:`sleep runs normally`,n:`Declaring an exception doesn't mean it WILL happen. It just might.`},
+{l:3,q:`print loaded`,n:`No exception was thrown.`,o:`loaded\n`},
+{l:11,q:`back in main, the catch is skipped`,n:`Nothing was thrown, so the catch block doesn't run.`,fr:[`main()`],o:`end\n`}]},
+{name:`Checked: declare it`,main:`SleepDeclare`,tags:[`checked`,`throws on main`],desc:`Declaring "throws" on main is also legal. The exception would just crash the program if it happened.`,
+code:[`class SleepDeclare {`,`    public static void main(String[] args) throws InterruptedException {`,`        Thread.sleep(10);`,`        System.out.println("woke up");`,`    }`,`}`],
+s:[{l:2,q:`main declares it → it compiles`,n:`"Declare" means: it's my caller's problem. main's caller is the JVM, which would just crash if it happened.`,fr:[`main()`]},
+{l:3,q:`no interruption`,n:`Runs normally.`,o:`woke up\n`}]},
+{name:`Catching a checked exception that can't happen`,main:`NeverThrown`,ce:1,cm:`is never thrown in body of corresponding try statement`,tags:[`checked`,`compile error`],desc:`The compiler knows exactly which CHECKED exceptions a try can throw. Catching one that can't happen is dead code, so it's rejected.`,
+code:[`class NeverThrown {`,`    public static void main(String[] args) {`,`        try {`,`            System.out.println("hi");`,`        } catch (java.io.IOException e) {`,`            System.out.println("io");`,`        }`,`    }`,`}`],
+s:[{l:4,q:`javac: can println throw IOException?`,n:`No. For a SPECIFIC checked exception, javac checks that the try body can actually throw it.`,ce:`NeverThrown.java:5: error: exception IOException is never thrown in body of corresponding try statement`},
+{l:4,q:`Compare with program 9`,n:`An unchecked exception like catch (NullPointerException), or catch (Exception) / catch (Throwable), would compile here, because unchecked exceptions can come from anywhere.`}]},
+{name:`catch (Exception) always compiles`,main:`CatchAll`,tags:[`Exception`,`unchecked`],desc:`Exception is the parent of ALL the unchecked RuntimeExceptions too, so javac can never prove the catch is dead code.`,
+code:[`class CatchAll {`,`    public static void main(String[] args) {`,`        try {`,`            int x = 5;`,`        } catch (Exception e) {`,`            System.out.println("never");`,`        }`,`        System.out.println("compiles fine");`,`    }`,`}`],
+s:[{l:4,q:`javac: allowed?`,n:`Yes. catch (Exception) and catch (Throwable) always compile, because they also cover unchecked exceptions, which any code could throw.`,fr:[`main()`]},
+{l:3,q:`int x = 5 runs`,n:`Nothing is thrown, so the catch is skipped.`},
+{l:7,q:`continue`,n:`Normal flow.`,o:`compiles fine\n`}]},
+{name:`Error slips past catch (Exception)`,main:`Overflow`,tags:[`Error`,`StackOverflowError`],desc:`Infinite recursion → StackOverflowError. It's an ERROR, not an Exception, so catch (Exception) doesn't see it.`,
+code:[`class Overflow {`,`    static int depth = 0;`,`    static void boom() { depth++; boom(); }`,`    public static void main(String[] args) {`,`        try {`,`            boom();`,`        } catch (Exception e) {`,`            System.out.println("caught");`,`        }`,`        System.out.println("end");`,`    }`,`}`],
+s:[{l:5,q:`main calls boom()`,n:`boom() calls itself with no base case.`,fr:[`main()`,`boom()`]},
+{l:2,q:`a new frame every call…`,n:`The stack keeps growing.`,fr:[`main()`,`boom()`,`boom()`,`… thousands more boom() …`]},
+{l:2,q:`the stack is full`,n:`The JVM throws StackOverflowError. Throwable → ERROR → StackOverflowError. Not under Exception.`,ex:SOE},
+{l:6,q:`Does catch (Exception) match?`,n:`NO. Error and Exception are siblings under Throwable. All the boom() frames are popped as it passes.`,fr:[`main()`]},
+{l:9,q:`crash`,n:`"caught" and "end" never print. This is the "Errors mean the JVM itself is in trouble" family.`,fr:[],o:`!Exception in thread "main" java.lang.StackOverflowError\n`}]},
+{name:`catch (Throwable) catches everything`,main:`OverflowCatch`,tags:[`Throwable`,`don't do this`],desc:`Same program, but catching Throwable, the root of everything. It works, but it's a bad idea in real code.`,
+code:[`class OverflowCatch {`,`    static void boom() { boom(); }`,`    public static void main(String[] args) {`,`        try {`,`            boom();`,`        } catch (Throwable t) {`,`            System.out.println("caught " + t.getClass().getSimpleName());`,`        }`,`        System.out.println("end");`,`    }`,`}`],
+s:[{l:4,q:`boom() recurses`,n:`Frames pile up.`,fr:[`main()`,`boom()`,`… thousands more boom() …`]},
+{l:1,q:`StackOverflowError`,n:`Same error as before.`,ex:SOE},
+{l:5,q:`catch (Throwable) matches`,n:`Throwable is the parent of Error AND Exception, so it catches anything.`,fr:[`main()`]},
+{l:6,q:`handled`,n:`It works here, but after a real OutOfMemoryError or similar, the JVM may be broken. Never catch Throwable or Error in normal code.`,ex:null,o:`caught StackOverflowError\n`},
+{l:8,q:`continue`,n:`Normal flow.`,o:`end\n`}]},
+{name:`Bad cast`,main:`Cast`,tags:[`ClassCastException`,`runtime check`],desc:`A downcast compiles, but it's checked at RUNTIME. A String is not an Integer.`,
+code:[`class Cast {`,`    public static void main(String[] args) {`,`        Object o = "hi";`,`        try {`,`            Integer n = (Integer) o;`,`        } catch (ClassCastException e) {`,`            System.out.println("not an Integer");`,`        }`,`    }`,`}`],
+s:[{l:2,q:`Object o = "hi"`,n:`The variable type is Object, but the real object is a String.`,fr:[`main()`]},
+{l:4,q:`(Integer) o`,n:`The compiler allows it (an Object might be an Integer). At runtime the JVM checks the real object → String ≠ Integer → ClassCastException.`,ex:{t:`ClassCastException`,m:`class String cannot be cast to class Integer`}},
+{l:6,q:`caught`,n:`Use instanceof to check first: if (o instanceof Integer n) { … }.`,ex:null,o:`not an Integer\n`}]}
+];
+
+let p=0,i=0;const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function state(prog,k){let fr=[],ex=null,res=null,out='',outNew='',ce=null,prevEx=null,prevRes=null;
+  for(let j=0;j<=k;j++){const s=prog.s[j];prevEx=ex;prevRes=res;
+    if(s.fr!==undefined)fr=s.fr;if(s.ex!==undefined)ex=s.ex;if(s.res!==undefined)res=s.res;
+    if(s.ce!==undefined)ce=s.ce;
+    if(s.o){out+=s.o;if(j===k)outNew=s.o;}}
+  return {fr,ex,res,out,outNew,ce,exChg:JSON.stringify(ex)!==JSON.stringify(prevEx),resChg:JSON.stringify(res)!==JSON.stringify(prevRes)};}
+function exHtml(ex){if(!ex)return '<p class="none">none</p>';
+  let h='<div class="ex mono">💥 <b>'+esc(ex.t)+'</b>'+(ex.m?': '+esc(ex.m):'');
+  if(ex.c)h+='<div class="cause">caused by: '+esc(ex.c)+'</div>';
+  if(ex.sp)ex.sp.forEach(x=>h+='<div class="supp">suppressed: '+esc(x)+'</div>');
+  return h+'</div>';}
+function termHtml(prog,S){
+  const lines=(t,cls)=>t.split('\n').map((ln,ix,arr)=>{if(ix===arr.length-1&&ln==='')return '';const c=ln.startsWith('!')?'crash':'';const body=esc(ln.replace(/^!/,''));return '<span class="'+[c,cls].filter(Boolean).join(' ')+'">'+body+'</span>\n';}).join('');
+  const old=S.out.slice(0,S.out.length-S.outNew.length);
+  let h='<span class="pr">$ '+(prog.ce?'javac '+esc(prog.main)+'.java':'java '+esc(prog.main))+'</span><pre>';
+  if(S.ce)h+='<span class="crash">'+esc(S.ce)+'</span>';
+  else h+=lines(old,'')+lines(S.outNew,'new')+(S.out?'':'<span class="pr">(no output yet)</span>');
+  return h+'</pre>';}
+function render(){const prog=P[p],st=prog.s[i],S=state(prog,i);
+  $('chips').innerHTML=P.map((x,k)=>'<button class="pick'+(k===p?' cur':'')+'" data-k="'+k+'">'+(k+1)+' · '+esc(x.name)+(x.ce?'<span class="cx" title="compile error case">✕</span>':'')+'</button>').join('');
+  $('chips').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{p=+b.dataset.k;i=0;render();});
+  $('title').textContent=prog.name;$('tags').innerHTML=(prog.tags||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('');
+  $('desc').textContent=prog.desc;
+  $('code').innerHTML=prog.code.map((c,k)=>'<div class="ln'+(k===st.l?' on':'')+'"><span class="no">'+(k+1)+'</span>'+esc(c)+'</div>').join('');
+  $('term').innerHTML=termHtml(prog,S);
+  $('stepno').textContent='Step '+(i+1)+' of '+prog.s.length+(st.l>=0?'  ·  line '+(st.l+1):'');
+  $('stepq').textContent=st.q;$('stepn').textContent=st.n;
+  let ph='';
+  if(S.ce){ph='<div class="ce mono"><p class="h">compile error · the program never runs</p>'+esc(S.ce)+'</div>';}
+  else{
+    const fr=S.fr.length?S.fr.slice().reverse().map((f,ix)=>'<div class="fr mono'+(ix===0?' top':'')+'"><span>'+esc(f)+'</span><span class="bd">'+(ix===0?'running':'waiting')+'</span></div>').join(''):'<p class="none">empty: program finished</p>';
+    ph='<div class="panels"><div class="panel"><p class="h">call stack (top = running)</p>'+fr+'</div><div class="panel'+(S.exChg&&S.ex?' chg':'')+'"><p class="h">exception in flight</p>'+exHtml(S.ex)+'</div>';
+    if(prog.hasRes){const r=S.res||{};const ks=Object.keys(r);ph+='<div class="panel wide'+(S.resChg?' chg':'')+'"><p class="h">resources</p><div class="res">'+(ks.length?ks.map(n=>'<span class="r mono '+(r[n]==='none'?'':r[n])+'">'+esc(n)+': '+({open:'open',closed:'closed',fail:'close failed',none:'never opened'}[r[n]])+'</span>').join(''):'<span class="none">none yet</span>')+'</div></div>';}
+    ph+='</div>';}
+  $('panels').innerHTML=ph;
+  $('prev').disabled=i===0;$('next').disabled=i===prog.s.length-1;$('cnt').textContent=(i+1)+' / '+prog.s.length;
+  $('bar').innerHTML=prog.s.map((_,k)=>'<span class="seg'+(k===i?' on':k<i?' done':'')+'" data-k="'+k+'"></span>').join('');
+  $('bar').querySelectorAll('.seg').forEach(d=>d.onclick=()=>{i=+d.dataset.k;render();});}
+$('next').onclick=()=>{if(i<P[p].s.length-1){i++;render();}};
+$('prev').onclick=()=>{if(i>0){i--;render();}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('next').click();}if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click();}});
+$('foot').textContent=FOOT;
+render();
+</script></body></html>

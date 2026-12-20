@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="420" viewBox="0 0 680 420"><style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.th{font-size:14px;font-weight:600;fill:#EDEDED}.ts{font-size:12px;fill:#B4B2A9}rect{stroke-width:1}.p{fill:#26215C;stroke:#7F77DD}.g{fill:#04342C;stroke:#1D9E75}.n{fill:#2C2C2A;stroke:#888780}</style>
+<rect width="680" height="420" rx="14" fill="#1E1E1E"/>
+<text class="th" x="140" y="36" text-anchor="end" dominant-baseline="central">byte</text>
+<rect class="p" x="160" y="20" width="52" height="32" rx="4"/>
+<text class="th" x="140" y="80" text-anchor="end" dominant-baseline="central">short</text>
+<rect class="p" x="160" y="64" width="52" height="32" rx="4"/><rect class="p" x="216" y="64" width="52" height="32" rx="4"/>
+<text class="th" x="140" y="124" text-anchor="end" dominant-baseline="central">int</text>
+<rect class="p" x="160" y="108" width="52" height="32" rx="4"/><rect class="p" x="216" y="108" width="52" height="32" rx="4"/><rect class="p" x="272" y="108" width="52" height="32" rx="4"/><rect class="p" x="328" y="108" width="52" height="32" rx="4"/>
+<text class="th" x="140" y="168" text-anchor="end" dominant-baseline="central">long</text>
+<rect class="p" x="160" y="152" width="52" height="32" rx="4"/><rect class="p" x="216" y="152" width="52" height="32" rx="4"/><rect class="p" x="272" y="152" width="52" height="32" rx="4"/><rect class="p" x="328" y="152" width="52" height="32" rx="4"/><rect class="p" x="384" y="152" width="52" height="32" rx="4"/><rect class="p" x="440" y="152" width="52" height="32" rx="4"/><rect class="p" x="496" y="152" width="52" height="32" rx="4"/><rect class="p" x="552" y="152" width="52" height="32" rx="4"/>
+<text class="th" x="140" y="212" text-anchor="end" dominant-baseline="central">float</text>
+<rect class="g" x="160" y="196" width="52" height="32" rx="4"/><rect class="g" x="216" y="196" width="52" height="32" rx="4"/><rect class="g" x="272" y="196" width="52" height="32" rx="4"/><rect class="g" x="328" y="196" width="52" height="32" rx="4"/>
+<text class="th" x="140" y="256" text-anchor="end" dominant-baseline="central">double</text>
+<rect class="g" x="160" y="240" width="52" height="32" rx="4"/><rect class="g" x="216" y="240" width="52" height="32" rx="4"/><rect class="g" x="272" y="240" width="52" height="32" rx="4"/><rect class="g" x="328" y="240" width="52" height="32" rx="4"/><rect class="g" x="384" y="240" width="52" height="32" rx="4"/><rect class="g" x="440" y="240" width="52" height="32" rx="4"/><rect class="g" x="496" y="240" width="52" height="32" rx="4"/><rect class="g" x="552" y="240" width="52" height="32" rx="4"/>
+<text class="th" x="140" y="300" text-anchor="end" dominant-baseline="central">char</text>
+<rect class="n" x="160" y="284" width="52" height="32" rx="4"/><rect class="n" x="216" y="284" width="52" height="32" rx="4"/>
+<text class="ts" x="284" y="300" dominant-baseline="central">one UTF-16 character</text>
+<text class="th" x="140" y="344" text-anchor="end" dominant-baseline="central">boolean</text>
+<rect class="n" x="160" y="328" width="52" height="32" rx="4" stroke-dasharray="3 3"/>
+<text class="ts" x="228" y="344" dominant-baseline="central">true / false, size decided by the JVM</text>
+<rect class="p" x="160" y="388" width="14" height="14" rx="3"/><text class="ts" x="182" y="395" dominant-baseline="central">whole numbers</text>
+<rect class="g" x="310" y="388" width="14" height="14" rx="3"/><text class="ts" x="332" y="395" dominant-baseline="central">decimals</text>
+<rect class="n" x="430" y="388" width="14" height="14" rx="3"/><text class="ts" x="452" y="395" dominant-baseline="central">char / boolean</text>
+<text class="ts" x="620" y="395" text-anchor="end" dominant-baseline="central">1 cell = 1 byte</text>
+</svg>

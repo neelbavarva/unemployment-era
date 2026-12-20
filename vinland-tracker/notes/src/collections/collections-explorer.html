@@ -1,0 +1,243 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java Collections explorer</title>
+<style>
+:root{--bg:#191919;--s1:#202020;--s2:#262626;--s3:#2e2e2c;--t1:#ededed;--t2:#b4b2a9;--tm:#888780;--b:#333331;--bs:#4a4a47;
+--ifc:#2e2e2c;--ifcb:#888780;--col:#085041;--colb:#5dcaa5;--colt:#e1f5ee;--map:#712b13;--mapb:#f0997b;--mapt:#faece7;--sel:#85b7eb;
+--g:#173404;--gt:#c0dd97;--bl:#0c447c;--blt:#b5d4f4;--am:#412402;--amt:#fac775;--rd:#501313;--rdt:#f7c1c1}
+@media (prefers-color-scheme:light){:root{--bg:#fff;--s1:#f7f6f3;--s2:#fff;--s3:#f1efe8;--t1:#2c2c2a;--t2:#5f5e5a;--tm:#888780;--b:#e3e1da;--bs:#c9c7bf;
+--ifc:#f1efe8;--ifcb:#b4b2a9;--col:#e1f5ee;--colb:#0f6e56;--colt:#085041;--map:#faece7;--mapb:#993c1d;--mapt:#712b13;--sel:#185fa5;
+--g:#eaf3de;--gt:#27500a;--bl:#e6f1fb;--blt:#0c447c;--am:#faeeda;--amt:#633806;--rd:#fcebeb;--rdt:#791f1f}}
+*{box-sizing:border-box}body{margin:0;padding:18px 20px 24px;background:var(--bg);color:var(--t1);font:14px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+h1{font-size:18px;font-weight:600;margin:0}.sub{color:var(--t2);margin:2px 0 14px;font-size:13px}
+.tabs{display:flex;gap:6px;margin:0 0 14px}.tab{font:inherit;font-size:13px;padding:6px 14px;border-radius:8px;border:1px solid var(--bs);background:var(--s2);color:var(--t1);cursor:pointer}
+.tab.on{background:var(--t1);color:var(--bg);border-color:var(--t1)}
+.roots{display:grid;grid-template-columns:3fr 1fr;gap:10px;margin-bottom:6px}
+.root{background:var(--ifc);border:1px solid var(--ifcb);border-radius:10px;padding:8px;text-align:center;font-size:13px;cursor:pointer;color:var(--t1)}
+.root small{display:block;color:var(--tm);font-size:11.5px}
+.tree{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.colm{display:flex;flex-direction:column;gap:6px;position:relative}
+.mapbox{border:1px dashed var(--bs);border-radius:12px;padding:8px}
+.n{font:inherit;text-align:center;border-radius:10px;padding:7px 6px;cursor:pointer;border:1px solid;line-height:1.25;transition:transform .08s}
+.n:hover{transform:translateY(-1px)}.n b{font-weight:600;font-size:13px;display:block}.n small{font-size:11px;opacity:.85}
+.n.i{background:var(--ifc);border-color:var(--ifcb);color:var(--t1)}.n.c{background:var(--col);border-color:var(--colb);color:var(--colt)}
+.n.m{background:var(--map);border-color:var(--mapb);color:var(--mapt)}.n.leg{border-style:dashed}
+.n.sel,.root.sel{outline:2px solid var(--sel);outline-offset:2px}
+.dn{text-align:center;color:var(--tm);font-size:12px;line-height:1}
+.leg{font-size:12px;color:var(--tm);margin:10px 0 0}
+.panel{margin-top:16px;border:1px solid var(--b);border-radius:14px;background:var(--s1);padding:16px 18px}
+.ph{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.ph h2{margin:0;font-size:20px}
+.kind{font-size:11.5px;padding:2px 8px;border-radius:6px;background:var(--s3);color:var(--t2)}
+.impl{color:var(--t2);font-size:13px;margin:2px 0 10px}
+.simple{background:var(--s2);border-left:3px solid var(--sel);padding:8px 12px;margin:0 0 12px;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 12px}
+.f{background:var(--s3);border-radius:8px;padding:7px 10px}.f p{margin:0;font-size:11.5px;color:var(--tm)}.f b{font-size:13.5px;font-weight:600}
+.build{background:var(--bg);border:1px solid var(--b);border-radius:10px;padding:10px 12px;font-size:12.5px;white-space:pre;overflow-x:auto;margin:0 0 14px;color:var(--t1)}
+h3{font-size:14px;margin:14px 0 6px;color:var(--t1)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-weight:600;color:var(--t2);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--bs)}
+td{padding:7px 8px;border-bottom:1px solid var(--b);vertical-align:top}td.why{color:var(--t2);font-size:12.5px}
+.bx{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px 7px;border-radius:6px;white-space:nowrap}
+.k1{background:var(--g);color:var(--gt)}.kl{background:var(--bl);color:var(--blt)}.kn{background:var(--am);color:var(--amt)}.kx{background:var(--rd);color:var(--rdt)}.k0{background:var(--s3);color:var(--tm)}
+ul{margin:4px 0 0;padding-left:20px}li{margin:3px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font:inherit;font-size:12.5px;padding:4px 10px;border-radius:8px;border:1px solid var(--colb);background:var(--col);color:var(--colt);cursor:pointer}
+.chip.m{border-color:var(--mapb);background:var(--map);color:var(--mapt)}
+.matrix td,.matrix th{text-align:center}.matrix td:first-child,.matrix th:first-child{text-align:left}
+.matrix tr{cursor:pointer}.matrix tr:hover td{background:var(--s2)}
+.note{font-size:12px;color:var(--tm);margin:8px 0 0}
+@media (max-width:640px){.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.roots{grid-template-columns:1fr}}
+</style></head><body>
+<h1>Java Collections explorer</h1>
+<p class="sub">Click any box: how it's built, its rules, and best / average / worst cost for every operation. All behaviour checked on real Java.</p>
+<div class="tabs"><button class="tab on" data-v="tree">Hierarchy</button><button class="tab" data-v="matrix">Cheat matrix</button></div>
+<div id="vtree">
+<div class="roots"><div class="root" data-k="Collection">Iterable → Collection<small>single items · for-each works</small></div><div class="root" data-k="Map">Map<small>key → value pairs · NOT a Collection</small></div></div>
+<div class="tree">
+<div class="colm"><button class="n i" data-k="List"><b>List</b><small>ordered · indexed</small></button><div class="dn">↓</div>
+<button class="n c" data-k="ArrayList"><b>ArrayList</b><small>resizable array</small></button>
+<button class="n c" data-k="LinkedList"><b>LinkedList</b><small>doubly linked nodes</small></button>
+<button class="n c leg" data-k="Vector"><b>Vector / Stack</b><small>legacy · synchronized</small></button></div>
+<div class="colm"><button class="n i" data-k="Set"><b>Set</b><small>unique</small></button><div class="dn">↓</div>
+<button class="n c" data-k="HashSet"><b>HashSet</b><small>hash table</small></button>
+<button class="n c" data-k="LinkedHashSet"><b>LinkedHashSet</b><small>hash + insertion order</small></button>
+<button class="n i" data-k="NavigableSet"><b>NavigableSet</b><small>sorted set</small></button>
+<button class="n c" data-k="TreeSet"><b>TreeSet</b><small>red-black tree</small></button></div>
+<div class="colm"><button class="n i" data-k="Queue"><b>Queue</b><small>processing order</small></button>
+<button class="n c" data-k="PriorityQueue"><b>PriorityQueue</b><small>binary heap</small></button><div class="dn">↓</div>
+<button class="n i" data-k="Deque"><b>Deque</b><small>both ends</small></button>
+<button class="n c" data-k="ArrayDeque"><b>ArrayDeque</b><small>circular array</small></button>
+<button class="n c" data-k="LinkedList"><b>LinkedList</b><small>also a Deque</small></button></div>
+<div class="colm mapbox"><button class="n i" data-k="Map"><b>Map</b><small>key → value</small></button>
+<button class="n m" data-k="HashMap"><b>HashMap</b><small>bucket array</small></button>
+<button class="n m" data-k="LinkedHashMap"><b>LinkedHashMap</b><small>+ insertion / access order</small></button>
+<button class="n i" data-k="NavigableMap"><b>NavigableMap</b><small>sorted keys</small></button>
+<button class="n m" data-k="TreeMap"><b>TreeMap</b><small>red-black tree</small></button>
+<button class="n m" data-k="ConcurrentHashMap"><b>ConcurrentHashMap</b><small>thread-safe</small></button>
+<button class="n m leg" data-k="Hashtable"><b>Hashtable</b><small>legacy · synchronized</small></button></div>
+</div>
+<p class="leg">Gray = interface (the contract) · green = Collection classes · coral = Map classes · dashed = legacy, avoid in new code</p>
+</div>
+<div id="vmatrix" style="display:none"></div>
+<div class="panel" id="panel"></div>
+<script>
+const C=(s)=>{const t=(s.match(/^O\([^)]*\)/)||[s])[0];let k='kn';if(t==='—'||t==='n/a')k='k0';else if(t==='O(1)')k='k1';else if(t==='O(log n)')k='kl';else if(/n log n|n²/.test(t))k='kx';return '<span class="bx '+k+'">'+s+'</span>';};
+const D={
+Collection:{kind:'interfaces',name:'Iterable → Collection',impl:'Parent of List, Set and Queue',simple:'Everything that holds single items. Iterable is what makes for (x : c) work.',
+methods:['iterator(), forEach(...) (Iterable)','add, remove, contains, size, isEmpty','addAll, removeAll, retainAll, removeIf, stream()'],kids:['List','Set','Queue','Deque'],
+notes:['Map is NOT a Collection and not Iterable → loop over map.keySet(), values() or entrySet()','Collection (interface) ≠ Collections (utility class: sort, reverse, max, unmodifiableList…)']},
+List:{kind:'interface',name:'List',impl:'extends Collection · ArrayList, LinkedList, Vector',simple:'A numbered shelf: things stay in the order you put them, and duplicates are fine.',
+methods:['get(i), set(i, x) → set returns the OLD value','add(x), add(i, x) → add(i, x) INSERTS, everything after moves right','remove(int index) vs remove(Object value)','indexOf, contains, subList, sort, removeIf'],kids:['ArrayList','LinkedList','Vector'],
+notes:['List<Integer>: l.remove(1) removes index 1 · l.remove(Integer.valueOf(1)) removes the value 1','Program to the interface: List<Integer> l = new ArrayList<>();']},
+Set:{kind:'interface',name:'Set',impl:'extends Collection · HashSet, LinkedHashSet, TreeSet',simple:'A guest list: each name at most once.',
+methods:['add(x) → false if already there','contains(x), remove(x), size()'],kids:['HashSet','LinkedHashSet','TreeSet'],
+notes:['Hash sets decide "duplicate" with equals + hashCode · TreeSet decides with compareTo / Comparator']},
+NavigableSet:{kind:'interfaces',name:'SortedSet → NavigableSet',impl:'extends Set · TreeSet',simple:'A Set that is always kept sorted, plus "nearest value" questions.',
+methods:['first(), last(), pollFirst(), pollLast()','floor(x) ≤ x · ceiling(x) ≥ x · lower(x) < x · higher(x) > x','headSet, tailSet, subSet, descendingSet()'],kids:['TreeSet'],notes:[]},
+Queue:{kind:'interface',name:'Queue',impl:'extends Collection · PriorityQueue, ArrayDeque, LinkedList',simple:'Order tickets waiting for the chef: what gets processed next?',
+methods:['offer(x) / poll() / peek() → return false / null when they can\'t','add(x) / remove() / element() → THROW (NoSuchElementException on empty)'],kids:['PriorityQueue','ArrayDeque','LinkedList'],
+notes:['Use offer / poll / peek in BFS-style code']},
+Deque:{kind:'interface',name:'Deque',impl:'extends Queue · ArrayDeque, LinkedList',simple:'A double-ended queue: add and remove at both ends. Works as a queue AND a stack.',
+methods:['offerFirst / offerLast · pollFirst / pollLast · peekFirst / peekLast','push(x) = addFirst · pop() = removeFirst (stack works at the FRONT)'],kids:['ArrayDeque','LinkedList'],
+notes:['Use ArrayDeque instead of the legacy Stack class']},
+Map:{kind:'interface',name:'Map',impl:'separate root · HashMap, LinkedHashMap, TreeMap, ConcurrentHashMap, Hashtable',simple:'A labelled spice rack: look things up by key.',
+methods:['put(k, v) → returns the old value (or null)','get(k), getOrDefault(k, d), containsKey(k), remove(k)','merge(k, 1, Integer::sum) · computeIfAbsent(k, x -> new ArrayList<>())','keySet() → Set · values() → Collection · entrySet() → Set<Map.Entry>'],kids:['HashMap','LinkedHashMap','TreeMap','ConcurrentHashMap','Hashtable'],
+notes:['Not a Collection: it stores pairs, so add(E) makes no sense','for (Map.Entry<K,V> e : map.entrySet()) { e.getKey(); e.getValue(); }']},
+NavigableMap:{kind:'interfaces',name:'SortedMap → NavigableMap',impl:'extends Map · TreeMap',simple:'A Map kept sorted by key, plus "nearest key" and range questions.',
+methods:['firstKey(), lastKey(), firstEntry(), pollFirstEntry()','floorKey(k), ceilingKey(k), lowerKey(k), higherKey(k)','headMap, tailMap, subMap, descendingMap()'],kids:['TreeMap'],notes:['TreeMap(10,20,30): floorKey(25) = 20 · ceilingKey(25) = 30']},
+ArrayList:{kind:'class',name:'ArrayList',impl:'implements List',simple:'Lockers in one corridor: jump straight to any locker, but inserting at the front makes everyone shift.',
+facts:[['Backed by','resizable Object[] + size'],['Order','insertion (index)'],['Duplicates','✅'],['null','✅'],['Thread-safe','❌'],['Growth','×1.5: 0 → 10 → 15 → 22 → 33…']],
+build:'Object[] elementData        size = 4, capacity = 6\n[ 10 | 20 | 30 | 40 |  _ |  _ ]\n  [0]  [1]  [2]  [3]   spare\nget(i) = base address + i × 4 bytes → one jump',
+ops:[['Read / write by index','get(i), set(i, x)','O(1)','O(1)','O(1)','direct address, no searching'],
+['Add at the end','add(x)','O(1)','O(1) amortized','O(n)','worst = array full → copy into a 1.5× array'],
+['Insert at index','add(i, x)','O(1)','O(n)','O(n)','shift everything after i right · best = at the end'],
+['Remove at index','remove(i)','O(1)','O(n)','O(n)','shift everything after i left · best = last element'],
+['Search','contains(x), indexOf(x)','O(1)','O(n)','O(n)','linear scan with equals() · best = first element'],
+['Remove by value','remove(Object)','O(n)','O(n)','O(n)','scan to find it + shift the rest'],
+['Remove many while looping','it.remove() in a loop','O(n)','O(n²)','O(n²)','every removal shifts the tail → use removeIf'],
+['Remove many (right way)','removeIf(pred)','O(n)','O(n)','O(n)','one pass, each element moves at most once'],
+['Iterate','for-each','O(n)','O(n)','O(n)','contiguous memory → very cache-friendly']],
+use:['The default List','Lots of reads by index','Appending at the end'],avoid:['Many inserts / removes at the front → ArrayDeque'],
+gotchas:['new ArrayList<>(100) → size 0 · get(0) → IndexOutOfBoundsException','remove(int) vs remove(Object) on List<Integer>','Compare Integer elements with equals, not == (cache only -128..127)']},
+LinkedList:{kind:'class',name:'LinkedList',impl:'implements List AND Deque',simple:'A treasure hunt: each clue knows only the next and previous clue. Ends are instant, the middle means walking.',
+facts:[['Backed by','doubly linked Node{prev, item, next}'],['Order','insertion'],['Duplicates','✅'],['null','✅'],['Thread-safe','❌'],['Memory','~24 bytes per node + the element']],
+build:'first                                         last\n  ↓                                             ↓\n[p|10|n] ⇄ [p|20|n] ⇄ [p|30|n] ⇄ [p|40|n]\nnodes are scattered in memory → each hop ≈ a cache miss',
+ops:[['Add / remove at either end','addFirst, addLast, pollFirst, pollLast','O(1)','O(1)','O(1)','change 2 arrows'],
+['Peek at either end','peekFirst, peekLast','O(1)','O(1)','O(1)','first / last pointers'],
+['Read by index','get(i)','O(1)','O(n)','O(n)','walks from the nearer end, up to n/2 hops'],
+['Insert / remove at index','add(i, x), remove(i)','O(1)','O(n)','O(n)','walk O(n) to find it, then link O(1)'],
+['Remove at the iterator','it.remove()','O(1)','O(1)','O(1)','the iterator is already standing on the node'],
+['Search','contains(x), indexOf(x)','O(1)','O(n)','O(n)','follow the chain'],
+['Iterate','for-each','O(n)','O(n)','O(n)','fine, but much slower in practice than an array']],
+use:['Removing many elements while iterating','Rarely anything else'],avoid:['Index access','Queues / stacks → ArrayDeque is faster and lighter'],
+gotchas:['for (int i…) list.get(i) → O(n²) (measured 4.4 s for 100k)','The only common List that is also a Deque']},
+Vector:{kind:'legacy class',name:'Vector / Stack',impl:'Vector implements List · Stack extends Vector',simple:'An old ArrayList where every method takes a lock. Stack is a Vector that pushes and pops at the end.',
+facts:[['Backed by','Object[] (synchronized)'],['Growth','×2: 10 → 20 → 40 → 80'],['null','✅'],['Thread-safe','✅ one lock for everything'],['Since','Java 1.0']],
+build:'same Object[] as ArrayList\nevery method is synchronized → each call takes a lock\nStack: push / pop / peek work at the END of the array',
+ops:[['Read by index','get(i)','O(1)','O(1)','O(1)','plus the cost of a lock'],['Add at the end / push','add(x), push(x)','O(1)','O(1) amortized','O(n)','worst = grow ×2 and copy'],
+['Pop / peek','pop(), peek()','O(1)','O(1)','O(1)','last element'],['Insert / remove at index','add(i,x), remove(i)','O(1)','O(n)','O(n)','shift'],['Search','contains(x), search(x)','O(1)','O(n)','O(n)','linear scan']],
+use:['Never in new code'],avoid:['Use ArrayList, ArrayDeque, or a concurrent collection'],gotchas:['Synchronizing each method does not make compound actions (check-then-act) safe']},
+HashSet:{kind:'class',name:'HashSet',impl:'implements Set',simple:'A guest list stored in numbered lockers: jump to the right locker and check the names there.',
+facts:[['Backed by','a HashMap (element = key)'],['Order','none (looks random)'],['Duplicates','❌'],['null','one ✅'],['Thread-safe','❌'],['Growth','×2 at 75% full: 16 → 32 → 64']],
+build:'HashMap underneath: key = your element, value = a dummy PRESENT object\n[0] → banana → date\n[1] → apple → cherry\n[2] → (empty)\n[3] → fig …',
+ops:[['Add','add(x)','O(1)','O(1)','O(log n) · O(n) on resize','tree bucket when > 8 collide · resize copies everything'],
+['Search','contains(x)','O(1)','O(1)','O(log n)','one bucket · O(n) before Java 8'],
+['Remove','remove(x)','O(1)','O(1)','O(log n)','one bucket'],
+['Iterate','for-each','O(capacity + n)','O(capacity + n)','O(capacity + n)','visits empty buckets too']],
+use:['The default Set','Fast "seen before?"','Removing duplicates (order doesn\'t matter)'],avoid:['When you need order → LinkedHashSet / TreeSet'],
+gotchas:['Elements need correct equals AND hashCode','Never mutate an element after adding it','Print order is not predictable']},
+LinkedHashSet:{kind:'class',name:'LinkedHashSet',impl:'extends HashSet',simple:'The same guest list, plus a string tying the names together in arrival order.',
+facts:[['Backed by','LinkedHashMap'],['Order','insertion (first arrival)'],['Duplicates','❌'],['null','✅'],['Thread-safe','❌'],['Memory','a bit more than HashSet']],
+build:'hash buckets for O(1) lookup\n+ a doubly linked list through the entries:\nbanana ⇄ apple ⇄ cherry ⇄ date   (arrival order)\na repeated add does NOT move the element',
+ops:[['Add','add(x)','O(1)','O(1)','O(log n) · O(n) on resize','same as HashSet + link at the tail'],['Search','contains(x)','O(1)','O(1)','O(log n)','hash lookup'],
+['Remove','remove(x)','O(1)','O(1)','O(log n)','unlink 2 arrows'],['Iterate','for-each','O(n)','O(n)','O(n)','follows the links, skips empty buckets']],
+use:['Unique AND keep first-seen order (dedupe a list, keep order)'],avoid:['Sorted order → TreeSet'],gotchas:['Order = first insertion; re-adding doesn\'t move it']},
+TreeSet:{kind:'class',name:'TreeSet',impl:'implements NavigableSet',simple:'A guest list that keeps itself alphabetically sorted at all times.',
+facts:[['Backed by','a TreeMap (red-black tree)'],['Order','sorted (natural or Comparator)'],['Duplicates','❌ (by compareTo)'],['null','❌ NPE'],['Thread-safe','❌'],['Height','≤ 2·log n (always balanced)']],
+build:'          date\n        /      \\\n    banana     fig\n    /    \\       \\\napple  cherry   grape\nleft < node < right → in-order walk = sorted',
+ops:[['Add','add(x)','O(log n)','O(log n)','O(log n)','walk down + rebalance'],['Search','contains(x)','O(1)*','O(log n)','O(log n)','*only if it happens to be the root'],
+['Remove','remove(x)','O(log n)','O(log n)','O(log n)','find + rebalance'],['Min / max','first(), last(), pollFirst()','O(log n)','O(log n)','O(log n)','leftmost / rightmost node'],
+['Nearest value','floor, ceiling, lower, higher','O(log n)','O(log n)','O(log n)','one walk down the tree'],['Range view','headSet, tailSet, subSet','O(log n)','O(log n)','O(log n)','a live view, not a copy'],
+['Iterate (sorted)','for-each','O(n)','O(n)','O(n)','in-order traversal']],
+use:['Unique AND sorted','floor / ceiling questions'],avoid:['When order doesn\'t matter → HashSet is faster'],
+gotchas:['Uses compareTo, not equals: with a length Comparator, "ab" and "cd" count as the same → size 1','null → NullPointerException']},
+PriorityQueue:{kind:'class',name:'PriorityQueue',impl:'implements Queue',simple:'A waiting room where the most urgent person is always called next, no matter when they arrived.',
+facts:[['Backed by','binary min-heap in an array'],['Order','only the head is guaranteed'],['Duplicates','✅'],['null','❌ NPE'],['Thread-safe','❌ (PriorityBlockingQueue)'],['Growth','11 → 24 → 50 → 102 → 153…']],
+build:'array:  [ 1 | 2 | 4 | 5 | 3 ]\ntree:        1\n           /   \\\n          2     4\n         / \\\n        5   3\nparent i → children 2i+1, 2i+2 · only queue[0] is the min',
+ops:[['Peek the min','peek()','O(1)','O(1)','O(1)','it is queue[0]'],['Insert','offer(x)','O(1)','O(1) random input','O(log n)','sift up · worst climbs to the root (+ O(n) when the array grows)'],
+['Remove the min','poll()','O(1)','O(log n)','O(log n)','last element moves to the top and sifts down'],['Search / remove any','contains(x), remove(x)','O(1)','O(n)','O(n)','a heap is not sorted → scan'],
+['Build from a collection','new PriorityQueue<>(list)','O(n)','O(n)','O(n)','bottom-up heapify'],['Take all out in order','poll() n times','O(n log n)','O(n log n)','O(n log n)','that is heapsort'],
+['Iterate / print','for-each, toString','O(n)','O(n)','O(n)','NOT in sorted order']],
+use:['Top-K, Dijkstra, merge K lists, scheduling'],avoid:['Need sorted iteration → TreeSet / sort'],
+gotchas:['Printing shows heap order ([1, 2, 4, 5, 3]), not sorted','Max-heap: new PriorityQueue<>(Comparator.reverseOrder())']},
+ArrayDeque:{kind:'class',name:'ArrayDeque',impl:'implements Deque',simple:'A ring of seats with a head and a tail pointer: both ends move, wrapping around.',
+facts:[['Backed by','circular Object[] + head, tail'],['Order','both ends'],['Duplicates','✅'],['null','❌ NPE'],['Thread-safe','❌'],['Growth','~×2 while small, then ×1.5']],
+build:'[ _ | _ | c | d | e | _ | _ ]\n        head ↑       ↑ tail\nadd at front → head moves left · add at back → tail moves right\nindexes wrap around the array',
+ops:[['Add at either end','offerFirst, offerLast, push','O(1)','O(1) amortized','O(n)','worst = grow and copy'],['Remove at either end','pollFirst, pollLast, pop, poll','O(1)','O(1)','O(1)','move head / tail'],
+['Peek at either end','peekFirst, peekLast, peek','O(1)','O(1)','O(1)','read head / tail'],['Search / remove any','contains(x), remove(x)','O(1)','O(n)','O(n)','scan'],
+['Read by index','get(i)','n/a','n/a','n/a','not supported'],['Iterate','for-each','O(n)','O(n)','O(n)','contiguous → cache-friendly']],
+use:['The default queue (BFS) AND stack (undo, monotonic stack)'],avoid:['You need null elements or get(i)'],
+gotchas:['push / pop work at the FRONT: push 1, push 2 → [2, 1]','offer(null) → NullPointerException']},
+HashMap:{kind:'class',name:'HashMap',impl:'implements Map',simple:'A wall of numbered lockers: turn the key into a locker number, open just that one locker.',
+facts:[['Backed by','Node[] buckets'],['Order','none'],['Keys','unique'],['null','one null key, null values ✅'],['Thread-safe','❌'],['Growth','×2 when size > cap × 0.75']],
+build:'index = (n - 1) & (h ^ (h >>> 16)),   h = key.hashCode()\n[0] → banana → date → orange\n[1] → apple → cherry\n[2] → kiwi → lemon\nchain > 8 AND ≥ 64 buckets → red-black tree',
+ops:[['Insert / update','put(k, v)','O(1)','O(1) amortized','O(log n) · O(n) on resize','tree bucket when > 8 collide · resize copies everything'],
+['Lookup','get(k), containsKey(k)','O(1)','O(1)','O(log n)','one bucket · O(n) before Java 8'],['Remove','remove(k)','O(1)','O(1)','O(log n)','one bucket'],
+['Counting','merge(k, 1, Integer::sum)','O(1)','O(1)','O(log n)','one lookup + write'],['Search by value','containsValue(v)','O(n)','O(n)','O(n)','values are not hashed → scan all'],
+['Iterate','entrySet()','O(capacity + n)','O(capacity + n)','O(capacity + n)','visits empty buckets too']],
+use:['The default Map: counts, caches, id → object'],avoid:['Shared between threads → ConcurrentHashMap','Need order → LinkedHashMap / TreeMap'],
+gotchas:['Override equals → must override hashCode','Never mutate a key after put → lost forever','int n = map.get(k) when missing → NPE, use getOrDefault']},
+LinkedHashMap:{kind:'class',name:'LinkedHashMap',impl:'extends HashMap',simple:'A HashMap that also remembers the order of entries, like a guest book.',
+facts:[['Backed by','HashMap + doubly linked entries'],['Order','insertion, or access order'],['Keys','unique'],['null','null key ✅'],['Thread-safe','❌'],['Special','basis of an LRU cache']],
+build:'hash buckets for O(1) lookup\n+ head ⇄ e1 ⇄ e2 ⇄ e3 ⇄ tail   (before / after links)\nnew LinkedHashMap<>(16, 0.75f, true) → get() moves the entry to the end\noverride removeEldestEntry → evict the least recently used',
+ops:[['Insert / update','put(k, v)','O(1)','O(1) amortized','O(log n) · O(n) on resize','HashMap put + link at the tail'],['Lookup','get(k)','O(1)','O(1)','O(log n)','in access order it also relinks, O(1)'],
+['Remove','remove(k)','O(1)','O(1)','O(log n)','unlink 2 arrows'],['Evict eldest','removeEldestEntry','O(1)','O(1)','O(1)','the head of the list'],['Iterate','entrySet()','O(n)','O(n)','O(n)','follows the links, skips empty buckets']],
+use:['A map that keeps insertion order','LRU cache (#27)'],avoid:['Sorted keys → TreeMap'],gotchas:['Access order is OFF by default']},
+TreeMap:{kind:'class',name:'TreeMap',impl:'implements NavigableMap',simple:'A dictionary: keys always kept sorted, so "nearest key" questions are cheap.',
+facts:[['Backed by','red-black tree of entries'],['Order','sorted by key'],['Keys','unique (by compareTo)'],['null','key ❌ NPE · values ✅'],['Thread-safe','❌'],['Height','≤ 2·log n']],
+build:'            20:"b"\n           /      \\\n      10:"a"      30:"c"\nfloorKey(25) = 20 · ceilingKey(25) = 30 · headMap(20) = {10=a}',
+ops:[['Insert / update','put(k, v)','O(log n)','O(log n)','O(log n)','walk down + rebalance'],['Lookup','get(k), containsKey(k)','O(1)*','O(log n)','O(log n)','*only if the key is the root'],
+['Remove','remove(k)','O(log n)','O(log n)','O(log n)','find + rebalance'],['Min / max key','firstKey(), lastKey(), pollFirstEntry()','O(log n)','O(log n)','O(log n)','leftmost / rightmost'],
+['Nearest key','floorKey, ceilingKey, lowerKey, higherKey','O(log n)','O(log n)','O(log n)','one walk'],['Range view','headMap, tailMap, subMap','O(log n)','O(log n)','O(log n)','live view'],
+['Search by value','containsValue(v)','O(n)','O(n)','O(n)','scan'],['Iterate (sorted)','entrySet()','O(n)','O(n)','O(n)','in-order']],
+use:['Sorted keys, ranges, "closest key" problems (time slots, intervals)'],avoid:['Order doesn\'t matter → HashMap is faster'],gotchas:['null key → NPE','Keys compared with compareTo, not equals']},
+ConcurrentHashMap:{kind:'class',name:'ConcurrentHashMap',impl:'implements ConcurrentMap',simple:'A HashMap many threads can use at once: readers rarely wait, writers lock only their own locker.',
+facts:[['Backed by','bucket array like HashMap'],['Order','none'],['null','❌ keys AND values'],['Thread-safe','✅ fine-grained'],['Reads','mostly lock-free'],['Writes','CAS, or lock one bucket']],
+build:'[0] → a → b      ← a writer locks ONLY this bucket\n[1] → c          ← other threads keep reading / writing elsewhere\nempty bucket → CAS (compare-and-swap), no lock at all\nresize is shared between threads',
+ops:[['Lookup','get(k)','O(1)','O(1)','O(log n)','no lock for reads'],['Insert / update','put(k, v)','O(1)','O(1)','O(log n)','CAS or one bucket lock'],
+['Atomic update','merge, compute, putIfAbsent','O(1)','O(1)','O(log n)','check-then-act done safely in one call'],['Remove','remove(k)','O(1)','O(1)','O(log n)','one bucket lock'],
+['Iterate','entrySet()','O(capacity + n)','O(capacity + n)','O(capacity + n)','weakly consistent, never throws ConcurrentModificationException']],
+use:['A map shared between threads'],avoid:['Single-threaded code → HashMap'],gotchas:['No nulls: get() returning null must mean "absent"','size() is an estimate while other threads write','Details in #26']},
+Hashtable:{kind:'legacy class',name:'Hashtable',impl:'implements Map (Java 1.0)',simple:'The original hash map: one big lock on the whole table for every call.',
+facts:[['Backed by','Entry[] buckets'],['Growth','2n + 1: 11 → 23 → 47 → 95'],['null','❌ keys AND values'],['Thread-safe','✅ one lock for everything'],['Trees','❌ never treeifies']],
+build:'every method is synchronized on the whole table\nchains stay linked lists forever (no red-black trees)',
+ops:[['Insert','put(k, v)','O(1)','O(1)','O(n)','no tree buckets → long chains stay O(n)'],['Lookup','get(k)','O(1)','O(1)','O(n)','plus a lock on every call'],['Remove','remove(k)','O(1)','O(1)','O(n)','same']],
+use:['Never in new code'],avoid:['Use HashMap, or ConcurrentHashMap for threads'],gotchas:['One lock → threads queue up even for reads']}};
+const order=['ArrayList','LinkedList','Vector','HashSet','LinkedHashSet','TreeSet','PriorityQueue','ArrayDeque','HashMap','LinkedHashMap','TreeMap','ConcurrentHashMap','Hashtable'];
+const MX={ArrayList:['O(1)','O(n)','O(1)*','O(n)','O(1)','insertion'],LinkedList:['O(n)','O(n)','O(1)','O(1) at ends','O(1)','insertion'],Vector:['O(1)','O(n)','O(1)*','O(n)','O(1)','insertion'],
+HashSet:['—','O(1)','O(1)','O(1)','—','none'],LinkedHashSet:['—','O(1)','O(1)','O(1)','—','insertion'],TreeSet:['—','O(log n)','O(log n)','O(log n)','O(log n)','sorted'],
+PriorityQueue:['—','O(n)','O(log n)','O(log n) poll','O(1) peek','heap'],ArrayDeque:['—','O(n)','O(1)*','O(1)','O(1)','both ends'],
+HashMap:['O(1) by key','O(1)','O(1)','O(1)','—','none'],LinkedHashMap:['O(1) by key','O(1)','O(1)','O(1)','—','insertion / access'],TreeMap:['O(log n) by key','O(log n)','O(log n)','O(log n)','O(log n)','sorted'],
+ConcurrentHashMap:['O(1) by key','O(1)','O(1)','O(1)','—','none'],Hashtable:['O(1) by key','O(1)','O(1)','O(1)','—','none']};
+const P=document.getElementById('panel');
+function link(k){return '<button class="chip'+(/Map|Hashtable/.test(k)?' m':'')+'" data-k="'+k+'">'+k+'</button>';}
+function show(k){const d=D[k];if(!d)return;
+document.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('sel',e.dataset.k===k&&!e.classList.contains('chip')));
+let h='<div class="ph"><h2 class="mono">'+d.name+'</h2><span class="kind">'+d.kind+'</span></div><p class="impl">'+d.impl+'</p><div class="simple">🧒 '+d.simple+'</div>';
+if(d.facts){h+='<div class="facts">'+d.facts.map(f=>'<div class="f"><p>'+f[0]+'</p><b>'+f[1]+'</b></div>').join('')+'</div>';
+h+='<div class="build mono">'+d.build.replace(/</g,'&lt;')+'</div>';
+h+='<h3>Time complexity</h3><table><tr><th>Operation</th><th>Method</th><th>Best</th><th>Average</th><th>Worst</th><th>Why</th></tr>'+d.ops.map(o=>'<tr><td>'+o[0]+'</td><td class="mono" style="font-size:12px">'+o[1].replace(/</g,'&lt;')+'</td><td>'+C(o[2])+'</td><td>'+C(o[3])+'</td><td>'+C(o[4])+'</td><td class="why">'+o[5]+'</td></tr>').join('')+'</table>';
+h+='<div class="cols" style="margin-top:12px"><div><h3>✅ Use when</h3><ul>'+d.use.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div><h3>🚫 Avoid when</h3><ul>'+d.avoid.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div><h3>⚠️ Gotchas</h3><ul>'+d.gotchas.map(x=>'<li>'+x.replace(/</g,'&lt;')+'</li>').join('')+'</ul></div></div>';}
+else{h+='<h3>Key methods</h3><ul class="mono" style="font-size:12.5px">'+d.methods.map(x=>'<li>'+x.replace(/</g,'&lt;')+'</li>').join('')+'</ul>';
+if(d.notes.length)h+='<h3>Remember</h3><ul>'+d.notes.map(x=>'<li>'+x.replace(/</g,'&lt;')+'</li>').join('')+'</ul>';
+h+='<h3>Implementations (click)</h3><div class="chips">'+d.kids.map(link).join('')+'</div>';}
+P.innerHTML=h;P.querySelectorAll('.chip').forEach(c=>c.onclick=()=>show(c.dataset.k));}
+function matrix(){let h='<table class="matrix"><tr><th>Class</th><th>Access</th><th>Search</th><th>Insert</th><th>Delete</th><th>Min / ends</th><th>Order</th></tr>';
+order.forEach(k=>{const r=MX[k];h+='<tr data-k="'+k+'"><td class="mono"><b>'+D[k].name+'</b></td>'+r.slice(0,5).map(x=>'<td>'+(x==='—'?C('—'):C(x))+'</td>').join('')+'<td style="font-size:12px;color:var(--t2)">'+r[5]+'</td></tr>';});
+h+='</table><p class="note">Average cases. * = amortized (occasional resize copy). Hash structures: worst O(log n) per bucket (Java 8+). Click a row for the full best / average / worst breakdown.</p>';
+const v=document.getElementById('vmatrix');v.innerHTML=h;v.querySelectorAll('tr[data-k]').forEach(r=>r.onclick=()=>show(r.dataset.k));}
+document.querySelectorAll('#vtree [data-k]').forEach(b=>b.onclick=()=>show(b.dataset.k));
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+document.getElementById('vtree').style.display=t.dataset.v==='tree'?'':'none';document.getElementById('vmatrix').style.display=t.dataset.v==='matrix'?'':'none';});
+matrix();show('ArrayList');
+</script></body></html>

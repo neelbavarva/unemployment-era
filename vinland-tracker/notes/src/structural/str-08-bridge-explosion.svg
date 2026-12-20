@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="540" viewBox="0 0 760 270" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs>
+<marker id="tri" viewBox="0 0 12 12" refX="11.5" refY="6" markerWidth="13" markerHeight="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.5,0.5 L11.5,6 L0.5,11.5 z" fill="#191919" stroke="#b4b2a9" stroke-width="1.3" stroke-dasharray="none"/></marker>
+</defs>
+<rect width="760" height="270" rx="14" fill="#191919"/>
+<text x="24" y="30" fill="#ededed" font-size="15" font-weight="600">Two dimensions with inheritance → M × N classes</text>
+<rect x="300" y="62" width="160" height="34" rx="7" fill="#2e2e2c" stroke="#888780" stroke-width="1.2"/>
+<text x="380.0" y="83.5" fill="#ededed" font-size="12.5" text-anchor="middle">Shape</text>
+<rect x="24" y="150" width="166" height="34" rx="7" fill="#5a1616" stroke="#e57373" stroke-width="1.2"/>
+<text x="107.0" y="171.14" fill="#fde8e8" font-size="11.5" text-anchor="middle">VectorCircle</text>
+<polyline points="107,150 107,124 380,124 380,97" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#tri)"/>
+<rect x="206" y="150" width="166" height="34" rx="7" fill="#5a1616" stroke="#e57373" stroke-width="1.2"/>
+<text x="289.0" y="171.14" fill="#fde8e8" font-size="11.5" text-anchor="middle">RasterCircle</text>
+<polyline points="289,150 289,124 380,124 380,97" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#tri)"/>
+<rect x="388" y="150" width="166" height="34" rx="7" fill="#5a1616" stroke="#e57373" stroke-width="1.2"/>
+<text x="471.0" y="171.14" fill="#fde8e8" font-size="11.5" text-anchor="middle">VectorSquare</text>
+<polyline points="471,150 471,124 380,124 380,97" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#tri)"/>
+<rect x="570" y="150" width="166" height="34" rx="7" fill="#5a1616" stroke="#e57373" stroke-width="1.2"/>
+<text x="653.0" y="171.14" fill="#fde8e8" font-size="11.5" text-anchor="middle">RasterSquare</text>
+<polyline points="653,150 653,124 380,124 380,97" fill="none" stroke="#9b9a94" stroke-width="1.4" marker-end="url(#tri)"/>
+<line x1="24" y1="204" x2="736" y2="204" stroke="#333331"/>
+<text x="24" y="226" fill="#e57373" font-size="12.5">2 shapes × 2 renderers = 4 · 5 shapes × 4 renderers = 20 classes</text>
+<text x="24" y="246" fill="#c0dd97" font-size="12.5">Bridge: split into 2 hierarchies → 5 + 4 = 9 classes</text>
+</svg>

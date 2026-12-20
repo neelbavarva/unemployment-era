@@ -1,0 +1,17 @@
+{
+  "name": "vinland-progress-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stores which DSA problems are done for the Vinland tracker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

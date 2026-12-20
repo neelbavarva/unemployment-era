@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="600" viewBox="0 0 760 300" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="760" height="300" rx="14" fill="#191919"/>
+<text x="24" y="30" fill="#ededed" font-size="15" font-weight="600">Decorator: wrap, wrap, wrap → each layer adds its bit</text>
+<rect x="24" y="70" width="470" height="170" rx="12" fill="#5a4410" stroke="#e8b64c" stroke-width="1.3"/>
+<text x="38" y="90" fill="#fbf0d9" font-size="12.5" font-weight="600">Sugar  +10</text>
+<rect x="54" y="100" width="410" height="120" rx="12" fill="#0d3a5c" stroke="#6ab0e8" stroke-width="1.3"/>
+<text x="68" y="120" fill="#e3f1fc" font-size="12.5" font-weight="600">Milk  +20</text>
+<rect x="84" y="130" width="350" height="64" rx="12" fill="#085041" stroke="#5dcaa5" stroke-width="1.3"/>
+<text x="98" y="150" fill="#e1f5ee" font-size="12.5" font-weight="600">PlainCoffee  100</text>
+<text x="259" y="186" fill="#9fe1cb" font-size="11.5" text-anchor="middle">core object</text>
+<rect x="540" y="70" width="196" height="170" rx="7" fill="#191919" stroke="#5f5e5a" stroke-width="1.2"/>
+<text x="638.0" y="118.07" fill="#ededed" font-size="12" text-anchor="middle" font-weight="600">order.cost()</text>
+<text x="638.0" y="151.07" fill="#ededed" font-size="12" text-anchor="middle">Sugar asks Milk</text>
+<text x="638.0" y="167.57" fill="#ededed" font-size="12" text-anchor="middle">Milk asks Plain → 100</text>
+<text x="638.0" y="184.07" fill="#ededed" font-size="12" text-anchor="middle">Milk returns 120</text>
+<text x="638.0" y="200.57" fill="#ededed" font-size="12" text-anchor="middle">Sugar returns 130</text>
+<line x1="24" y1="258" x2="736" y2="258" stroke="#333331"/>
+<text x="24" y="280" fill="#ededed" font-size="12.5">new Sugar(new Milk(new PlainCoffee())) · N add-ons = N classes, not 2ⁿ combinations</text>
+</svg>

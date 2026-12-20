@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="640" viewBox="0 0 770 320" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#ef9f27" stroke-width="1.6"/></marker></defs>
+<rect width="770" height="320" rx="14" fill="#191919"/>
+<text x="24" y="32" fill="#ededed" font-size="15" font-weight="600">#31 Iterators: fail-fast vs fail-safe</text>
+<rect x="24" y="70" width="346" height="150" rx="8" fill="#712b13" stroke="#f0997b"/>
+<text x="197.0" y="115.2" fill="#faece7" font-size="12" text-anchor="middle" font-weight="600">Fail-fast (ArrayList, HashMap…)</text>
+<text x="197.0" y="132.2" fill="#f0997b" font-size="12" text-anchor="middle">list.modCount = 5</text>
+<text x="197.0" y="149.2" fill="#f0997b" font-size="12" text-anchor="middle">iterator.expectedModCount = 5</text>
+<text x="197.0" y="166.2" fill="#f0997b" font-size="12" text-anchor="middle">list.add(x) → modCount = 6</text>
+<text x="197.0" y="183.2" fill="#f0997b" font-size="12" text-anchor="middle">next() checks 6 ≠ 5 → ConcurrentModificationException</text>
+<rect x="400" y="70" width="346" height="150" rx="8" fill="#085041" stroke="#5dcaa5"/>
+<text x="573.0" y="115.2" fill="#e1f5ee" font-size="12" text-anchor="middle" font-weight="600">Fail-safe / weakly consistent</text>
+<text x="573.0" y="132.2" fill="#5dcaa5" font-size="12" text-anchor="middle">CopyOnWriteArrayList → iterates a SNAPSHOT copy</text>
+<text x="573.0" y="149.2" fill="#5dcaa5" font-size="12" text-anchor="middle">ConcurrentHashMap → walks the live table</text>
+<text x="573.0" y="166.2" fill="#5dcaa5" font-size="12" text-anchor="middle">writes during the loop never throw</text>
+<text x="573.0" y="183.2" fill="#5dcaa5" font-size="12" text-anchor="middle">(you may not see the newest changes)</text>
+<text x="24" y="252" fill="#ededed" font-size="13" text-anchor="start" font-weight="600">Remove safely while looping:</text>
+<text x="24" y="274" fill="#b4b2a9" font-size="12.5" text-anchor="start" font-family="ui-monospace,Menlo,Consolas,monospace">it.remove()  ·  list.removeIf(x -&gt; …)  ·  map.values().removeIf(…)</text>
+<text x="24" y="300" fill="#ef9f27" font-size="12" text-anchor="start">Trap: removing the 2nd-to-last element in for-each → no exception, the last element is silently skipped</text>
+</svg>

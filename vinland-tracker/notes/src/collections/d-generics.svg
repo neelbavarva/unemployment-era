@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="660" viewBox="0 0 770 330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#ef9f27" stroke-width="1.6"/></marker></defs>
+<rect width="770" height="330" rx="14" fill="#191919"/>
+<text x="24" y="32" fill="#ededed" font-size="15" font-weight="600">#32 Generics: type safety at compile time</text>
+<rect x="24" y="70" width="346" height="110" rx="8" fill="#712b13" stroke="#f0997b"/>
+<text x="197.0" y="103.7" fill="#faece7" font-size="12" text-anchor="middle" font-weight="600">Raw List (no generics)</text>
+<text x="197.0" y="120.7" fill="#f0997b" font-size="12" text-anchor="middle">list.add("Neel"); list.add(42);   // accepted</text>
+<text x="197.0" y="137.7" fill="#f0997b" font-size="12" text-anchor="middle">String s = (String) list.get(1);</text>
+<text x="197.0" y="154.7" fill="#f0997b" font-size="12" text-anchor="middle">ClassCastException at RUNTIME</text>
+<rect x="400" y="70" width="346" height="110" rx="8" fill="#173404" stroke="#97c459"/>
+<text x="573.0" y="103.7" fill="#c0dd97" font-size="12" text-anchor="middle" font-weight="600">List&lt;String&gt;</text>
+<text x="573.0" y="120.7" fill="#97c459" font-size="12" text-anchor="middle">list.add(42);   // ✗ compile error</text>
+<text x="573.0" y="137.7" fill="#97c459" font-size="12" text-anchor="middle">String s = list.get(0);   // no cast needed</text>
+<text x="573.0" y="154.7" fill="#97c459" font-size="12" text-anchor="middle">bugs caught by javac, before running</text>
+<text x="24" y="212" fill="#ededed" font-size="13" text-anchor="start" font-weight="600">Where T can appear</text>
+<rect x="24" y="226" width="230" height="60" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="139.0" y="251.7" fill="#ededed" font-size="12" text-anchor="middle" font-weight="600">generic class</text>
+<text x="139.0" y="268.7" fill="#888780" font-size="12" text-anchor="middle">class Box&lt;T&gt; { T value; }</text>
+<rect x="270" y="226" width="230" height="60" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="385.0" y="251.7" fill="#ededed" font-size="12" text-anchor="middle" font-weight="600">generic method</text>
+<text x="385.0" y="268.7" fill="#888780" font-size="12" text-anchor="middle">static &lt;T&gt; T first(List&lt;T&gt; l)</text>
+<rect x="516" y="226" width="230" height="60" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="631.0" y="251.7" fill="#ededed" font-size="12" text-anchor="middle" font-weight="600">bounded type</text>
+<text x="631.0" y="268.7" fill="#888780" font-size="12" text-anchor="middle">&lt;T extends Comparable&lt;T&gt;&gt;</text>
+<text x="24" y="312" fill="#b4b2a9" font-size="12" text-anchor="start">Invariant: List&lt;Integer&gt; is NOT a List&lt;Number&gt; (else you could add a Double into ints)</text>
+</svg>

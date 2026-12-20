@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="632" viewBox="0 0 770 316" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#ef9f27" stroke-width="1.6"/></marker></defs>
+<rect width="770" height="316" rx="14" fill="#191919"/>
+<text x="24" y="32" fill="#ededed" font-size="15" font-weight="600">#27 LinkedHashMap &amp; TreeMap: what they add</text>
+<text x="24" y="62" fill="#ededed" font-size="13.5" text-anchor="start" font-weight="600">LinkedHashMap</text>
+<text x="24" y="80" fill="#b4b2a9" font-size="12" text-anchor="start">= HashMap + a doubly linked list through every entry</text>
+<rect x="24" y="94" width="38" height="26" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="43.0" y="110.7" fill="#ededed" font-size="10.5" text-anchor="middle">[0]</text>
+<rect x="68" y="94" width="38" height="26" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="87.0" y="110.7" fill="#ededed" font-size="10.5" text-anchor="middle">[1]</text>
+<rect x="112" y="94" width="38" height="26" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="131.0" y="110.7" fill="#ededed" font-size="10.5" text-anchor="middle">[2]</text>
+<rect x="156" y="94" width="38" height="26" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="175.0" y="110.7" fill="#ededed" font-size="10.5" text-anchor="middle">[3]</text>
+<rect x="200" y="94" width="38" height="26" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="219.0" y="110.7" fill="#ededed" font-size="10.5" text-anchor="middle">[4]</text>
+<rect x="244" y="94" width="38" height="26" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="263.0" y="110.7" fill="#ededed" font-size="10.5" text-anchor="middle">[5]</text>
+<rect x="288" y="94" width="38" height="26" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="307.0" y="110.7" fill="#ededed" font-size="10.5" text-anchor="middle">[6]</text>
+<rect x="332" y="94" width="38" height="26" rx="8" fill="#2e2e2c" stroke="#888780"/>
+<text x="351.0" y="110.7" fill="#ededed" font-size="10.5" text-anchor="middle">[7]</text>
+<rect x="56" y="140" width="62" height="28" rx="8" fill="#26215c" stroke="#afa9ec"/>
+<text x="87.0" y="158.0" fill="#eeedfe" font-size="11.5" text-anchor="middle">zeta</text>
+<line x1="87" y1="120" x2="87" y2="140" stroke="#afa9ec"/>
+<rect x="276" y="140" width="62" height="28" rx="8" fill="#26215c" stroke="#afa9ec"/>
+<text x="307.0" y="158.0" fill="#eeedfe" font-size="11.5" text-anchor="middle">alpha</text>
+<line x1="307" y1="120" x2="307" y2="140" stroke="#afa9ec"/>
+<rect x="144" y="140" width="62" height="28" rx="8" fill="#26215c" stroke="#afa9ec"/>
+<text x="175.0" y="158.0" fill="#eeedfe" font-size="11.5" text-anchor="middle">mid</text>
+<line x1="175" y1="120" x2="175" y2="140" stroke="#afa9ec"/>
+<line x1="118" y1="154" x2="142" y2="154" stroke="#ef9f27" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="206" y1="154" x2="274" y2="154" stroke="#ef9f27" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="24" y="194" fill="#b4b2a9" font-size="12" text-anchor="start">head → zeta → mid → alpha ← tail</text>
+<text x="24" y="212" fill="#b4b2a9" font-size="12" text-anchor="start">insertion order (or access order: get moves it to the tail)</text>
+<rect x="24" y="228" width="352" height="56" rx="8" fill="#085041" stroke="#5dcaa5"/>
+<text x="200.0" y="251.8" fill="#e1f5ee" font-size="11.5" text-anchor="middle" font-weight="600">LRU cache = access order + removeEldestEntry</text>
+<text x="200.0" y="268.3" fill="#5dcaa5" font-size="11.5" text-anchor="middle">evict the head (least recently used)</text>
+<text x="420" y="62" fill="#ededed" font-size="13.5" text-anchor="start" font-weight="600">TreeMap</text>
+<text x="420" y="80" fill="#b4b2a9" font-size="12" text-anchor="start">= a red-black tree (self-balancing BST)</text>
+<line x1="580" y1="122" x2="510" y2="150" stroke="#4a4a47"/>
+<line x1="580" y1="122" x2="650" y2="150" stroke="#4a4a47"/>
+<line x1="510" y1="178" x2="475" y2="206" stroke="#4a4a47"/>
+<line x1="510" y1="178" x2="545" y2="206" stroke="#4a4a47"/>
+<rect x="556" y="94" width="48" height="28" rx="14" fill="#2e2e2c" stroke="#888780"/>
+<text x="580.0" y="112.2" fill="#ededed" font-size="12" text-anchor="middle">30</text>
+<rect x="486" y="150" width="48" height="28" rx="14" fill="#501313" stroke="#e24b4a"/>
+<text x="510.0" y="168.2" fill="#f7c1c1" font-size="12" text-anchor="middle">10</text>
+<rect x="626" y="150" width="48" height="28" rx="14" fill="#501313" stroke="#e24b4a"/>
+<text x="650.0" y="168.2" fill="#f7c1c1" font-size="12" text-anchor="middle">50</text>
+<rect x="451" y="206" width="48" height="28" rx="14" fill="#2e2e2c" stroke="#888780"/>
+<text x="475.0" y="224.2" fill="#ededed" font-size="12" text-anchor="middle">5</text>
+<rect x="521" y="206" width="48" height="28" rx="14" fill="#2e2e2c" stroke="#888780"/>
+<text x="545.0" y="224.2" fill="#ededed" font-size="12" text-anchor="middle">20</text>
+<text x="420" y="258" fill="#b4b2a9" font-size="12" text-anchor="start">left &lt; node &lt; right → always sorted, O(log n)</text>
+<text x="420" y="276" fill="#b4b2a9" font-size="12" text-anchor="start">colouring keeps the height ≈ log n</text>
+<text x="420" y="294" fill="#b4b2a9" font-size="12" text-anchor="start">floorKey · ceilingKey · lowerKey · higherKey</text>
+</svg>

@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>protected access checker</title>
+<style>
+:root{--bg:#191919;--fg:#e8e8e6;--mut:#9b9a97;--bd:#3a3a3a;--card:#232323;--sel:#2f3437;--ok:#5fc48f;--no:#ff6b6b;--hl:#4ea1ff;
+--par-bg:#4a3510;--par-bd:#EF9F27;--par-fg:#FAEEDA;--sub-bg:#0b3f33;--sub-bd:#5DCAA5;--sub-fg:#E1F5EE;--oth-bg:#2a2a2a;--oth-bd:#555;--oth-fg:#e8e8e6}
+:root[data-theme=light]{--bg:#fff;--fg:#37352f;--mut:#787774;--bd:#e3e2de;--card:#fff;--sel:#f1f1ef;--ok:#1a7f4b;--no:#c4382f;--hl:#378ADD;
+--par-bg:#FAEEDA;--par-bd:#BA7517;--par-fg:#633806;--sub-bg:#E1F5EE;--sub-bd:#0F6E56;--sub-fg:#085041;--oth-bg:#f7f7f5;--oth-bd:#bbb;--oth-fg:#37352f}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.top h1{font-size:15px;font-weight:600;margin:0}
+.tg{background:none;border:1px solid var(--bd);color:var(--mut);border-radius:6px;padding:3px 9px;cursor:pointer;font-size:12px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.box{border:1px dashed var(--bd);border-radius:12px;padding:8px 10px}
+.box p{margin:0 0 6px;font-size:12px;color:var(--mut)}
+.cl{border-radius:8px;padding:6px 8px;margin:0 0 6px;font-size:12.5px;border:1px solid}
+.par{background:var(--par-bg);border-color:var(--par-bd);color:var(--par-fg)}
+.sub{background:var(--sub-bg);border-color:var(--sub-bd);color:var(--sub-fg)}
+.oth{background:var(--oth-bg);border-color:var(--oth-bd);color:var(--oth-fg)}
+.cl.hl{outline:2px solid var(--hl);outline-offset:1px}
+.cases{display:flex;flex-direction:column;gap:6px}
+.cases button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);font-size:12.5px}
+.cases button:hover{background:var(--sel)}.cases button.on{background:var(--sel);border-color:var(--hl)}
+.res{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);min-height:74px}
+.res b{font-size:15px;font-weight:600}.res p{margin:6px 0 0;color:var(--mut)}
+.ok{color:var(--ok)}.no{color:var(--no)}
+.nav{display:flex;gap:8px;margin-top:10px;align-items:center}
+.nav button{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:5px 14px;cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}.nav span{color:var(--mut);font-size:12px}
+.rule{margin-top:12px;font-size:13px;padding:10px 12px;border-left:3px solid var(--hl);background:var(--card);border-radius:0 8px 8px 0}
+@media(max-width:520px){.pk{grid-template-columns:1fr}}
+
+/* ---- tracker look ---- */
+:root{--bg:#1b1c1f;--s1:#151618;--s2:#1b1c1f;--s3:#212226;--t1:#ececee;--t2:#b5b6bc;--tm:#8b8c94;--b:#2a2b30;--bs:#3a3b41;
+  --btn:#ececee;--btnt:#0f1011;--term:#121315;--sel:#5b9bea;
+  --kw:#a98be8;--ty:#8ab8f0;--st:#58b56a;--nu:#f0b437;--co:#8b8c94;--fn:#f06a69;
+  --serif:'Fraunces','Iowan Old Style',Georgia,serif;--sans:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+:root[data-theme=light]{--bg:#ffffff;--s1:#fbfcf8;--s2:#ffffff;--s3:#f6f8f1;--t1:#161a16;--t2:#4b524b;--tm:#7c837a;--b:#e0e4d9;--bs:#c8cdc1;
+  --btn:#161a16;--btnt:#ffffff;--term:#121315;--sel:#2a78d6;
+  --kw:#7b4fc4;--ty:#1c5cab;--st:#2f7d3d;--nu:#a26a00;--co:#7c837a;--fn:#b8302f}
+html,body{overflow:hidden}
+body{font-family:var(--sans)!important;background:var(--bg);padding:16px 20px 18px}
+button,.pick,.chip,.tab{font-family:var(--sans)}
+h1,.title,.ttl{font-family:var(--serif);font-weight:500;letter-spacing:0}
+.title,.ttl{font-size:21px}
+h1{font-size:20px}
+.stepq,.sq{font-family:var(--serif);font-weight:500;font-size:16.5px}
+#tg,.top{display:none!important}
+.tk-k{color:var(--kw);font-weight:500}.tk-t{color:var(--ty)}.tk-s{color:var(--st)}.tk-n{color:var(--nu)}.tk-c{color:var(--co);font-style:italic}.tk-f{color:var(--fn)}
+.code .ln,.code>div{color:var(--t1)}
+.ln,.ln.on,.ln.err,.code>div,.code>div.cur{border-left:0!important;padding-left:9px}
+.step,.step.x{border-left:0!important;border:1px solid var(--b);border-radius:10px}
+.row,.row.chg{border-left:0!important}
+.simple{border-left:0!important;border:1px solid var(--b);border-radius:8px}
+.code,.term,.panel,.var,.m,.mem,.table{border-radius:10px}
+.term{border:1px solid #26272b}
+button{border-radius:6px}
+/* program chips: one row that scrolls sideways, no scrollbar */
+.chips,.tabs,.sc,.modes,.ops{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;
+  padding:1px 36px 3px 1px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.chips::-webkit-scrollbar,.tabs::-webkit-scrollbar,.sc::-webkit-scrollbar,.modes::-webkit-scrollbar,.ops::-webkit-scrollbar{display:none;width:0;height:0}
+.chips>*,.tabs>*,.sc>*,.modes>*,.ops>*{flex:none;white-space:nowrap}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"><script>
+const KW=new Set('abstract assert boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long native new package private protected public return short static super switch synchronized this throw throws transient try void volatile while var record sealed yield true false null'.split(' '));
+const hx=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hl(line){
+  const re=/(\/\/.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d[\d_]*(?:\.\d+)?[lLfFdD]?\b)|([A-Za-z_]\w*)/g;let out='',at=0,m;
+  while((m=re.exec(line))){out+=hx(line.slice(at,m.index));const t=hx(m[0]);
+    if(m[1])out+='<span class="tk-c">'+t+'</span>';else if(m[2])out+='<span class="tk-s">'+t+'</span>';else if(m[3])out+='<span class="tk-n">'+t+'</span>';
+    else if(KW.has(m[4]))out+='<span class="tk-k">'+t+'</span>';else if(/^[A-Z]/.test(m[4]))out+='<span class="tk-t">'+t+'</span>';
+    else if(line[re.lastIndex]==='(')out+='<span class="tk-f">'+t+'</span>';else out+=t;at=re.lastIndex;}
+  return out+hx(line.slice(at));
+}
+</script></head><body>
+<div class="top"><h1>Who can read <span class="mono">protected int x</span>?</h1><button class="tg" id="tg">☀️ light</button></div>
+<div class="pk mono">
+<div class="box"><p>package a</p><div class="cl par" id="cParent">Parent · protected int x</div><div class="cl oth" id="cNeighbour">Neighbour (not a subclass)</div></div>
+<div class="box"><p>package b</p><div class="cl sub" id="cChild">Child extends Parent</div><div class="cl oth" id="cOutsider">Outsider (not a subclass)</div></div>
+<div class="box"><p>package c</p><div class="cl sub" id="cStranger">Stranger extends Parent</div></div>
+</div>
+<div class="cases mono" id="cases"></div>
+<div class="res" id="res"></div>
+<div class="nav"><button id="pv">◀ Prev</button><button id="nx">Next ▶</button><span id="ct"></span></div>
+<div class="rule"><b>Rule:</b> same package → everyone. Other package → only a subclass, and only through <b>its own type</b> (<span class="mono">this</span> / a <span class="mono">Child</span>-typed reference). Checked at compile time from the declared type.</div>
+<script>
+const C=[
+{w:['Neighbour','Parent'],code:'p.x            // Neighbour, same package',ok:1,why:'Same package. protected includes the whole package, family or not (the "living room" rule).'},
+{w:['Child'],code:'this.x  or  x   // inside Child',ok:1,why:'Child reads its OWN inherited copy. That is exactly what protected is for.'},
+{w:['Child'],code:'sib.x          // sib is a Child',ok:1,why:'Another object of Child\'s own type, so it\'s the same branch of the family. Allowed.'},
+{w:['Child','Parent'],code:'p.x            // p is typed Parent',ok:0,why:'p could be ANY Parent, even a Stranger\'s object. From another package, Child may only use protected members through Child-typed references.'},
+{w:['Child','Stranger'],code:'s.x            // s is a Stranger',ok:0,why:'Stranger is a different family\'s subclass (package c). Child has no right to Stranger\'s protected data.'},
+{w:['Child'],code:'Parent p = new Child(); p.x',ok:0,why:'Surprise: the object really IS a Child, but access is checked at COMPILE time from the declared type (Parent). Same idea as overload resolution in #14.'},
+{w:['Child'],code:'((Child) p).x',ok:1,why:'After the cast, the compiler sees a Child reference → allowed.'},
+{w:['Outsider','Parent'],code:'p.x            // Outsider, package b',ok:0,why:'Not the same package as Parent, and not a subclass → no access at all.'}];
+let cur=0;const $=id=>document.getElementById(id);
+function draw(){
+$('cases').innerHTML=C.map((c,i)=>'<button data-i="'+i+'" class="'+(i===cur?'on':'')+'"><span>'+c.code.replace(/</g,'&lt;')+'</span><span>'+(c.ok?'✅':'❌')+'</span></button>').join('');
+document.querySelectorAll('.cases button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw();});
+['Parent','Neighbour','Child','Outsider','Stranger'].forEach(n=>$('c'+n).classList.toggle('hl',C[cur].w.includes(n)));
+const c=C[cur];$('res').innerHTML='<b class="'+(c.ok?'ok':'no')+'">'+(c.ok?'✅ compiles':'❌ error: x has protected access in Parent')+'</b><p>'+c.why+'</p>';
+$('pv').disabled=cur===0;$('nx').disabled=cur===C.length-1;$('ct').textContent=(cur+1)+' / '+C.length;}
+$('pv').onclick=()=>{if(cur>0){cur--;draw();}};$('nx').onclick=()=>{if(cur<C.length-1){cur++;draw();}};
+$('tg').onclick=()=>{const l=document.body.classList.toggle('light');$('tg').textContent=l?'🌙 dark':'☀️ light';};
+draw();
+</script><script>
+(()=>{const name=typeof render==='function'?'render':typeof draw==='function'?'draw':null;if(!name)return;
+const rows=()=>[...document.querySelectorAll('.chips,.tabs,.sc,.modes,.ops')];
+const orig=window[name];
+window[name]=function(){const keep=rows().map(r=>r.scrollLeft);const out=orig.apply(this,arguments);
+  rows().forEach((r,n)=>{r.scrollLeft=keep[n]||0;const b=r.querySelector('.cur,.on');
+    if(b&&(b.offsetLeft<r.scrollLeft||b.offsetLeft+b.offsetWidth>r.scrollLeft+r.clientWidth-30))r.scrollLeft=b.offsetLeft-r.clientWidth/2+b.offsetWidth/2;});
+  return out;};
+new MutationObserver(()=>requestAnimationFrame(()=>{try{window[name]()}catch(e){}})).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});})();
+</script></body></html>
