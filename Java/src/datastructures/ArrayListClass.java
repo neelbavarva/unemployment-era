@@ -2,9 +2,9 @@ package datastructures;
 
 import java.util.Objects;
 
-public class ArrayListClass<T> {
+public class ArrayListClass<E> implements CollectionClass<E> {
     private int index;
-    private T[] arr;
+    private E[] arr;
     private static final double LOAD_FACTOR = 1.5;
 
     public ArrayListClass() {
@@ -14,7 +14,7 @@ public class ArrayListClass<T> {
     @SuppressWarnings("unchecked")
     public ArrayListClass(int size) {
         if (size >= 0) {
-            this.arr = (T[]) new Object[size];
+            this.arr = (E[]) new Object[size];
             this.index = 0;
         } else {
             throw new IllegalArgumentException();
@@ -25,7 +25,7 @@ public class ArrayListClass<T> {
         return 0 <= index && index < this.index;
     }
 
-    public T get(int index) {
+    public E get(int index) {
         if (isIndexValid(index)) {
             return arr[index];
         } else {
@@ -37,7 +37,7 @@ public class ArrayListClass<T> {
         return index;
     }
 
-    public void add(T element) {
+    public void add(E element) {
         if (index < arr.length) {
             arr[index++] = element;
         } else {
@@ -47,7 +47,7 @@ public class ArrayListClass<T> {
         }
     }
 
-    public void remove(T element) {
+    public void remove(E element) {
         for (int i = 0; i < index; i++) {
             if (Objects.equals(element, arr[i])) {
                 remove(i--);
@@ -55,7 +55,7 @@ public class ArrayListClass<T> {
         }
     }
 
-    public void set(int index, T element) {
+    public void set(int index, E element) {
         if (isIndexValid(index)) {
             arr[index] = element;
         } else {
@@ -63,7 +63,7 @@ public class ArrayListClass<T> {
         }
     }
 
-    public void replaceAll(T oldElement, T newElement) {
+    public void replaceAll(E oldElement, E newElement) {
         for (int i = 0; i < index; i++) {
             if (Objects.equals(oldElement, arr[i])) {
                 arr[i] = newElement;
@@ -87,7 +87,7 @@ public class ArrayListClass<T> {
 
     @SuppressWarnings("unchecked")
     private void resize(int newCapacity) {
-        T[] bigger = (T[]) new Object[newCapacity];
+        E[] bigger = (E[]) new Object[newCapacity];
         System.arraycopy(arr, 0, bigger, 0, index);
         arr = bigger;
     }
@@ -105,11 +105,18 @@ public class ArrayListClass<T> {
         return index == 0;
     }
 
-    public boolean contains(T element) {
+    @Override
+    @SuppressWarnings("unchecked")
+    public void clear() {
+        arr = (E[]) new Object[arr.length];
+        index = 0;
+    }
+
+    public boolean contains(E element) {
         return indexOf(element) != -1;
     }
 
-    public int indexOf(T element) {
+    public int indexOf(E element) {
         for (int i = 0; i < index; i++) {
             if (Objects.equals(element, arr[i])) {
                 return i;
