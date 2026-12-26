@@ -1,5 +1,6 @@
 package datastructures;
 
+import java.util.HashSet;
 import java.util.Objects;
 
 public class HashMapClass<K, V> implements MapClass<K, V> {
@@ -8,7 +9,6 @@ public class HashMapClass<K, V> implements MapClass<K, V> {
     private int size;
     private final double LOAD_FACTOR = 0.75;
     private final int MAX_CHAIN_LENGTH = 8;
-
 
     public HashMapClass() {
         this(16);

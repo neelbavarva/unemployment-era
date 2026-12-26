@@ -2,7 +2,7 @@ package datastructures;
 
 import java.util.Objects;
 
-public class ArrayListClass<E> implements CollectionClass<E> {
+public class ArrayListClass<E> implements ListClass<E> {
     private int index;
     private E[] arr;
     private static final double LOAD_FACTOR = 1.5;

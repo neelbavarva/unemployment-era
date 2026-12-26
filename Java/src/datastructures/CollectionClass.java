@@ -3,11 +3,11 @@ package datastructures;
 public interface CollectionClass<E> {
     int size();
 
-    E get(int index);
+//    E get(int index);
 
     void add(E element);
 
-    void remove(int index);
+//    void remove(int index);
 
     void remove(E element);
 
@@ -17,8 +17,8 @@ public interface CollectionClass<E> {
 
     void clear();
 
-    void replaceAll(E oldElement, E newElement);
+//    void replaceAll(E oldElement, E newElement);
 
-    void set(int index, E element);
+//    void set(int index, E element);
 
 }
