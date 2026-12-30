@@ -1,4 +1,6 @@
-package creational;
+package creational.simplefactory;
+
+import creational.factorymethod.Notifier;
 
 public class Factory {
     public void main(String[] args) {
@@ -6,10 +8,6 @@ public class Factory {
         // Simple Factory
         Notifier n = SimpleFactory.create("EMAIL");
         n.send();
-
-        // Factory Method
-        FactoryMethod f = new EmailFactory();
-        f.send();
 
         // Simple Lambda
         Notifier nL = SimpleLambdaFactory.create("EMAIL");

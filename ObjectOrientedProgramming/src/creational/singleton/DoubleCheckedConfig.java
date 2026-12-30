@@ -1,4 +1,4 @@
-package creational;
+package creational.singleton;
 
 public class DoubleCheckedConfig {
     private static volatile DoubleCheckedConfig INSTANCE;

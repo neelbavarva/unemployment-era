@@ -1,4 +1,8 @@
-package creational;
+package creational.simplefactory;
+
+import creational.factorymethod.EmailNotifier;
+import creational.factorymethod.Notifier;
+import creational.factorymethod.SMSNotifier;
 
 public class SimpleFactory {
     static Notifier create(String channel) {

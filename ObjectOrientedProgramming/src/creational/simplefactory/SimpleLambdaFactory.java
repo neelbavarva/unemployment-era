@@ -1,4 +1,6 @@
-package creational;
+package creational.simplefactory;
+
+import creational.factorymethod.Notifier;
 
 public class SimpleLambdaFactory {
     static Notifier create(String channel) {

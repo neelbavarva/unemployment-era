@@ -1,4 +1,4 @@
-package creational;
+package creational.singleton;
 
 public class Config {
     private int timeout = 30;
